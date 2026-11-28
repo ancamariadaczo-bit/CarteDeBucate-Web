@@ -16,7 +16,7 @@ CDB-
 - [ ] Tests are added or updated, and all tests pass.
 - [ ] If the change is visible to the user: screenshots are attached below, and every new text exists in English and Romanian.
 - [ ] No secret values in code, comments or this description.
-- [ ] If a part of the system was added, removed or rewired, the Architecture page in Plane is updated.
+- [ ] If a part of the system was added, removed or rewired, the Architecture: Frontend page in Plane is updated (and Architecture, if the backend side changed too).
 
 ## How it was tested
 
