@@ -104,6 +104,7 @@ Work items are in Plane, project CDB. Frontend items carry the label `FE`. They 
 - Fill in the pull request template. Do not delete its checklist.
 - A pull request that changes what the user sees includes screenshots of the result.
 - When the pull request is open, move the work item to In Review. When it is merged, move it to Done.
+- When the pull request is open, link it on the work item in two places: in the Links section, with the title `PR #N CDB-n Short name`, and as a line at the top of the description, `Pull request: <link>`. Plane on the free plan has no GitHub integration, so nothing links it for you.
 - An agent merges a pull request only when a person tells it to merge that pull request. Never enable auto-merge.
 - Do not change code outside the scope of the work item. Report what you noticed instead.
 
