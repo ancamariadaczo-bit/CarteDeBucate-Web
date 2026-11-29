@@ -2,6 +2,26 @@
 
 This repository holds the frontend of Carte de bucate: a web app in React, Vite and TypeScript that talks to the JSON API of the backend on the same origin. The backend is in the repository `CarteDeBucate`. The same working rules apply in both repositories.
 
+## Rules and skills
+
+The rules and skills for every agent live in `.agents/`. If your tool does not load them by itself, open the files listed here.
+
+Rules. Read these before writing code:
+
+| File | What it holds |
+| --- | --- |
+| `.agents/rules/principles.md` | The engineering principles: how we write code. The same file in every repository of the project; the original is in `CarteDeBucate`. |
+| `.agents/rules/web.md` | How we write React in this repository, and how the app's code is organized. |
+
+Skills. Load the `SKILL.md` when its case comes up:
+
+| Skill | When to use it | Path |
+| --- | --- | --- |
+| (none yet) | | `.agents/skills/<name>/SKILL.md` |
+
+- `.claude/skills` is a symbolic link to `.agents/skills`, because Claude Code looks for skills only there. Add a skill in `.agents/skills`, never through the link, and add a row to the table above.
+- When a skill or rules file is added, moved or removed, update these tables in the same pull request.
+
 ## Where the documentation lives
 
 - Product and technical documentation is in Plane, project CDB, under Pages. Read the page `Start here` first: https://app.plane.so/cartedebucate/projects/79a91058-4927-469c-a296-cf8b04f74799/pages/78c4cfc5-c607-4e3a-9ed4-5d688b2bb089
@@ -9,7 +29,7 @@ This repository holds the frontend of Carte de bucate: a web app in React, Vite 
 - The page `Roadmap: Web UI` lists the stages and work items of the web app and what each one waits on: https://app.plane.so/cartedebucate/projects/79a91058-4927-469c-a296-cf8b04f74799/pages/cd66405b-4c13-429f-9341-45bfaa85eca4
 - The page `Architecture` describes the whole system as it is today.
 - The code is the source of truth. When a page and the code disagree, trust the code and say so.
-- Do not add documentation files to this repository. Documents and images belong in Plane. The repository keeps only the README, this file and short notes next to the code they explain.
+- Do not add documentation files to this repository. Documents and images belong in Plane. The repository keeps only the README, this file, the agent rules and skills in `.agents/` and short notes next to the code they explain.
 
 ## How a change is made
 
