@@ -24,9 +24,9 @@ Skills. Load the `SKILL.md` when its case comes up:
 
 ## Code reviews
 
-- Use `$pr-review` for every code review in this repository: quick mode before every push (the checks and a review of the new commits, by the author), full mode on the pull request (the independent review on GitHub). It checks the change against `.agents/rules`. There is no language review skill for TypeScript and React yet, so it reviews that code against the rules and for plain correctness.
+- Use `$pr-review` for every code review in this repository. Quick mode runs before every push and asks whether the code is correct: the author's agent hunts for defects in the new commits, then fills in the line `Local review ran:` in the pull request. Full mode runs on the pull request and asks whether it is the right change and ready for a person: a fresh reviewer checks scope, placement, duplicates, rules and tests, and writes a brief for the human reviewer. There is no language review skill for TypeScript and React yet, so the review checks that code against the rules and for plain correctness.
 - Follow the workflow, severity levels and output format of the skill.
-- On GitHub, the workflow `PR review` runs the same skill on each pull request with the Claude GitHub Action and posts its findings as comments. It runs once when a pull request is opened or leaves draft; adding the label `review-again` runs it again. It needs the repository secret `CLAUDE_CODE_OAUTH_TOKEN`, set by a person.
+- On GitHub, the workflow `PR review` runs full mode on each pull request with the Claude GitHub Action (Opus, medium effort) and posts its findings and the brief as comments. It runs once when a pull request is opened or leaves draft; adding the label `review-again` runs it again. It needs the repository secret `CLAUDE_CODE_OAUTH_TOKEN`, set by a person.
 - The review never approves or merges. A person reviews every pull request.
 
 ## Where the documentation lives
