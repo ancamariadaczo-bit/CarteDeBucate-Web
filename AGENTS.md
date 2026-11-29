@@ -17,10 +17,17 @@ Skills. Load the `SKILL.md` when its case comes up:
 
 | Skill | When to use it | Path |
 | --- | --- | --- |
-| (none yet) | | `.agents/skills/<name>/SKILL.md` |
+| `pr-review` | Every code review: checks a change against `.agents/rules` and loads the language review skills that exist here | `.agents/skills/pr-review/SKILL.md` |
 
 - `.claude/skills` is a symbolic link to `.agents/skills`, because Claude Code looks for skills only there. Add a skill in `.agents/skills`, never through the link, and add a row to the table above.
 - When a skill or rules file is added, moved or removed, update these tables in the same pull request.
+
+## Code reviews
+
+- Use `$pr-review` for every code review in this repository. It checks the change against `.agents/rules`. There is no language review skill for TypeScript and React yet, so it reviews that code against the rules and for plain correctness.
+- Follow the workflow, severity levels and output format of the skill.
+- On GitHub, the workflow `PR review` runs the same skill on each pull request with the Claude GitHub Action and posts its findings as comments. It runs once when a pull request is opened or leaves draft; adding the label `review-again` runs it again. It needs the repository secret `CLAUDE_CODE_OAUTH_TOKEN`, set by a person.
+- The review never approves or merges. A person reviews every pull request.
 
 ## Where the documentation lives
 
