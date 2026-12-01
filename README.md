@@ -53,13 +53,6 @@ the automatic checks, not to the reviews.
 | Hunts for | Bugs, security holes, behaviour no test proves | Scope creep, wrong placement, duplicated helpers, rule breaks, weak tests, an unclear description |
 | Leaves | The line `Local review ran:` in the pull request description | Comments on the lines and a short brief for the human reviewer: verdict, what changed, what tests do not prove, findings, and a table of what is worth a look. The full detail is folded away for agents |
 
-### Automatic checks
-
-The workflow `.github/workflows/checks.yml` runs `npm run check` on every pull
-request to `main` and on every push to `main`. It needs no secrets. After its
-first green run on `main`, a person makes the job `check` required in the
-branch protection of `main`.
-
 The brief starts with a verdict, `Ready to merge: yes`, `yes, with notes`
 or `no`. The reviewer cannot read Plane, so it checks scope against the block
 `Scope from the work item` in the pull request description, which the author
@@ -74,6 +67,13 @@ The brief and the line comments are short for people: one line per finding and
 nothing about checks that found nothing. The full detail, every finding with
 its problem, reason and fix, the whole test audit and the limits, sits in a
 folded block `Details for agents`, for the agent that fixes the findings.
+
+### Automatic checks
+
+The workflow `.github/workflows/checks.yml` runs `npm run check` on every pull
+request to `main` and on every push to `main`. It needs no secrets. After its
+first green run on `main`, a person makes the job `check` required in the
+branch protection of `main`.
 
 ### When the GitHub review runs
 
