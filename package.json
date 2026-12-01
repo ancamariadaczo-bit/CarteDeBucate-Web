@@ -11,12 +11,17 @@
   ],
   "scripts": {
     "dev": "npm run dev -w @cdb/web",
+    "storybook": "npm run storybook -w @cdb/web",
     "typecheck": "tsc -p tsconfig.json && npm run typecheck --workspaces",
+    "test": "vitest run --coverage",
     "build": "npm run build -w @cdb/web",
-    "check": "npm run typecheck && npm run build"
+    "build:storybook": "npm run build:storybook -w @cdb/web",
+    "check": "npm run typecheck && npm run test && npm run build && npm run build:storybook"
   },
   "devDependencies": {
     "@types/node": "26.6.11",
-    "typescript": "6.0.3"
+    "@vitest/coverage-v8": "5.1.2",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
   }
 }

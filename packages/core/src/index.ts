@@ -1,1 +1,1 @@
-export {};
+export { add } from './example';
