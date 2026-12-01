@@ -129,6 +129,13 @@ Work items are in Plane, project CDB. Frontend items carry the label `FE`. They 
 - When a change adds, removes or rewires a package or a layer, update `Architecture: Frontend`. When a web UI work item is added, split, finished or dropped, update `Roadmap: Web UI`.
 - A choice of library, host or structure that the `Architecture: Frontend` page lists as open is not yours to make inside a pull request. Stop and ask.
 
+## Working in the code
+
+- Where code goes: an app in `apps/`, shared code in `packages/`, a feature in `apps/web/src/features/<name>/` with its door `index.ts`. Packages are imported by name (`@cdb/core`), never by a relative path across folders.
+- No package is added without a design that names it, at an exact version. If one turns out to be needed, stop and ask.
+- `.agents/rules/principles.md` and the `pr-review` skill are copies of the originals in `CarteDeBucate`. A change to either is made there first and copied here, in a matching pull request; nothing checks this automatically.
+- Run `npm run check` before every push and fix what it reports before the quick review. CI runs the same command.
+
 ## Secrets
 
 - Never write secret values into code, documentation, work items or pull requests. Name the setting and say where it is set.

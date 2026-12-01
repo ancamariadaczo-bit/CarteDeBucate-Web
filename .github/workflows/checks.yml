@@ -1,0 +1,32 @@
+name: Checks
+
+# The automatic checks: the same `npm run check` as on a laptop.
+# Separate from pr-review.yml, needs no secrets.
+
+on:
+  pull_request:
+    branches: [main]
+  # A merge can break what was green on its branch.
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  # Cancel superseded runs on a pull request; every run on main finishes.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check

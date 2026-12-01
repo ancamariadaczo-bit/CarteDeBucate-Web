@@ -5,6 +5,38 @@ JSON API of the backend, which lives in the repository `CarteDeBucate`. The app
 is being built; see `AGENTS.md` for how work is done here and where the
 documentation lives.
 
+## Run it locally
+
+### Node
+
+Node 26, pinned in `.nvmrc`. With nvm: `nvm install`, then `nvm use` in the
+repository. npm refuses another major version (`engine-strict`).
+
+### Install
+
+Run `npm install` once at the root, for the whole workspace. `npm ci` gives an
+exact copy of the lockfile, as CI does.
+
+### Folders
+
+| Folder | What it holds |
+| --- | --- |
+| `apps/web` | The website |
+| `packages/core` | Recipe logic with no screen and no browser code |
+| `packages/tokens` | The design tokens |
+| `packages/drawings` | The SVG drawings |
+| `packages/print` | The print layout shared with the extension |
+
+### Build
+
+`npm run build` builds the website into `apps/web/dist`.
+
+### Checks
+
+`npm run check` runs every automatic check, in order, and stops at the first
+failure: the type check (`npm run typecheck`), then the build. Run it before
+every push.
+
 ## Code review
 
 Every change gets two reviews, each with its own question. Both use the
@@ -35,6 +67,13 @@ The brief and the line comments are short for people: one line per finding and
 nothing about checks that found nothing. The full detail, every finding with
 its problem, reason and fix, the whole test audit and the limits, sits in a
 folded block `Details for agents`, for the agent that fixes the findings.
+
+### Automatic checks
+
+The workflow `.github/workflows/checks.yml` runs `npm run check` on every pull
+request to `main` and on every push to `main`. It needs no secrets. After its
+first green run on `main`, a person makes the job `check` required in the
+branch protection of `main`.
 
 ### When the GitHub review runs
 
