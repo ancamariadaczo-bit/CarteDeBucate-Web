@@ -5,6 +5,38 @@ JSON API of the backend, which lives in the repository `CarteDeBucate`. The app
 is being built; see `AGENTS.md` for how work is done here and where the
 documentation lives.
 
+## Run it locally
+
+### Node
+
+Node 26, pinned in `.nvmrc`. With nvm: `nvm install`, then `nvm use` in the
+repository. npm refuses another major version (`engine-strict`).
+
+### Install
+
+Run `npm install` once at the root, for the whole workspace. `npm ci` gives an
+exact copy of the lockfile, as CI does.
+
+### Folders
+
+| Folder | What it holds |
+| --- | --- |
+| `apps/web` | The website |
+| `packages/core` | Recipe logic with no screen and no browser code |
+| `packages/tokens` | The design tokens |
+| `packages/drawings` | The SVG drawings |
+| `packages/print` | The print layout shared with the extension |
+
+### Build
+
+`npm run build` builds the website into `apps/web/dist`.
+
+### Checks
+
+`npm run check` runs every automatic check, in order, and stops at the first
+failure: the type check (`npm run typecheck`), then the build. Run it before
+every push.
+
 ## Code review
 
 Every change gets two reviews, each with its own question. Both use the
@@ -20,6 +52,13 @@ the automatic checks, not to the reviews.
 | Looks at | Only the new commits | The whole pull request, the work item, the rules and the rest of the repository |
 | Hunts for | Bugs, security holes, behaviour no test proves | Scope creep, wrong placement, duplicated helpers, rule breaks, weak tests, an unclear description |
 | Leaves | The line `Local review ran:` in the pull request description | Comments on the lines and a short brief for the human reviewer: verdict, what changed, what tests do not prove, findings, and a table of what is worth a look. The full detail is folded away for agents |
+
+### Automatic checks
+
+The workflow `.github/workflows/checks.yml` runs `npm run check` on every pull
+request to `main` and on every push to `main`. It needs no secrets. After its
+first green run on `main`, a person makes the job `check` required in the
+branch protection of `main`.
 
 The brief starts with a verdict, `Ready to merge: yes`, `yes, with notes`
 or `no`. The reviewer cannot read Plane, so it checks scope against the block
