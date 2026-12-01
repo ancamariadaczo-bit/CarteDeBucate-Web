@@ -19,6 +19,7 @@ Skills. Load the `SKILL.md` when its case comes up:
 | --- | --- | --- |
 | `pr-review` | Every code review: checks a change against `.agents/rules` and loads the language review skills that exist here | `.agents/skills/pr-review/SKILL.md` |
 | `pr-fix` | Handling the comments on a pull request: judges each one, agrees with the user what to fix, fixes it and records the decisions. Also when the user only says "fix the comments" | `.agents/skills/pr-fix/SKILL.md` |
+| `plane-page-edit` | Every change to part of an existing Plane page, such as marking it Ready or fixing a line. A script makes the edit in seconds; the Plane MCP stays for new pages and whole-page rewrites | `.agents/skills/plane-page-edit/SKILL.md` |
 
 - `.claude/skills` is a symbolic link to `.agents/skills`, because Claude Code looks for skills only there. Add a skill in `.agents/skills`, never through the link, and add a row to the table above.
 - When a skill or rules file is added, moved or removed, update these tables in the same pull request.
