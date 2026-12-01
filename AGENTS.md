@@ -19,7 +19,7 @@ Skills. Load the `SKILL.md` when its case comes up:
 | --- | --- | --- |
 | `pr-review` | Every code review: checks a change against `.agents/rules` and loads the language review skills that exist here | `.agents/skills/pr-review/SKILL.md` |
 | `review-and-ship` | Every time an implementation is done, without being asked: runs the checks, reviews the new commits, pushes, opens or updates the pull request and updates the work item. The only way to push | `.agents/skills/review-and-ship/SKILL.md` |
-| `run-checks` | Running the automatic checks of this repository and acting on the result. A step of `review-and-ship`, also usable alone. There are no checks yet; it says when to ask for an update | `.agents/skills/run-checks/SKILL.md` |
+| `run-checks` | Running the automatic checks of this repository and acting on the result. A step of `review-and-ship`, also usable alone | `.agents/skills/run-checks/SKILL.md` |
 | `pr-fix` | Handling the comments on a pull request: judges each one, agrees with the user what to fix, fixes it and records the decisions. Also when the user only says "fix the comments" | `.agents/skills/pr-fix/SKILL.md` |
 
 - `.claude/skills` is a symbolic link to `.agents/skills`, because Claude Code looks for skills only there. Add a skill in `.agents/skills`, never through the link, and add a row to the table above.
@@ -132,7 +132,14 @@ Work items are in Plane, project CDB. Frontend items carry the label `FE`. They 
 - Every text the user sees exists in English and Romanian. Do not hard-code text in a component.
 - When a change adds, removes or rewires a package or a layer, update `Architecture: Frontend`. When a web UI work item is added, split, finished or dropped, update `Roadmap: Web UI`.
 - A choice of library, host or structure that the `Architecture: Frontend` page lists as open is not yours to make inside a pull request. Stop and ask.
-- The skill `run-checks` has no checks to run yet, because there is no app code. When your change adds the first app code or `package.json`, or a new kind of check (lint, type check, tests, build), stop and ask the user to update `run-checks` in the same pull request, with one script that runs every check.
+- When your change adds a new kind of check (a linter, tests, Storybook tests), add it to `npm run check` and update the skill `run-checks` in the same pull request, so one command still runs every check. If you are not sure it belongs there, stop and ask.
+
+## Working in the code
+
+- Where code goes: an app in `apps/`, shared code in `packages/`, a feature in `apps/web/src/features/<name>/` with its door `index.ts`. Packages are imported by name (`@cdb/core`), never by a relative path across folders.
+- No package is added without a design that names it, at an exact version. If one turns out to be needed, stop and ask.
+- `.agents/rules/principles.md` and the `pr-review` skill are copies of the originals in `CarteDeBucate`. A change to either is made there first and copied here, in a matching pull request; nothing checks this automatically.
+- The checks are one command, `npm run check`, and CI runs the same command. The skill `run-checks` runs it as a step of `$review-and-ship`, before the quick review; fix what it reports.
 
 ## Secrets
 
