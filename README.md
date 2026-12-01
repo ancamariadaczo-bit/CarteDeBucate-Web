@@ -35,7 +35,8 @@ exact copy of the lockfile, as CI does.
 
 `npm run check` runs every automatic check, in order, and stops at the first
 failure: the type check (`npm run typecheck`), then the build. The skill
-`run-checks` runs it before every push.
+`run-checks` runs it before every push, and skips it when a change touches only
+Markdown files. CI still runs it on the pull request.
 
 ## Before push
 
