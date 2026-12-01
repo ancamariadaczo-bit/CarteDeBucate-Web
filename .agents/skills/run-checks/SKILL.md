@@ -23,6 +23,13 @@ This skill must not stay empty once there is something to check. If your change 
 
 The update gives the repository one command that runs every check, `./scripts/check.sh`, as the repository `CarteDeBucate` has. It rewrites the section "Run" above to name that command and what it covers, and makes the pull request workflow on GitHub run the same script, so a pass here means a pass there.
 
+The same pull request also updates the other places that say there are no checks yet:
+
+- the description at the top of this file;
+- the row for `run-checks` in the skills table of `AGENTS.md`;
+- the last bullet under "Frontend rules" in `AGENTS.md`;
+- the second paragraph of "Before push" in `README.md`.
+
 ## Act on the result
 
 These apply as soon as checks exist:
