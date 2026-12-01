@@ -24,6 +24,6 @@ CDB-
 
 ## How it was tested
 
-Local review ran: <!-- yes or no; who ran it (agent, or a hook) and the result, for example: yes, agent, 2 findings fixed -->
+Local review ran: <!-- yes or no; who ran it and the result, for example: yes, agent, 2 findings fixed -->
 
 <!-- Commands run and what was checked by hand. Screenshots for visible changes. -->

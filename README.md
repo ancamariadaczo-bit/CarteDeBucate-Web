@@ -34,8 +34,19 @@ exact copy of the lockfile, as CI does.
 ### Checks
 
 `npm run check` runs every automatic check, in order, and stops at the first
-failure: the type check (`npm run typecheck`), then the build. Run it before
-every push.
+failure: the type check (`npm run typecheck`), then the build. The skill
+`run-checks` runs it before every push.
+
+## Before push
+
+The agent that wrote the change runs the skill `review-and-ship` every time an
+implementation is done, and that skill is the only way a change is pushed. It
+checks that everything is committed, runs the automatic checks with the skill
+`run-checks`, runs the quick review with `pr-review`, fixes the findings,
+pushes, opens or updates the pull request and updates the work item in Plane.
+
+The checks are one command, `npm run check`; see [Checks](#checks). CI runs
+the same command on every pull request.
 
 ## Code review
 
@@ -48,7 +59,7 @@ the automatic checks, not to the reviews.
 | | Quick mode, before push | Full mode, on the pull request |
 | --- | --- | --- |
 | Question | Is this code correct? | Is this the right change, and is it ready to merge? |
-| Who runs it | The author's agent | The Claude GitHub Action (Opus, medium effort), a reviewer that did not write the code |
+| Who runs it | The author's agent, as a step of `review-and-ship` | The Claude GitHub Action (Opus, medium effort), a reviewer that did not write the code |
 | Looks at | Only the new commits | The whole pull request, the work item, the rules and the rest of the repository |
 | Hunts for | Bugs, security holes, behaviour no test proves | Scope creep, wrong placement, duplicated helpers, rule breaks, weak tests, an unclear description |
 | Leaves | The line `Local review ran:` in the pull request description | Comments on the lines and a short brief for the human reviewer: verdict, what changed, what tests do not prove, findings, and a table of what is worth a look. The full detail is folded away for agents |
