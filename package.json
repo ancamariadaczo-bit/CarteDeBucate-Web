@@ -10,7 +10,7 @@
     "packages/*"
   ],
   "scripts": {
-    "dev": "npm run dev -w @cdb/web",
+    "dev": "./scripts/dev-run.sh",
     "typecheck": "tsc -p tsconfig.json && npm run typecheck --workspaces",
     "build": "npm run build -w @cdb/web",
     "check": "npm run typecheck && npm run build"
