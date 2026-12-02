@@ -4,11 +4,9 @@ name = "CarteDeBucate-Web"
 
 [setup]
 script = '''
-. "${NVM_DIR:-$HOME/.nvm}/nvm.sh" --no-use
-nvm use
-npm ci'''
+. "${NVM_DIR:-$HOME/.nvm}/nvm.sh" --no-use && nvm use && npm ci'''
 
 [[actions]]
 name = "Run web"
 icon = "run"
-command = "npm run dev"
+command = "./scripts/dev-run.sh"
