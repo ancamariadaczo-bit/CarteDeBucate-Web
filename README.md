@@ -33,6 +33,7 @@ busy, so several worktrees can run at once.
 | `packages/tokens` | The design tokens |
 | `packages/drawings` | The SVG drawings |
 | `packages/print` | The print layout shared with the extension |
+| `lint` | The tests of our own lint rules |
 
 ### Build
 
@@ -44,10 +45,16 @@ busy, so several worktrees can run at once.
 `npm run storybook` opens Storybook on http://localhost:6006;
 `npm run build:storybook` builds it into `apps/web/storybook-static`.
 
+### Format and lint
+
+`npm run format` fixes the formatting with Prettier; `npm run lint` lints with
+ESLint. Markdown files are not formatted.
+
 ### Checks
 
 `npm run check` runs every automatic check, in order, and stops at the first
-failure: the type check (`npm run typecheck`), the tests with coverage
+failure: the formatting (`npm run format:check`), the lint (`npm run lint`),
+the type check (`npm run typecheck`), the tests with coverage
 (`npm test`), the build, then the Storybook build. The skill
 `run-checks` runs it before every push, and skips it when a change touches only
 Markdown files. CI still runs it on the pull request.

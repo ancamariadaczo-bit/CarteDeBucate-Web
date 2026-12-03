@@ -151,6 +151,7 @@ Work items are in Plane, project CDB. Frontend items carry the label `FE`. They 
 - Where code goes: an app in `apps/`, shared code in `packages/`, a feature in `apps/web/src/features/<name>/` with its door `index.ts`. Packages are imported by name (`@cdb/core`), never by a relative path across folders.
 - No package is added without a design that names it, at an exact version. If one turns out to be needed, stop and ask.
 - A package's first test also adds the package to `projects` in `vitest.config.ts`.
+- The `__lint-fixture` folders break the lint rules on purpose. Change them only together with the rule they prove, and never import them.
 - `.agents/rules/principles.md` and the `pr-review` skill are copies of the originals in `CarteDeBucate`. A change to either is made there first and copied here, in a matching pull request; nothing checks this automatically.
 - The checks are one command, `npm run check`, and CI runs the same command. The skill `run-checks` runs it as a step of `$review-and-ship`, before the quick review; fix what it reports.
 - To check a change in the running app, start it with `npm run dev`. It runs `scripts/dev-run.sh`, which switches to the Node version in `.nvmrc` through nvm and stops with a message if nvm or that version is missing; ask the person, do not work around it. Vite prints the URL: 5173, or the next free port when 5173 is busy, so several worktrees can run at once.

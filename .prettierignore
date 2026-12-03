@@ -1,0 +1,11 @@
+package-lock.json
+**/*.md
+.agents/
+.claude/
+.github/scripts/
+.github/workflows/pr-review.yml
+.drafts/
+.certs/
+**/dist/
+**/storybook-static/
+**/coverage/

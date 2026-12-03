@@ -1,0 +1,115 @@
+import js from "@eslint/js";
+import { defineConfig, globalIgnores } from "eslint/config";
+import prettier from "eslint-config-prettier/flat";
+import boundaries from "eslint-plugin-boundaries";
+import reactHooks from "eslint-plugin-react-hooks";
+import globals from "globals";
+import tseslint from "typescript-eslint";
+
+const browserFree =
+  "packages/core must also run outside a browser: the phone app imports it. Pass what you need in from the app.";
+
+export default defineConfig([
+  globalIgnores([
+    "**/dist/",
+    "**/storybook-static/",
+    "**/coverage/",
+    ".certs/",
+    ".drafts/",
+    // Copies of the files in CarteDeBucate; they change there first.
+    ".agents/",
+    // Agent worktrees: other checkouts of this repository.
+    ".claude/",
+    // Broken on purpose; lint/rules.test.ts lints them.
+    "**/__lint-fixture*/",
+  ]),
+
+  js.configs.recommended,
+  tseslint.configs.strictTypeChecked,
+  {
+    languageOptions: {
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+      },
+    },
+  },
+  // Linted without type information: the type checker still checks them through tsc.
+  {
+    files: [
+      "**/*.js",
+      "apps/web/vite.config.ts",
+      "apps/web/.storybook/**",
+      "**/__lint-fixture*/**",
+    ],
+    extends: [tseslint.configs.disableTypeChecked],
+  },
+  { files: ["**/*.js"], languageOptions: { globals: globals.node } },
+  {
+    files: ["apps/web/src/**/*.{ts,tsx}"],
+    extends: [reactHooks.configs.flat.recommended],
+  },
+
+  // Browser-free core.
+  {
+    files: ["packages/core/**/*.ts"],
+    rules: {
+      "no-restricted-globals": [
+        "error",
+        ...[
+          "window",
+          "document",
+          "localStorage",
+          "sessionStorage",
+          "navigator",
+        ].map((name) => ({
+          name,
+          message: browserFree,
+        })),
+      ],
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [{ name: "react-dom", message: browserFree }],
+          patterns: [{ group: ["react-dom/*"], message: browserFree }],
+        },
+      ],
+    },
+  },
+
+  // Feature doors: another feature is reached only through its index.ts.
+  {
+    files: ["apps/web/src/**/*.{ts,tsx}"],
+    plugins: { boundaries },
+    settings: {
+      "boundaries/elements": [
+        { type: "feature", pattern: "apps/web/src/features/*" },
+      ],
+      "import/resolver": { node: { extensions: [".ts", ".tsx"] } },
+    },
+    rules: {
+      "boundaries/dependencies": [
+        "error",
+        {
+          default: "allow",
+          policies: [
+            {
+              disallow: { to: { element: { type: "feature" } } },
+              message:
+                "Import another feature only through its door, index.ts.",
+            },
+            {
+              allow: {
+                to: {
+                  element: { type: "feature", fileInternalPath: "index.ts" },
+                },
+              },
+            },
+          ],
+        },
+      ],
+    },
+  },
+
+  prettier,
+]);

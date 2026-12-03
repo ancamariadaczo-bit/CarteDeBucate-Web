@@ -12,16 +12,27 @@
   "scripts": {
     "dev": "./scripts/dev-run.sh",
     "storybook": "npm run storybook -w @cdb/web",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint --max-warnings 0 .",
     "typecheck": "tsc -p tsconfig.json && npm run typecheck --workspaces",
     "test": "vitest run --coverage",
     "build": "npm run build -w @cdb/web",
     "build:storybook": "npm run build:storybook -w @cdb/web",
-    "check": "npm run typecheck && npm run test && npm run build && npm run build:storybook"
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build && npm run build:storybook"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@types/node": "26.6.11",
     "@vitest/coverage-v8": "5.1.2",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.1.9",
+    "eslint-plugin-boundaries": "7.4.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.14.0",
+    "prettier": "3.10.1",
     "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
     "vitest": "5.1.2"
   }
 }
