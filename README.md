@@ -17,6 +17,13 @@ repository. npm refuses another major version (`engine-strict`).
 Run `npm install` once at the root, for the whole workspace. `npm ci` gives an
 exact copy of the lockfile, as CI does.
 
+### Start
+
+`npm run dev` starts the website in development and prints its URL. It switches
+to the Node version in `.nvmrc` by itself, through nvm, so no `nvm use` is
+needed first. It asks for port 5173 and takes the next free one when that is
+busy, so several worktrees can run at once.
+
 ### Folders
 
 | Folder | What it holds |
