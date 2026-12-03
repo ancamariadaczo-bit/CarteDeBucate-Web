@@ -1,7 +1,13 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "types": ["node"]
+    "types": [
+      "node"
+    ]
   },
-  "include": ["apps/web/vite.config.ts"]
+  "include": [
+    "vitest.config.ts",
+    "apps/web/vite.config.ts",
+    "apps/web/.storybook/*.ts"
+  ]
 }

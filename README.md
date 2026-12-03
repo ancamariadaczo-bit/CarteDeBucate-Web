@@ -38,10 +38,17 @@ busy, so several worktrees can run at once.
 
 `npm run build` builds the website into `apps/web/dist`.
 
+### Tests and Storybook
+
+`npm test` runs every test with coverage, and fails below 90% of lines.
+`npm run storybook` opens Storybook on http://localhost:6006;
+`npm run build:storybook` builds it into `apps/web/storybook-static`.
+
 ### Checks
 
 `npm run check` runs every automatic check, in order, and stops at the first
-failure: the type check (`npm run typecheck`), then the build. The skill
+failure: the type check (`npm run typecheck`), the tests with coverage
+(`npm test`), the build, then the Storybook build. The skill
 `run-checks` runs it before every push, and skips it when a change touches only
 Markdown files. CI still runs it on the pull request.
 
