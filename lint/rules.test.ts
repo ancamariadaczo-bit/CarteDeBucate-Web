@@ -1,11 +1,11 @@
-import { ESLint } from "eslint";
-import { fileURLToPath } from "node:url";
-import { describe, expect, it } from "vitest";
+import { ESLint } from 'eslint';
+import { fileURLToPath } from 'node:url';
+import { describe, expect, it } from 'vitest';
 
 // The fixtures sit at real paths, so the real eslint.config.js applies to them.
 // The main lint run ignores them; ignore: false lints them here.
 const eslint = new ESLint({
-  cwd: fileURLToPath(new URL("..", import.meta.url)),
+  cwd: fileURLToPath(new URL('..', import.meta.url)),
   ignore: false,
 });
 
@@ -18,55 +18,55 @@ async function ruleIds(fixture: string): Promise<(string | null)[]> {
   return result.messages.map((message) => message.ruleId).sort();
 }
 
-describe("browser-free core", () => {
+describe('browser-free core', () => {
   it(
-    "rejects browser globals and react-dom in packages/core",
+    'rejects browser globals and react-dom in packages/core',
     async () => {
       expect(
-        await ruleIds("packages/core/src/__lint-fixtures__/browser-globals.ts"),
+        await ruleIds('packages/core/src/__lint-fixtures__/browser-globals.ts'),
       ).toEqual([
-        "no-restricted-globals",
-        "no-restricted-globals",
-        "no-restricted-globals",
-        "no-restricted-globals",
-        "no-restricted-globals",
-        "no-restricted-imports",
-        "no-restricted-imports",
+        'no-restricted-globals',
+        'no-restricted-globals',
+        'no-restricted-globals',
+        'no-restricted-globals',
+        'no-restricted-globals',
+        'no-restricted-imports',
+        'no-restricted-imports',
       ]);
     },
     timeout,
   );
 });
 
-describe("feature doors", () => {
+describe('feature doors', () => {
   it(
     "lets a feature's own files import each other",
     async () => {
       expect(
-        await ruleIds("apps/web/src/features/__lint-fixture-target__/index.ts"),
+        await ruleIds('apps/web/src/features/__lint-fixture-target__/index.ts'),
       ).toEqual([]);
     },
     timeout,
   );
 
   it(
-    "rejects an import of another feature past its door",
+    'rejects an import of another feature past its door',
     async () => {
       expect(
         await ruleIds(
-          "apps/web/src/features/__lint-fixture-caller__/reaches-inside.ts",
+          'apps/web/src/features/__lint-fixture-caller__/reaches-inside.ts',
         ),
-      ).toEqual(["boundaries/dependencies"]);
+      ).toEqual(['boundaries/dependencies']);
     },
     timeout,
   );
 
   it(
-    "allows an import of another feature through its door",
+    'allows an import of another feature through its door',
     async () => {
       expect(
         await ruleIds(
-          "apps/web/src/features/__lint-fixture-caller__/uses-door.ts",
+          'apps/web/src/features/__lint-fixture-caller__/uses-door.ts',
         ),
       ).toEqual([]);
     },

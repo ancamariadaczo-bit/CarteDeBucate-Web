@@ -1,1 +1,1 @@
-export const inside = "inside";
+export const inside = 'inside';

@@ -1,1 +1,1 @@
-export { inside } from "./inside";
+export { inside } from './inside';

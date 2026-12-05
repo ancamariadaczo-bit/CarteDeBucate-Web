@@ -1,27 +1,27 @@
-import js from "@eslint/js";
-import { defineConfig, globalIgnores } from "eslint/config";
-import prettier from "eslint-config-prettier/flat";
-import boundaries from "eslint-plugin-boundaries";
-import reactHooks from "eslint-plugin-react-hooks";
-import globals from "globals";
-import tseslint from "typescript-eslint";
+import js from '@eslint/js';
+import { defineConfig, globalIgnores } from 'eslint/config';
+import prettier from 'eslint-config-prettier/flat';
+import boundaries from 'eslint-plugin-boundaries';
+import reactHooks from 'eslint-plugin-react-hooks';
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
 
 const browserFree =
-  "packages/core must also run outside a browser: the phone app imports it. Pass what you need in from the app.";
+  'packages/core must also run outside a browser: the phone app imports it. Pass what you need in from the app.';
 
 export default defineConfig([
   globalIgnores([
-    "**/dist/",
-    "**/storybook-static/",
-    "**/coverage/",
-    ".certs/",
-    ".drafts/",
+    '**/dist/',
+    '**/storybook-static/',
+    '**/coverage/',
+    '.certs/',
+    '.drafts/',
     // Copies of the files in CarteDeBucate; they change there first.
-    ".agents/",
+    '.agents/',
     // Agent worktrees: other checkouts of this repository.
-    ".claude/",
+    '.claude/',
     // Broken on purpose; lint/rules.test.ts lints them.
-    "**/__lint-fixture*/",
+    '**/__lint-fixture*/',
   ]),
 
   js.configs.recommended,
@@ -37,41 +37,41 @@ export default defineConfig([
   // Linted without type information: the type checker still checks them through tsc.
   {
     files: [
-      "**/*.js",
-      "apps/web/vite.config.ts",
-      "apps/web/.storybook/**",
-      "**/__lint-fixture*/**",
+      '**/*.js',
+      'apps/web/vite.config.ts',
+      'apps/web/.storybook/**',
+      '**/__lint-fixture*/**',
     ],
     extends: [tseslint.configs.disableTypeChecked],
   },
-  { files: ["**/*.js"], languageOptions: { globals: globals.node } },
+  { files: ['**/*.js'], languageOptions: { globals: globals.node } },
   {
-    files: ["apps/web/src/**/*.{ts,tsx}"],
+    files: ['apps/web/src/**/*.{ts,tsx}'],
     extends: [reactHooks.configs.flat.recommended],
   },
 
   // Browser-free core.
   {
-    files: ["packages/core/**/*.ts"],
+    files: ['packages/core/**/*.ts'],
     rules: {
-      "no-restricted-globals": [
-        "error",
+      'no-restricted-globals': [
+        'error',
         ...[
-          "window",
-          "document",
-          "localStorage",
-          "sessionStorage",
-          "navigator",
+          'window',
+          'document',
+          'localStorage',
+          'sessionStorage',
+          'navigator',
         ].map((name) => ({
           name,
           message: browserFree,
         })),
       ],
-      "no-restricted-imports": [
-        "error",
+      'no-restricted-imports': [
+        'error',
         {
-          paths: [{ name: "react-dom", message: browserFree }],
-          patterns: [{ group: ["react-dom/*"], message: browserFree }],
+          paths: [{ name: 'react-dom', message: browserFree }],
+          patterns: [{ group: ['react-dom/*'], message: browserFree }],
         },
       ],
     },
@@ -79,29 +79,29 @@ export default defineConfig([
 
   // Feature doors: another feature is reached only through its index.ts.
   {
-    files: ["apps/web/src/**/*.{ts,tsx}"],
+    files: ['apps/web/src/**/*.{ts,tsx}'],
     plugins: { boundaries },
     settings: {
-      "boundaries/elements": [
-        { type: "feature", pattern: "apps/web/src/features/*" },
+      'boundaries/elements': [
+        { type: 'feature', pattern: 'apps/web/src/features/*' },
       ],
-      "import/resolver": { node: { extensions: [".ts", ".tsx"] } },
+      'import/resolver': { node: { extensions: ['.ts', '.tsx'] } },
     },
     rules: {
-      "boundaries/dependencies": [
-        "error",
+      'boundaries/dependencies': [
+        'error',
         {
-          default: "allow",
+          default: 'allow',
           policies: [
             {
-              disallow: { to: { element: { type: "feature" } } },
+              disallow: { to: { element: { type: 'feature' } } },
               message:
-                "Import another feature only through its door, index.ts.",
+                'Import another feature only through its door, index.ts.',
             },
             {
               allow: {
                 to: {
-                  element: { type: "feature", fileInternalPath: "index.ts" },
+                  element: { type: 'feature', fileInternalPath: 'index.ts' },
                 },
               },
             },
