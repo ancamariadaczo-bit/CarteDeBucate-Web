@@ -1,6 +1,6 @@
 ---
 name: run-checks
-description: Run the automatic checks of this repository (type check, tests with coverage, build and Storybook build today; lint when it exists) and act on the result. Use before shipping, as a step of review-and-ship, and whenever you need to know that the code is sound: after an implementation, after a fix, or when the user says "run the checks" or "run the tests". Also read it when you add a new kind of check, because this skill must then be updated.
+description: Run the automatic checks of this repository (formatting, lint, type check, tests with coverage, build and Storybook build) and act on the result. Use before shipping, as a step of review-and-ship, and whenever you need to know that the code is sound: after an implementation, after a fix, or when the user says "run the checks" or "run the tests". Also read it when you add a new kind of check, because this skill must then be updated.
 ---
 
 # Run the checks
@@ -33,16 +33,18 @@ npm run check
 
 It runs, in this order, and stops at the first failure:
 
-1. `npm run typecheck`: the TypeScript type check of the root and of every workspace.
-2. `npm run test`: every Vitest test, with line coverage; it fails below 90% of lines.
-3. `npm run build`: the build of the website into `apps/web/dist`.
-4. `npm run build:storybook`: the Storybook build into `apps/web/storybook-static`.
+1. `npm run format:check`: Prettier checks the formatting. `npm run format` fixes it.
+2. `npm run lint`: ESLint, with no warning allowed. It includes the two project rules: no browser code in `packages/core`, and another feature only through its door `index.ts`.
+3. `npm run typecheck`: the TypeScript type check of the root and of every workspace.
+4. `npm run test`: every Vitest test, with line coverage; it fails below 90% of lines. The tests in `lint/` prove the two project lint rules.
+5. `npm run build`: the build of the website into `apps/web/dist`.
+6. `npm run build:storybook`: the Storybook build into `apps/web/storybook-static`.
 
-The workflow `Checks` (`.github/workflows/checks.yml`) runs the same command, so a pass here means a pass there. There is no linter yet.
+The workflow `Checks` (`.github/workflows/checks.yml`) runs the same command, so a pass here means a pass there.
 
 ## Act on the result
 
-- **A check fails:** fix the cause and run the command again. The work is not done until it passes.
+- **A check fails:** fix the cause and run the command again. The work is not done until it passes. A formatting failure is fixed with `npm run format`.
 - **Coverage is below the bar** (the test step fails on the 90% line threshold): add tests for the new code until the warning is gone. Do not skip this.
 - **Never weaken a check to make it pass.** Do not skip, delete or loosen a test, lower a bar, loosen the TypeScript settings, or silence an error or a lint rule. If a check looks wrong, stop and ask the user.
 - **The command cannot start:** use the Node version in `.nvmrc` (npm refuses another major version) and run `npm ci` at the root, then try again.
