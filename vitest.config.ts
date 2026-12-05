@@ -3,7 +3,7 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     // Add a package here when it gets its first test.
-    projects: ['apps/web', 'packages/core'],
+    projects: ['apps/web', 'packages/core', 'lint'],
     coverage: {
       provider: 'v8',
       include: ['apps/web/src/**/*.{ts,tsx}', 'packages/*/src/**/*.ts'],

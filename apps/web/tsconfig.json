@@ -3,11 +3,6 @@
   "compilerOptions": {
     "jsx": "react-jsx"
   },
-  "include": [
-    "src",
-    "vitest.setup.ts"
-  ],
-  "exclude": [
-    "src/**/__lint-fixture*"
-  ]
+  "include": ["src", "vitest.setup.ts"],
+  "exclude": ["src/**/__lint-fixture*"]
 }
