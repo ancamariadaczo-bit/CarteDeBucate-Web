@@ -7,7 +7,7 @@ export const DEFAULT_API_TARGET = 'https://localhost:7080';
 const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]'];
 const EXPORT_COMMAND =
   'mkdir -p .certs && dotnet dev-certs https --export-path .certs/localhost.pem --format Pem --no-password';
-export const MISSING_CERTIFICATE_WARNING = `No local certificate in .certs/, so the dev server uses http. For https, run from the repository root: ${EXPORT_COMMAND}`;
+const MISSING_CERTIFICATE_WARNING = `No local certificate in .certs/, so the dev server uses http. For https, run from the repository root: ${EXPORT_COMMAND}`;
 const CERTIFICATE_DIR = new URL('../../../.certs/', import.meta.url);
 
 /** The forward target: the default, or CDB_API_TARGET checked. Returns the URL's origin. */
@@ -51,7 +51,7 @@ export function readCertificate(
 }
 
 /** The Vite plugin: https with the .NET development certificate, or http when it is missing, and /api forwarded. */
-export function localHttps(): Plugin {
+export function localHttps(certificateDir = CERTIFICATE_DIR): Plugin {
   let certificate: ReturnType<typeof readCertificate>;
   return {
     name: LOCAL_HTTPS_PLUGIN,
@@ -59,7 +59,7 @@ export function localHttps(): Plugin {
     apply: (_config, env) => env.command === 'serve' && !process.env.VITEST,
     config: (_config, env) => {
       const { CDB_API_TARGET } = loadEnv(env.mode, process.cwd(), 'CDB_');
-      certificate = readCertificate(CERTIFICATE_DIR);
+      certificate = readCertificate(certificateDir);
       return {
         server: {
           https: certificate,
