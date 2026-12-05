@@ -1,9 +1,8 @@
 # Carte de bucate web app
 
 The web app of Carte de bucate, in React, Vite and TypeScript. It talks to the
-JSON API of the backend, which lives in the repository `CarteDeBucate`. The app
-is being built; see `AGENTS.md` for how work is done here and where the
-documentation lives.
+JSON API of the backend, which lives in the repository `CarteDeBucate`. See
+`AGENTS.md` for how work is done here and where the documentation lives.
 
 ## Run it locally
 
