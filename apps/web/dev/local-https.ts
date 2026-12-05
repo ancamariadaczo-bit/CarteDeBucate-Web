@@ -7,6 +7,7 @@ export const DEFAULT_API_TARGET = 'https://localhost:7080';
 const LOCAL_HOSTS = ['localhost', '127.0.0.1', '[::1]'];
 const EXPORT_COMMAND =
   'mkdir -p .certs && dotnet dev-certs https --export-path .certs/localhost.pem --format Pem --no-password';
+const MISSING_CERTIFICATE_WARNING = `No local certificate in .certs/, so the dev server uses http. For https, run from the repository root: ${EXPORT_COMMAND}`;
 const CERTIFICATE_DIR = new URL('../../../.certs/', import.meta.url);
 
 /** The forward target: the default, or CDB_API_TARGET checked. Returns the URL's origin. */
@@ -36,36 +37,43 @@ export function apiTarget(value: string | undefined): string {
   return url.origin;
 }
 
-/** Reads localhost.pem and localhost.key from dir, or throws naming the export command. */
-export function readCertificate(dir: URL): { cert: Buffer; key: Buffer } {
+/** Reads localhost.pem and localhost.key from dir, or returns undefined when either is missing. */
+export function readCertificate(
+  dir: URL,
+): { cert: Buffer; key: Buffer } | undefined {
   const certFile = new URL('localhost.pem', dir);
   const keyFile = new URL('localhost.key', dir);
   if (!existsSync(certFile) || !existsSync(keyFile)) {
-    throw new Error(
-      `No local certificate in .certs/. From the repository root, run: ${EXPORT_COMMAND}`,
-    );
+    return undefined;
   }
 
   return { cert: readFileSync(certFile), key: readFileSync(keyFile) };
 }
 
-/** The Vite plugin: https with the .NET development certificate, and /api forwarded. */
-export function localHttps(): Plugin {
+/** The Vite plugin: https with the .NET development certificate, or http when it is missing, and /api forwarded. */
+export function localHttps(certificateDir = CERTIFICATE_DIR): Plugin {
+  let certificate: ReturnType<typeof readCertificate>;
   return {
     name: LOCAL_HTTPS_PLUGIN,
     // Only for `npm run dev`: never for the build, never inside Vitest. Storybook removes it by name.
     apply: (_config, env) => env.command === 'serve' && !process.env.VITEST,
     config: (_config, env) => {
       const { CDB_API_TARGET } = loadEnv(env.mode, process.cwd(), 'CDB_');
+      certificate = readCertificate(certificateDir);
       return {
         server: {
-          https: readCertificate(CERTIFICATE_DIR),
+          https: certificate,
           proxy: {
             // secure: false, because the backend's certificate is a development one.
             '/api': { target: apiTarget(CDB_API_TARGET), secure: false },
           },
         },
       };
+    },
+    configResolved: (config) => {
+      if (!certificate) {
+        config.logger.warn(MISSING_CERTIFICATE_WARNING);
+      }
     },
   };
 }

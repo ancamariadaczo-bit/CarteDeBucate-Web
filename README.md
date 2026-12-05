@@ -18,27 +18,30 @@ exact copy of the lockfile, as CI does.
 
 ### Certificate
 
-Once per machine, trust the .NET development certificate the backend uses:
-`dotnet dev-certs https --trust`. Then export it from the repository root:
+The app serves https with the .NET development certificate the backend uses.
+Once per machine, trust it with `dotnet dev-certs https --trust` (macOS asks
+for your password). Everything else is automatic: when `.certs/` is missing,
+`npm run dev` exports the certificate there, in every checkout and agent
+worktree. Git ignores the folder.
+
+Without `dotnet`, or when the export fails, the app runs on http and Vite
+prints a warning with the export command:
 
 ```bash
 mkdir -p .certs && dotnet dev-certs https --export-path .certs/localhost.pem --format Pem --no-password
 ```
 
-The files land in `.certs/`, which git ignores. Each checkout needs its own
-export, agent worktrees in `.claude/worktrees/` included. Without them,
-`npm run dev` stops and prints this command.
-
 The certificate lasts a year. When the browser warns that it has expired, run
-`dotnet dev-certs https --clean`, then `--trust`, then the export again.
+`dotnet dev-certs https --clean`, then `--trust`, then delete `.certs/`; the
+next `npm run dev` exports the new one.
 
 ### Start the app
 
 Start the backend with its https profile: `dotnet run --launch-profile https`
 in `CarteDeBucate.Web` of the repository `CarteDeBucate`. Then `npm run dev`
-starts the website in development, over https, and prints its URL, usually
-https://localhost:5173. Requests to `/api` go to the backend on
-https://localhost:7080.
+starts the website in development, over https (or http without a certificate),
+and prints its URL, usually https://localhost:5173. Requests to `/api` go to
+the backend on https://localhost:7080 either way.
 
 `npm run dev` switches to the Node version in `.nvmrc` by itself, through nvm,
 so no `nvm use` is needed first. It asks for port 5173 and takes the next free
@@ -183,6 +186,11 @@ the skill by name.
 4. The agent posts a comment `PR fix round N` on the pull request with a table
    of what was fixed, rejected or deferred, and why, and leaves a short reply
    on each line thread. It does not resolve threads, approve or merge.
+
+When an agent has already fixed comments without asking, for example through
+Claude Code's Auto-fix, it runs `pr-fix` right after on its own. It fixes only
+the rows that are clearly `FIX`, posts the `PR fix round N` comment with every
+other row marked `Open`, and asks the person about those.
 
 | Status | Meaning |
 | --- | --- |

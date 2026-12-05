@@ -30,6 +30,19 @@ if ! nvm use; then
     exit 1
 fi
 
+# Each checkout needs its own copy of the .NET development certificate in
+# .certs/. Exporting it here means a new worktree needs no manual step. Without
+# dotnet, or when the export fails, Vite serves http and prints a warning.
+if [ ! -f .certs/localhost.pem ] || [ ! -f .certs/localhost.key ]; then
+    if command -v dotnet >/dev/null 2>&1; then
+        mkdir -p .certs
+        dotnet dev-certs https --export-path .certs/localhost.pem --format Pem --no-password ||
+            echo "Exporting the .NET development certificate failed; the app will use http." >&2
+    else
+        echo "dotnet was not found, so no certificate was exported; the app will use http." >&2
+    fi
+fi
+
 if [ -n "${PORT:-}" ]; then
     set -- --port "$PORT" --strictPort "$@"
 fi
