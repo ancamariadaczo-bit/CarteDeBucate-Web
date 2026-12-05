@@ -1,0 +1,221 @@
+// The Foundations page of Storybook. It is never part of the app, so its
+// words are not translated. It reads the tokens themselves and draws each one
+// through the CSS variable the theme made from it, so it cannot drift from
+// tokens.json and shows at once when theme.css lacks a value.
+import {
+  banned,
+  builtIns,
+  prefixes,
+  spacingSteps,
+  tokens,
+  uses,
+} from '@cdb/tokens';
+import type { CSSProperties, ReactNode } from 'react';
+
+function Section({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="flex flex-col gap-4 py-8">
+      <h2 className="text-title">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
+  return (
+    <table className="text-small">
+      <thead>
+        <tr className="border-b border-ink text-left">
+          {head.map((cell) => (
+            <th key={cell} className="py-2 pr-6 text-label uppercase">
+              {cell}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row, index) => (
+          <tr key={index} className="border-b border-line align-middle">
+            {row.map((cell, column) => (
+              <td key={column} className="py-3 pr-6">
+                {cell}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function Box({ style }: { style: CSSProperties }) {
+  return <div className="border border-ink" style={style} />;
+}
+
+export function StyleGuide() {
+  return (
+    <main className="px-4 py-8 desk:px-14">
+      <h1 className="text-display">Foundations</h1>
+
+      <Section title="Colour">
+        <Table
+          head={['', 'Token', 'Value', 'Use']}
+          rows={Object.entries(tokens.color).map(([name, hex]) => [
+            <Box
+              key={name}
+              style={{
+                width: 'var(--spacing-control)',
+                height: 'var(--spacing-control)',
+                backgroundColor: `var(--color-${name})`,
+              }}
+            />,
+            `bg-${name}`,
+            hex,
+            uses[`color.${name}`],
+          ])}
+        />
+      </Section>
+
+      <Section title="Type">
+        <p className="text-body">
+          {`font-sans: ${tokens.font.family.join(', ')}. Weights: ${Object.entries(
+            tokens.font.weight,
+          )
+            .map(([name, weight]) => `font-${name} ${String(weight)}`)
+            .join(', ')}.`}
+        </p>
+        <Table
+          head={[
+            'Sample',
+            'Token',
+            'Size',
+            'Line height',
+            'Weight',
+            'Letter spacing',
+            'Use',
+          ]}
+          rows={Object.entries(tokens.text).map(([name, style]) => [
+            <span
+              key={name}
+              style={{
+                fontSize: `var(--text-${name})`,
+                lineHeight: `var(--text-${name}--line-height)`,
+                letterSpacing: `var(--text-${name}--letter-spacing)`,
+                fontWeight: `var(--text-${name}--font-weight)`,
+              }}
+            >
+              Ciorbă de perișoare
+            </span>,
+            `text-${name}`,
+            `${String(style.size)} px`,
+            String(style.lineHeight),
+            String(style.weight),
+            `${String(style.letterSpacing)}em`,
+            uses[`text.${name}`],
+          ])}
+        />
+      </Section>
+
+      <Section title="Spacing">
+        <p className="text-body">
+          {`Unit ${String(tokens.space.unit)} px: a class number is px ÷ ${String(tokens.space.unit)}, and any step is allowed. The design's steps:`}
+        </p>
+        <Table
+          head={['', 'px', 'Class number']}
+          rows={spacingSteps.map((px) => [
+            <div
+              key={px}
+              className="h-2 bg-ink"
+              style={{
+                width: `calc(var(--spacing) * ${String(px / tokens.space.unit)})`,
+              }}
+            />,
+            String(px),
+            String(px / tokens.space.unit),
+          ])}
+        />
+      </Section>
+
+      <Section title="Sizes">
+        <Table
+          head={['', 'Token', 'Value', 'Use']}
+          rows={Object.entries(tokens.size).map(([name, px]) => {
+            const base = name.replace(/-[wh]$/, '');
+            const variable = name.endsWith('-w')
+              ? `--width-${base}`
+              : name.endsWith('-h')
+                ? `--height-${base}`
+                : `--spacing-${name}`;
+            const side = name.endsWith('-w') ? 'width' : 'height';
+            return [
+              <Box
+                key={name}
+                style={{
+                  [side]: `var(${variable})`,
+                  [side === 'width' ? 'height' : 'width']:
+                    'var(--spacing-tick)',
+                }}
+              />,
+              name,
+              `${String(px)} px`,
+              uses[`size.${name}`],
+            ];
+          })}
+        />
+      </Section>
+
+      <Section title="Radius">
+        <Table
+          head={['', 'Token', 'Value', 'Use']}
+          rows={Object.entries(tokens.radius).map(([name, px]) => [
+            <Box
+              key={name}
+              style={{
+                width: 'var(--spacing-row)',
+                height: 'var(--spacing-control)',
+                borderRadius: `var(--radius-${name})`,
+              }}
+            />,
+            `rounded-${name}`,
+            `${String(px)} px`,
+            uses[`radius.${name}`],
+          ])}
+        />
+      </Section>
+
+      <Section title="Breakpoint">
+        <Table
+          head={['Token', 'Prefix', 'Value', 'Use']}
+          rows={Object.entries(tokens.breakpoint).map(([name, px]) => [
+            name,
+            `${name}:`,
+            `${String(px)} px`,
+            uses[`breakpoint.${name}`],
+          ])}
+        />
+      </Section>
+
+      <Section title="Lines, focus and Tailwind's own classes">
+        <Table
+          head={['Classes', 'Value', 'Use']}
+          rows={builtIns.map((row) => [row.classes, row.value, row.use])}
+        />
+      </Section>
+
+      <Section title="Prefixes">
+        <Table
+          head={['Prefix', 'Use']}
+          rows={prefixes.map((row) => [row.prefix, row.use])}
+        />
+      </Section>
+
+      <Section title="Not allowed">
+        <ul className="flex list-disc flex-col gap-2 pl-6 text-body">
+          {banned.map((habit) => (
+            <li key={habit}>{habit}</li>
+          ))}
+        </ul>
+      </Section>
+    </main>
+  );
+}

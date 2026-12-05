@@ -13,7 +13,7 @@ Inside the app, code is organized by feature (folders such as `recipes` or `acco
 3. **Effects are a last resort.** Use `useEffect` only to sync with something outside React.
 4. **Components are small and do one job.** A component either arranges the screen or holds logic, rarely both. Reused logic goes into a hook.
 5. **Build from our building blocks, never from raw HTML controls.** Buttons, fields and dialogs come from the shared components built on React Aria, so accessibility and keyboard use are right by default. If a building block does not exist, stop and flag it so it is created first. Do not build a one-off.
-6. **Style only with tokens.** No hard-coded colours, sizes or spacing. If a value is missing, stop and ask a person. A missing token is an oversight in the design system that a person decides on. Never add a token or invent a value on your own.
+6. **Style only with tokens.** No hard-coded colours, sizes or spacing. The tokens are the classes listed in `packages/tokens/reference.md`: any class it lists counts as a token, including any step of the 4 px spacing unit such as `px-3.5`. Anything else needs a person. If a value is missing, stop and ask a person. A missing token is an oversight in the design system that a person decides on. Never add a token or invent a value on your own.
 7. **One API client talks to the backend.** Components never call `fetch` directly. Types for API data are written once, next to that client.
 8. **Every text goes through a translation key.** No visible words written in components.
 9. **Every component has a story.** Storybook shows its states (empty, loading, error, full), and the component tests reuse those stories.
