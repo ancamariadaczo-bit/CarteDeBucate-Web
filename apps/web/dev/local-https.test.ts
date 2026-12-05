@@ -4,7 +4,11 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
-import { apiTarget, readCertificate } from './local-https';
+import {
+  apiTarget,
+  MISSING_CERTIFICATE_WARNING,
+  readCertificate,
+} from './local-https';
 
 describe('apiTarget', () => {
   it("gives the backend's https profile when the setting is missing or empty", () => {
@@ -26,6 +30,14 @@ describe('apiTarget', () => {
   );
 });
 
+describe('the warning without a certificate', () => {
+  it('names the export command', () => {
+    expect(MISSING_CERTIFICATE_WARNING).toContain(
+      'mkdir -p .certs && dotnet dev-certs https --export-path .certs/localhost.pem --format Pem --no-password',
+    );
+  });
+});
+
 describe('readCertificate', () => {
   let dir: string;
 
@@ -33,11 +45,15 @@ describe('readCertificate', () => {
     rmSync(dir, { recursive: true, force: true });
   });
 
-  it('names the export command when the files are missing', () => {
+  it('gives nothing when the files are missing, so the dev server uses http', () => {
     dir = mkdtempSync(join(tmpdir(), 'cdb-certs-'));
-    expect(() => readCertificate(pathToFileURL(`${dir}/`))).toThrow(
-      'mkdir -p .certs && dotnet dev-certs https --export-path .certs/localhost.pem --format Pem --no-password',
-    );
+    expect(readCertificate(pathToFileURL(`${dir}/`))).toBeUndefined();
+  });
+
+  it('gives nothing when only the certificate is there', () => {
+    dir = mkdtempSync(join(tmpdir(), 'cdb-certs-'));
+    writeFileSync(join(dir, 'localhost.pem'), 'certificate');
+    expect(readCertificate(pathToFileURL(`${dir}/`))).toBeUndefined();
   });
 
   it('returns the contents of both files', () => {
@@ -45,9 +61,9 @@ describe('readCertificate', () => {
     writeFileSync(join(dir, 'localhost.pem'), 'certificate');
     writeFileSync(join(dir, 'localhost.key'), 'key');
 
-    const { cert, key } = readCertificate(pathToFileURL(`${dir}/`));
+    const certificate = readCertificate(pathToFileURL(`${dir}/`));
 
-    expect(cert.toString()).toBe('certificate');
-    expect(key.toString()).toBe('key');
+    expect(certificate?.cert.toString()).toBe('certificate');
+    expect(certificate?.key.toString()).toBe('key');
   });
 });
