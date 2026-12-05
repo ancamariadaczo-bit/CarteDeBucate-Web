@@ -17,12 +17,40 @@ repository. npm refuses another major version (`engine-strict`).
 Run `npm install` once at the root, for the whole workspace. `npm ci` gives an
 exact copy of the lockfile, as CI does.
 
-### Start
+### Certificate
 
-`npm run dev` starts the website in development and prints its URL. It switches
-to the Node version in `.nvmrc` by itself, through nvm, so no `nvm use` is
-needed first. It asks for port 5173 and takes the next free one when that is
-busy, so several worktrees can run at once.
+Once per machine, trust the .NET development certificate the backend uses:
+`dotnet dev-certs https --trust`. Then export it from the repository root:
+
+```bash
+mkdir -p .certs && dotnet dev-certs https --export-path .certs/localhost.pem --format Pem --no-password
+```
+
+The files land in `.certs/`, which git ignores. Each checkout needs its own
+export, agent worktrees in `.claude/worktrees/` included. Without them,
+`npm run dev` stops and prints this command.
+
+The certificate lasts a year. When the browser warns that it has expired, run
+`dotnet dev-certs https --clean`, then `--trust`, then the export again.
+
+### Start the app
+
+Start the backend with its https profile: `dotnet run --launch-profile https`
+in `CarteDeBucate.Web` of the repository `CarteDeBucate`. Then `npm run dev`
+starts the website in development, over https, and prints its URL, usually
+https://localhost:5173. Requests to `/api` go to the backend on
+https://localhost:7080.
+
+`npm run dev` switches to the Node version in `.nvmrc` by itself, through nvm,
+so no `nvm use` is needed first. It asks for port 5173 and takes the next free
+one when that is busy, so several worktrees can run at once.
+
+### Another backend
+
+Set `CDB_API_TARGET` to send `/api` elsewhere, for example
+`CDB_API_TARGET=https://localhost:7443 npm run dev`, or put the line
+`CDB_API_TARGET=https://localhost:7443` in `apps/web/.env.local`. Only https
+and a local host (`localhost`, `127.0.0.1`, `[::1]`) are accepted.
 
 ### Folders
 
