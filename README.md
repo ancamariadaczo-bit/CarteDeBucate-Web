@@ -1,9 +1,8 @@
 # Carte de bucate web app
 
 The web app of Carte de bucate, in React, Vite and TypeScript. It talks to the
-JSON API of the backend, which lives in the repository `CarteDeBucate`. The app
-is being built; see `AGENTS.md` for how work is done here and where the
-documentation lives.
+JSON API of the backend, which lives in the repository `CarteDeBucate`. See
+`AGENTS.md` for how work is done here and where the documentation lives.
 
 ## Run it locally
 
@@ -17,12 +16,43 @@ repository. npm refuses another major version (`engine-strict`).
 Run `npm install` once at the root, for the whole workspace. `npm ci` gives an
 exact copy of the lockfile, as CI does.
 
-### Start
+### Certificate
 
-`npm run dev` starts the website in development and prints its URL. It switches
-to the Node version in `.nvmrc` by itself, through nvm, so no `nvm use` is
-needed first. It asks for port 5173 and takes the next free one when that is
-busy, so several worktrees can run at once.
+The app serves https with the .NET development certificate the backend uses.
+Once per machine, trust it with `dotnet dev-certs https --trust` (macOS asks
+for your password). Everything else is automatic: when `.certs/` is missing,
+`npm run dev` exports the certificate there, in every checkout and agent
+worktree. Git ignores the folder.
+
+Without `dotnet`, or when the export fails, the app runs on http and Vite
+prints a warning with the export command:
+
+```bash
+mkdir -p .certs && dotnet dev-certs https --export-path .certs/localhost.pem --format Pem --no-password
+```
+
+The certificate lasts a year. When the browser warns that it has expired, run
+`dotnet dev-certs https --clean`, then `--trust`, then delete `.certs/`; the
+next `npm run dev` exports the new one.
+
+### Start the app
+
+Start the backend with its https profile: `dotnet run --launch-profile https`
+in `CarteDeBucate.Web` of the repository `CarteDeBucate`. Then `npm run dev`
+starts the website in development, over https (or http without a certificate),
+and prints its URL, usually https://localhost:5173. Requests to `/api` go to
+the backend on https://localhost:7080 either way.
+
+`npm run dev` switches to the Node version in `.nvmrc` by itself, through nvm,
+so no `nvm use` is needed first. It asks for port 5173 and takes the next free
+one when that is busy, so several worktrees can run at once.
+
+### Another backend
+
+Set `CDB_API_TARGET` to send `/api` elsewhere, for example
+`CDB_API_TARGET=https://localhost:7443 npm run dev`, or put the line
+`CDB_API_TARGET=https://localhost:7443` in `apps/web/.env.local`. Only https
+and a local host (`localhost`, `127.0.0.1`, `[::1]`) are accepted.
 
 ### Folders
 
@@ -33,6 +63,7 @@ busy, so several worktrees can run at once.
 | `packages/tokens` | The design tokens |
 | `packages/drawings` | The SVG drawings |
 | `packages/print` | The print layout shared with the extension |
+| `lint` | The tests of our own lint rules |
 
 ### Build
 
@@ -44,10 +75,16 @@ busy, so several worktrees can run at once.
 `npm run storybook` opens Storybook on http://localhost:6006;
 `npm run build:storybook` builds it into `apps/web/storybook-static`.
 
+### Format and lint
+
+`npm run format` fixes the formatting with Prettier; `npm run lint` lints with
+ESLint. Markdown files are not formatted.
+
 ### Checks
 
 `npm run check` runs every automatic check, in order, and stops at the first
-failure: the type check (`npm run typecheck`), the tests with coverage
+failure: the formatting (`npm run format:check`), the lint (`npm run lint`),
+the type check (`npm run typecheck`), the tests with coverage
 (`npm test`), the build, then the Storybook build. The skill
 `run-checks` runs it before every push, and skips it when a change touches only
 Markdown files. CI still runs it on the pull request.
@@ -149,6 +186,11 @@ the skill by name.
 4. The agent posts a comment `PR fix round N` on the pull request with a table
    of what was fixed, rejected or deferred, and why, and leaves a short reply
    on each line thread. It does not resolve threads, approve or merge.
+
+When an agent has already fixed comments without asking, for example through
+Claude Code's Auto-fix, it runs `pr-fix` right after on its own. It fixes only
+the rows that are clearly `FIX`, posts the `PR fix round N` comment with every
+other row marked `Open`, and asks the person about those.
 
 | Status | Meaning |
 | --- | --- |
