@@ -1,4 +1,5 @@
-import { icons, type IconDrawing, type IconName } from './icons';
+import type { IconDrawing } from './IconDrawing';
+import { icons, type IconName } from './icons';
 
 const iconSizeClasses = {
   16: 'size-4',
