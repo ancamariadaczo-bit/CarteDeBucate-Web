@@ -6,4 +6,8 @@ export { I18nProvider, RouterProvider } from 'react-aria-components';
 export { Divider, type DividerProps } from './Divider/Divider';
 export { Heading, type HeadingProps } from './Heading/Heading';
 export { Icon, type IconProps } from './Icon/Icon';
+export {
+  ProblemMessage,
+  type ProblemMessageProps,
+} from './ProblemMessage/ProblemMessage';
 export { Text, type TextProps } from './Text/Text';
