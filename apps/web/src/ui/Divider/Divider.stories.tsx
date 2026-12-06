@@ -1,4 +1,5 @@
 import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { Divider, type DividerProps } from '..';
 
 const meta = {
@@ -45,6 +46,23 @@ function sampleFor({ globals }: StoryContext) {
   return globals.locale === 'en-US' ? samples['en-US'] : samples['ro-RO'];
 }
 
+/**
+ * The browser reports a line's colour as rgb numbers, so these are the ink
+ * colour #111111 and the line colour #DEDEDE from the design tokens, written
+ * the way the browser gives them back.
+ */
+const inkInBrowser = 'rgb(17, 17, 17)';
+const lineInBrowser = 'rgb(222, 222, 222)';
+
+async function expectOneLine(canvasElement: HTMLElement, colour: string) {
+  const dividers = canvasElement.querySelectorAll('hr');
+  await expect(dividers).toHaveLength(1);
+  const style = getComputedStyle(dividers[0] as HTMLHRElement);
+  await expect(style.borderTopWidth).toBe('1px');
+  await expect(style.borderTopColor).toBe(colour);
+  await expect(style.borderBottomWidth).toBe('0px');
+}
+
 function Lines({
   kind,
   above,
@@ -68,6 +86,7 @@ export const Structure: Story = {
       below={sampleFor(context).rows[0]}
     />
   ),
+  play: ({ canvasElement }) => expectOneLine(canvasElement, inkInBrowser),
 };
 
 export const Row: Story = {
@@ -79,6 +98,7 @@ export const Row: Story = {
       below={sampleFor(context).rows[1]}
     />
   ),
+  play: ({ canvasElement }) => expectOneLine(canvasElement, lineInBrowser),
 };
 
 function Board({ title, text }: { title: string; text: Sample }) {
