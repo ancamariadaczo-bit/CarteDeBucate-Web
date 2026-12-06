@@ -1,12 +1,11 @@
 // The Foundations page of Storybook. It is never part of the app, so its
-// words are not translated. It reads the tokens themselves and draws each one
-// through the CSS variable the theme made from it, so it cannot drift from
-// tokens.json and shows at once when theme.css lacks a value.
+// words are not translated. It reads tokens.json itself, so it cannot drift
+// from it. Colours, type and radii are drawn through the theme's CSS
+// variables; sizes are drawn from their px values.
 import {
   banned,
   builtIns,
   prefixes,
-  sizeVariable,
   spacingSteps,
   tokens,
   uses,
@@ -140,22 +139,16 @@ export function StyleGuide() {
       <Section title="Sizes">
         <Table
           head={['', 'Token', 'Value', 'Use']}
-          rows={Object.entries(tokens.size).map(([name, px]) => {
-            const side = name.endsWith('-w') ? 'width' : 'height';
-            return [
-              <Box
-                key={name}
-                style={{
-                  [side]: `var(${sizeVariable(name)})`,
-                  [side === 'width' ? 'height' : 'width']:
-                    'var(--spacing-tick)',
-                }}
-              />,
-              name,
-              `${String(px)} px`,
-              uses[`size.${name}`],
-            ];
-          })}
+          rows={Object.entries(tokens.size).map(([name, px]) => [
+            <div
+              key={name}
+              className="h-2 bg-ink"
+              style={{ width: `${String(px)}px` }}
+            />,
+            name,
+            `${String(px)} px`,
+            uses[`size.${name}`],
+          ])}
         />
       </Section>
 

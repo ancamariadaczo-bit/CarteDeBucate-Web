@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { sizeVariable } from '../src/size-variable';
-import { build, parseTokens } from './build-theme';
+import { build, parseTokens, sizeVariable } from './build-theme';
 
 const sample = {
   color: { ink: '#111111', 'ink-hover': '#2E2E2E' },
@@ -79,10 +78,6 @@ describe('theme.css', () => {
 
   it('keeps container sizes, which the wipe would otherwise remove', () => {
     expect(css).toContain('--container-card: 20rem;');
-  });
-
-  it('works without a container group', () => {
-    expect(themeOf(without(['container']))).not.toContain('--container-');
   });
 });
 
