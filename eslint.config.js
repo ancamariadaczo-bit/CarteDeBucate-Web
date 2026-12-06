@@ -1,6 +1,7 @@
 import js from '@eslint/js';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import prettier from 'eslint-config-prettier/flat';
+import betterTailwind from 'eslint-plugin-better-tailwindcss';
 import boundaries from 'eslint-plugin-boundaries';
 import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
@@ -104,6 +105,42 @@ export default defineConfig([
                   element: { type: 'feature', fileInternalPath: 'index.ts' },
                 },
               },
+            },
+          ],
+        },
+      ],
+    },
+  },
+
+  // Only classes our theme defines: no Tailwind defaults, typos or bracket values.
+  {
+    files: ['apps/web/src/**/*.{ts,tsx}'],
+    plugins: { 'better-tailwindcss': betterTailwind },
+    settings: {
+      'better-tailwindcss': {
+        entryPoint: `${import.meta.dirname}/apps/web/src/styles.css`,
+        // By default the plugin skips class lists kept in objects and in most variables.
+        selectors: {
+          extends: [
+            {
+              kind: 'variable',
+              name: '^(?:.*Classes|classes)$',
+              match: [{ type: 'strings' }, { type: 'objectValues' }],
+            },
+          ],
+        },
+      },
+    },
+    rules: {
+      'better-tailwindcss/no-unknown-classes': 'error',
+      'better-tailwindcss/no-restricted-classes': [
+        'error',
+        {
+          restrict: [
+            {
+              pattern: '\\[',
+              message:
+                'Bracket values are not tokens. Use a class from packages/tokens/reference.md, or ask a person for a new token.',
             },
           ],
         },
