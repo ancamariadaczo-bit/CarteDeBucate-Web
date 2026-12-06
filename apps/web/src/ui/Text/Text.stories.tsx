@@ -2,8 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Text, type TextProps } from '../index';
 
 /**
- * Example sentences for Storybook only; the app passes its own translated text.
- * The Romanian one has long words and the letters ă â î ș ț, so we can see how lines wrap.
+ * These example sentences are only for Storybook. In the app, each screen passes its own translated text.
+ * The Romanian sentence has long words and the letters ă, â, î, ș and ț, so we can see how the lines wrap.
  */
 const samples = {
   'ro-RO':
