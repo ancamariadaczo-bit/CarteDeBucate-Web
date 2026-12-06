@@ -7,7 +7,7 @@ import { defineConfig } from 'vitest/config';
 // CI sets SKIP_STORY_TESTS when no interface file changed, to save installing the browser.
 const storyTests = {
   extends: true,
-  // Tailwind too, so the stories are tested with the look they ship with.
+  /** Tailwind is loaded here too, so the stories are tested with the same look they have in the app. */
   plugins: [
     tailwindcss(),
     storybookTest({ configDir: `${import.meta.dirname}/apps/web/.storybook` }),
