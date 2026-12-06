@@ -62,6 +62,37 @@ describe('style guide', () => {
     },
   );
 
+  it.each(Object.entries(tokens.motion.duration))(
+    'shows duration %s with %d ms',
+    (name, ms) => {
+      render(<Default />);
+      expect(
+        within(row(`duration-${name}`)).getByText(`${String(ms)} ms`),
+      ).toBeTruthy();
+    },
+  );
+
+  it.each(Object.entries(tokens.motion.ease))(
+    'shows easing %s with its curve',
+    (name, curve) => {
+      render(<Default />);
+      expect(within(row(`ease-${name}`)).getByText(curve)).toBeTruthy();
+    },
+  );
+
+  it('shows both loops, the breathing rows staggered', () => {
+    render(<Default />);
+    expect(
+      within(row('animate-turn')).getByText(
+        `${String(tokens.motion.loop.turn.duration)} ms, linear`,
+      ),
+    ).toBeTruthy();
+    const breathe = row('animate-breathe stagger-*');
+    for (const stagger of ['stagger-0', 'stagger-1', 'stagger-2']) {
+      expect(breathe.getElementsByClassName(stagger)).toHaveLength(1);
+    }
+  });
+
   it('shows the desk breakpoint', () => {
     render(<Default />);
     expect(within(row('desk')).getByText('900 px')).toBeTruthy();

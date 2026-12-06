@@ -5,6 +5,7 @@
 import {
   banned,
   builtIns,
+  motionRules,
   prefixes,
   spacingSteps,
   tokens,
@@ -50,6 +51,19 @@ function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
         ))}
       </tbody>
     </table>
+  );
+}
+
+// Moves when the pointer is over it, with the row's duration and curve.
+// Behind motion-safe:, so with reduced motion on it stands still.
+function Mover({ style }: { style: CSSProperties }) {
+  return (
+    <div className="group w-32 py-1">
+      <div
+        className="size-6 bg-ink transition motion-safe:group-hover:translate-x-24"
+        style={style}
+      />
+    </div>
   );
 }
 
@@ -199,6 +213,74 @@ export function StyleGuide() {
             uses[`breakpoint.${name}`],
           ])}
         />
+      </Section>
+
+      <Section title="Motion">
+        <p className="text-body">
+          Point at a square to see its duration or curve. With reduced motion
+          on, nothing moves and the loops stand still.
+        </p>
+        <Table
+          head={['', 'Token', 'Value', 'Use']}
+          rows={[
+            ...Object.entries(tokens.motion.duration).map(([name, ms]) => [
+              <Mover
+                key={name}
+                style={{
+                  transitionDuration: `var(--transition-duration-${name})`,
+                }}
+              />,
+              `duration-${name}`,
+              `${String(ms)} ms`,
+              uses[`motion.duration.${name}`],
+            ]),
+            ...Object.entries(tokens.motion.ease).map(([name, curve]) => [
+              <Mover
+                key={name}
+                style={{
+                  transitionDuration: 'var(--transition-duration-slow)',
+                  transitionTimingFunction: `var(--ease-${name})`,
+                }}
+              />,
+              `ease-${name}`,
+              curve,
+              uses[`motion.ease.${name}`],
+            ]),
+            [
+              <div
+                key="turn"
+                className="size-6 border-2 border-ink animate-turn"
+              />,
+              'animate-turn',
+              `${String(tokens.motion.loop.turn.duration)} ms, linear`,
+              uses['motion.loop.turn'],
+            ],
+            [
+              <div key="breathe" className="flex gap-2">
+                {['stagger-0', 'stagger-1', 'stagger-2'].map((stagger) => (
+                  <div
+                    key={stagger}
+                    className={`size-6 bg-ink animate-breathe ${stagger}`}
+                  />
+                ))}
+              </div>,
+              'animate-breathe stagger-*',
+              `${String(tokens.motion.loop.breathe.duration)} ms, ${String(tokens.motion.stagger)} ms apart`,
+              uses['motion.loop.breathe'],
+            ],
+            ...Object.entries(tokens.motion.hold).map(([name, ms]) => [
+              '',
+              `hold.${name}`,
+              `${String(ms)} ms`,
+              uses[`motion.hold.${name}`],
+            ]),
+          ]}
+        />
+        <ul className="flex list-disc flex-col gap-2 pl-6 text-body">
+          {motionRules.map((rule) => (
+            <li key={rule}>{rule}</li>
+          ))}
+        </ul>
       </Section>
 
       <Section title="Lines, focus and Tailwind's own classes">
