@@ -55,7 +55,7 @@ export function localHttps(certificateDir = CERTIFICATE_DIR): Plugin {
   let certificate: ReturnType<typeof readCertificate>;
   return {
     name: LOCAL_HTTPS_PLUGIN,
-    // Only for `npm run dev`: never for the build, never inside Vitest. Storybook removes it by name.
+    /** Only for `npm run dev`: never for the build, never inside Vitest. Storybook removes it by name. */
     apply: (_config, env) => env.command === 'serve' && !process.env.VITEST,
     config: (_config, env) => {
       const { CDB_API_TARGET } = loadEnv(env.mode, process.cwd(), 'CDB_');
@@ -64,7 +64,7 @@ export function localHttps(certificateDir = CERTIFICATE_DIR): Plugin {
         server: {
           https: certificate,
           proxy: {
-            // secure: false, because the backend's certificate is a development one.
+            /** secure: false, because the backend's certificate is a development one. */
             '/api': { target: apiTarget(CDB_API_TARGET), secure: false },
           },
         },

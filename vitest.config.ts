@@ -1,12 +1,17 @@
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
+import tailwindcss from '@tailwindcss/vite';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
 
-// Every story runs as a test in Chromium, with the accessibility check.
-// CI sets SKIP_STORY_TESTS when no interface file changed, to save installing the browser.
+/**
+ * Every story runs as a test in Chromium, with the accessibility check.
+ * CI sets SKIP_STORY_TESTS when no interface file changed, to save installing the browser.
+ */
 const storyTests = {
   extends: true,
+  /** Tailwind is loaded here too, so the stories are tested with the same look they have in the app. */
   plugins: [
+    tailwindcss(),
     storybookTest({ configDir: `${import.meta.dirname}/apps/web/.storybook` }),
   ],
   test: {
@@ -22,7 +27,7 @@ const storyTests = {
 
 export default defineConfig({
   test: {
-    // Add a package here when it gets its first test.
+    /** Add a package here when it gets its first test. */
     projects: [
       'apps/web',
       'packages/core',

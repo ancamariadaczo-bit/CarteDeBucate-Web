@@ -39,7 +39,7 @@ const preview: Preview = {
         },
       },
     },
-    // An accessibility problem fails the story's test, not only a warning in the panel.
+    /** An accessibility problem fails the story's test, not only a warning in the panel. */
     a11y: { test: 'error' },
   },
 };
