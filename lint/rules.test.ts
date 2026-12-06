@@ -24,7 +24,8 @@ async function classProblems(fixture: string): Promise<string[]> {
   if (!result) throw new Error(`ESLint returned no result for ${fixture}.`);
   const lines = (result.source ?? '').split('\n');
   return result.messages.map(({ line, column, endColumn, ruleId }) => {
-    const className = lines[line - 1]?.slice(column - 1, endColumn - 1);
+    const end = endColumn === undefined ? undefined : endColumn - 1;
+    const className = lines[line - 1]?.slice(column - 1, end);
     return `${className ?? ''} ${ruleId ?? ''}`;
   });
 }
