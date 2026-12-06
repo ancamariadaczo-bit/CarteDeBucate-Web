@@ -44,15 +44,17 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Display: Story = {
+  name: 'Display (h1)',
   args: { level: 1, look: 'display', children: samples.display.ro },
 };
 
 export const Title: Story = {
+  name: 'Title (h2)',
   args: { level: 2, look: 'title', children: samples.title.ro },
 };
 
 export const SectionHeading: Story = {
-  name: 'Heading',
+  name: 'Heading (h3)',
   args: { level: 3, look: 'heading', children: samples.heading.ro },
 };
 
