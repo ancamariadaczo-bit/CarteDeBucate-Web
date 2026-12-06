@@ -1,4 +1,5 @@
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
+import tailwindcss from '@tailwindcss/vite';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
 
@@ -8,7 +9,9 @@ import { defineConfig } from 'vitest/config';
  */
 const storyTests = {
   extends: true,
+  /** Tailwind is loaded here too, so the stories are tested with the same look they have in the app. */
   plugins: [
+    tailwindcss(),
     storybookTest({ configDir: `${import.meta.dirname}/apps/web/.storybook` }),
   ],
   test: {

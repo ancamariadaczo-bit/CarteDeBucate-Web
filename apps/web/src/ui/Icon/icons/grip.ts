@@ -1,0 +1,13 @@
+import type { IconDrawing } from '../IconDrawing';
+
+export const grip: IconDrawing = {
+  shapes: [
+    { cx: 9, cy: 6, r: 1.5 },
+    { cx: 15, cy: 6, r: 1.5 },
+    { cx: 9, cy: 12, r: 1.5 },
+    { cx: 15, cy: 12, r: 1.5 },
+    { cx: 9, cy: 18, r: 1.5 },
+    { cx: 15, cy: 18, r: 1.5 },
+  ],
+  isFilled: true,
+};
