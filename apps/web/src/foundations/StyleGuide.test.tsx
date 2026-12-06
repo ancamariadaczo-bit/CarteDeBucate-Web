@@ -2,6 +2,7 @@ import { tokens } from '@cdb/tokens';
 import { composeStories } from '@storybook/react-vite';
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { glyphTestLine } from './StyleGuide';
 import * as stories from './StyleGuide.stories';
 
 const { Default } = composeStories(stories);
@@ -47,6 +48,16 @@ describe('style guide', () => {
       render(<Default />);
       expect(
         within(row(`rounded-${name}`)).getByText(`${String(px)} px`),
+      ).toBeTruthy();
+    },
+  );
+
+  it.each(Object.entries(tokens.font.weight))(
+    'shows the glyph test line at weight %s',
+    (name, weight) => {
+      render(<Default />);
+      expect(
+        within(row(`font-${name} ${String(weight)}`)).getByText(glyphTestLine),
       ).toBeTruthy();
     },
   );
