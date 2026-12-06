@@ -7,3 +7,4 @@ export const fullRadius = <p className="rounded-full" />;
 export const focusRing = <p className="focus-visible:outline-2" />;
 
 export const buttonClasses = { main: 'bg-ink text-paper' };
+export const subclasses = 'bg-gray-500';

@@ -118,7 +118,7 @@ export default defineConfig([
     plugins: { 'better-tailwindcss': betterTailwind },
     settings: {
       'better-tailwindcss': {
-        entryPoint: 'apps/web/src/styles.css',
+        entryPoint: `${import.meta.dirname}/apps/web/src/styles.css`,
         // By default the plugin skips class lists kept in objects and in most variables.
         selectors: {
           extends: [

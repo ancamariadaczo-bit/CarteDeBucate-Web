@@ -106,13 +106,14 @@ describe('classes the theme defines', () => {
         'bg-inc better-tailwindcss/no-unknown-classes',
         'bg-gray-500 better-tailwindcss/no-unknown-classes',
         'text-blue-500 better-tailwindcss/no-unknown-classes',
+        'bg-gray-500 better-tailwindcss/no-unknown-classes',
       ]);
     },
     timeout,
   );
 
   it(
-    'allows token classes with the control-state and desk prefixes',
+    'allows token classes with the control-state and desk prefixes, and ignores other variables',
     async () => {
       expect(
         await classProblems('apps/web/src/__lint-fixtures__/known-classes.tsx'),

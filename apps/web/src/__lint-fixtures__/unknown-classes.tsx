@@ -10,3 +10,4 @@ export const typo = <p className="bg-inc" />;
 
 export const buttonClasses = { main: 'bg-gray-500' };
 export const linkClasses = 'text-blue-500';
+export const classes = { main: 'bg-gray-500' };
