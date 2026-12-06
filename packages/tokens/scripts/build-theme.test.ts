@@ -309,7 +309,7 @@ describe('the committed files', () => {
     ({ group, name }) => {
       const variable = variables[group]?.(name);
       expect(css).toContain(`\n  ${String(variable)}: `);
-      // Motion tokens keep their kind in the name: duration.fast, ease.enter.
+      /** Motion tokens keep their kind in the name: duration.fast, ease.enter. */
       const token = group in tokens.motion ? `${group}.${name}` : name;
       expect(reference).toContain(`| ${token} |`);
     },

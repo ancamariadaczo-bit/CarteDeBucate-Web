@@ -1,6 +1,8 @@
-// The words around the values: what each token is for, and the rules for
-// using the classes. The reference and the Storybook style guide both read
-// this file, so they say the same thing.
+/**
+ * The words around the values: what each token is for, and the rules for
+ * using the classes. The reference and the Storybook style guide both read
+ * this file, so they say the same thing.
+ */
 
 export const uses: Record<string, string> = {
   'color.ink': 'Text, lines, outline buttons, filled and selected controls',
