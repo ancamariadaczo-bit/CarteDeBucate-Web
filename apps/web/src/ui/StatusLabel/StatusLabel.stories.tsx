@@ -11,8 +11,9 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /**
- * Example words for Storybook only; the app gets its words from translations.
- * They are the six recipe statuses the app has today.
+ * These example words are only used in Storybook. In the app, every word a
+ * user sees comes from the translations. The six words here are the recipe
+ * statuses the app has today, in Romanian and in English.
  */
 const samples = {
   'ro-RO': [
