@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Text, type TextProps } from '../index';
 
-// Story text is sample data in Storybook, not app text. Long Romanian words show the wrapping.
+/**
+ * Example sentences for Storybook only; the app passes its own translated text.
+ * The Romanian one has long words and the letters ă â î ș ț, so we can see how lines wrap.
+ */
 const samples = {
   'ro-RO':
     'Încălziți uleiul într-o tigaie adâncă, adăugați ceapa tăiată mărunt și amestecați până devine aurie și parfumată.',
@@ -41,7 +44,9 @@ export const ReadingGrey: Story = { args: { look: 'reading', tone: 'grey' } };
 const looks: TextProps['look'][] = ['body', 'small', 'reading'];
 const tones: NonNullable<TextProps['tone']>[] = ['ink', 'grey'];
 
-// Every look and tone, at the phone and desktop widths from the Storybook viewports.
+/**
+ * The board shows every look and tone twice: at phone width (390 px) and at desktop width (1280 px).
+ */
 const widthClasses = ['w-97.5', 'w-320'];
 
 export const Board: Story = {
