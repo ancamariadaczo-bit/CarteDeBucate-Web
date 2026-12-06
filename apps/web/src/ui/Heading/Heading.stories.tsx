@@ -1,8 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Heading, type HeadingProps } from './Heading';
 
-// Story text is sample data in Storybook, not app text. Romanian is the
-// default, with diacritics and long words so wrapping shows.
+/**
+ * Sample text for Storybook only; the app passes its own translated text.
+ * Romanian comes first and uses ă â î ș ț and long words, so we can see
+ * the letters and the line breaks.
+ */
 const samples: Record<HeadingProps['look'], { ro: string; en: string }> = {
   display: {
     ro: 'Ciorbă rădăuțeană cu smântână și usturoi',

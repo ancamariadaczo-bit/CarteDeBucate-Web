@@ -13,7 +13,10 @@ const headingClasses = {
   heading: 'text-heading text-ink',
 };
 
-// React Aria's Heading, so a Dialog can take it as its title.
+/**
+ * Built on React Aria's Heading rather than a plain h1 to h3, because a
+ * Dialog built later can then use this heading as its title.
+ */
 export function Heading({ level, look, children }: HeadingProps) {
   return (
     <AriaHeading level={level} className={headingClasses[look]}>
