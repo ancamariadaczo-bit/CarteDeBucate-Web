@@ -3,6 +3,7 @@ import { expect } from 'storybook/test';
 import { Divider, type DividerProps } from '..';
 
 const meta = {
+  title: 'Blocks/Divider',
   component: Divider,
   parameters: { layout: 'padded' },
 } satisfies Meta<typeof Divider>;
