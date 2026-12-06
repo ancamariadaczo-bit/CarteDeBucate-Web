@@ -3,18 +3,20 @@ import { fileURLToPath } from 'node:url';
 import tseslint from 'typescript-eslint';
 import { describe, expect, it } from 'vitest';
 
-// The fixtures sit at real paths, so the real eslint.config.js applies to them.
-// The main lint run ignores them; ignore: false lints them here.
+/**
+ * The fixtures sit at real paths, so the real eslint.config.js applies to them.
+ * The main lint run ignores them; ignore: false lints them here.
+ */
 const cwd = fileURLToPath(new URL('..', import.meta.url));
 const eslint = new ESLint({ cwd, ignore: false });
 
-// Code with no file on disk: the type-aware rules need a real file, so they are off here.
+/** Code with no file on disk: the type-aware rules need a real file, so they are off here. */
 const inlineEslint = new ESLint({
   cwd,
   overrideConfig: tseslint.configs.disableTypeChecked,
 });
 
-// The first run loads typescript-eslint, which can pass the 5-second default on a cold runner.
+/** The first run loads typescript-eslint, which can pass the 5-second default on a cold runner. */
 const timeout = 30_000;
 
 async function inlineRuleIds(
@@ -252,6 +254,37 @@ describe('classes the theme defines', () => {
     'allows %s',
     async (code) => {
       expect(await inlineRuleIds(code, appFile)).toEqual([]);
+    },
+    timeout,
+  );
+});
+
+describe('comment style', () => {
+  const file = 'apps/web/src/features/recipes/Recipe.ts';
+  const style = 'local/comment-style';
+
+  it.each([
+    '/** A comment that stays. */\nexport const a = 1;',
+    '// CDB-57 deletes this example.\nexport const a = 1;',
+    '/// <reference types="vite/client" />\nexport const a = 1;',
+    '// eslint-disable-next-line no-console\nconsole.log(1);',
+    '/* eslint-disable no-console */\nconsole.log(1);',
+    '// @ts-expect-error the value is wrong on purpose\nexport const a: number = "1";',
+  ])(
+    'allows %s',
+    async (code) => {
+      expect(await inlineRuleIds(code, file)).not.toContain(style);
+    },
+    timeout,
+  );
+
+  it.each([
+    '// A comment that stays.\nexport const a = 1;',
+    '/* A comment with one star. */\nexport const a = 1;',
+  ])(
+    'rejects %s',
+    async (code) => {
+      expect(await inlineRuleIds(code, file)).toContain(style);
     },
     timeout,
   );

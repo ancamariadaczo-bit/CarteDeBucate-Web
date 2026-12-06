@@ -34,7 +34,7 @@ describe('localHttps', () => {
     rmSync(dir, { recursive: true, force: true });
   });
 
-  // Runs the plugin's two hooks as Vite does for `npm run dev`.
+  /** Runs the plugin's two hooks as Vite does for `npm run dev`. */
   async function startDevServer(): Promise<{
     config: UserConfig;
     warn: ReturnType<typeof vi.fn>;

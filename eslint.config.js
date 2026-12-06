@@ -13,6 +13,42 @@ const outsideUi =
 const browserFree =
   'packages/core must also run outside a browser: the phone app imports it. Pass what you need in from the app.';
 
+/**
+ * Comment style, from web.md rule 13. A comment that stays is a doc comment,
+ * so editors show it on hover. A line comment is allowed only for a temporary
+ * note that names the work item which removes it, and for the directives that
+ * tools read and that work only in their own form.
+ */
+const toolDirective =
+  /^(\/\s*<reference\b|\s*eslint[- ]|\s*@ts-|\s*@vitest-environment\b|\s*prettier-ignore\b|\s*global\s)/;
+const workItem = /\bCDB-\d+\b/;
+
+const commentStyle = {
+  meta: {
+    type: 'suggestion',
+    messages: {
+      lineComment:
+        'Write a comment that stays as /** ... */. A // comment is only for a temporary note that names its work item (CDB-n).',
+      blockComment: 'Write a comment as /** ... */, with two stars.',
+    },
+  },
+  create(context) {
+    return {
+      Program() {
+        for (const comment of context.sourceCode.getAllComments()) {
+          if (toolDirective.test(comment.value)) continue;
+          if (comment.type === 'Line' && !workItem.test(comment.value)) {
+            context.report({ loc: comment.loc, messageId: 'lineComment' });
+          }
+          if (comment.type === 'Block' && !comment.value.startsWith('*')) {
+            context.report({ loc: comment.loc, messageId: 'blockComment' });
+          }
+        }
+      },
+    };
+  },
+};
+
 export default defineConfig([
   globalIgnores([
     '**/dist/',
@@ -20,11 +56,11 @@ export default defineConfig([
     '**/coverage/',
     '.certs/',
     '.drafts/',
-    // Copies of the files in CarteDeBucate; they change there first.
+    /** Copies of the files in CarteDeBucate; they change there first. */
     '.agents/',
-    // Agent worktrees: other checkouts of this repository.
+    /** Agent worktrees: other checkouts of this repository. */
     '.claude/',
-    // Broken on purpose; lint/rules.test.ts lints them.
+    /** Broken on purpose; lint/rules.test.ts lints them. */
     '**/__lint-fixture*/',
   ]),
 
@@ -38,7 +74,7 @@ export default defineConfig([
       },
     },
   },
-  // Linted without type information: the type checker still checks them through tsc.
+  /** Linted without type information: the type checker still checks them through tsc. */
   {
     files: [
       '**/*.js',
@@ -54,7 +90,7 @@ export default defineConfig([
     extends: [reactHooks.configs.flat.recommended],
   },
 
-  // Browser-free core.
+  /** Browser-free core. */
   {
     files: ['packages/core/**/*.ts'],
     rules: {
@@ -81,7 +117,7 @@ export default defineConfig([
     },
   },
 
-  // Doors: another feature, and the building blocks, are reached only through their index.ts.
+  /** Doors: another feature, and the building blocks, are reached only through their index.ts. */
   {
     files: ['apps/web/src/**/*.{ts,tsx}'],
     plugins: { boundaries },
@@ -126,7 +162,7 @@ export default defineConfig([
     },
   },
 
-  // Screens build from our blocks, so React Aria is imported only inside src/ui.
+  /** Screens build from our blocks, so React Aria is imported only inside src/ui. */
   {
     files: ['apps/web/**/*.{ts,tsx}'],
     ignores: ['apps/web/src/ui/**'],
@@ -143,14 +179,14 @@ export default defineConfig([
     },
   },
 
-  // Only classes our theme defines: no Tailwind defaults, typos or bracket values.
+  /** Only classes our theme defines: no Tailwind defaults, typos or bracket values. */
   {
     files: ['apps/web/src/**/*.{ts,tsx}'],
     plugins: { 'better-tailwindcss': betterTailwind },
     settings: {
       'better-tailwindcss': {
         entryPoint: `${import.meta.dirname}/apps/web/src/styles.css`,
-        // By default the plugin skips class lists kept in objects and in most variables.
+        /** By default the plugin skips class lists kept in objects and in most variables. */
         selectors: {
           extends: [
             {
@@ -174,7 +210,7 @@ export default defineConfig([
                 'Bracket values are not tokens. Use a class from packages/tokens/reference.md, or ask a person for a new token.',
             },
             {
-              // Tailwind accepts any number as a duration or delay, even behind a prefix.
+              /** Tailwind accepts any number as a duration or delay, even behind a prefix. */
               pattern: '(^|:)!?(duration|delay)-\\d',
               message:
                 'Bare durations and delays are not tokens. Use duration-fast, duration-base or duration-slow, and stagger-* for loops.',
@@ -183,6 +219,14 @@ export default defineConfig([
         },
       ],
     },
+  },
+
+  /** Comments that stay are doc comments (web.md rule 13). */
+  {
+    files: ['**/*.{js,ts,tsx}'],
+    ignores: ['**/__lint-fixture*/**'],
+    plugins: { local: { rules: { 'comment-style': commentStyle } } },
+    rules: { 'local/comment-style': 'error' },
   },
 
   prettier,
