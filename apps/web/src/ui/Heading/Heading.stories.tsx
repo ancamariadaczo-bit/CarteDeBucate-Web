@@ -44,28 +44,39 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Display: Story = {
-  name: 'Display (h1)',
   args: { level: 1, look: 'display', children: samples.display.ro },
 };
 
 export const Title: Story = {
-  name: 'Title (h2)',
   args: { level: 2, look: 'title', children: samples.title.ro },
 };
 
 export const SectionHeading: Story = {
-  name: 'Heading (h3)',
+  name: 'Heading',
   args: { level: 3, look: 'heading', children: samples.heading.ro },
 };
 
+/**
+ * Every look on one board, for the picture check. The label on the left names
+ * the look and its level; on a phone it sits above the heading instead.
+ */
 const board: Story = {
   args: Display.args,
+  parameters: { controls: { disable: true } },
   render: (_args, { globals }) => (
     <div className="flex flex-col gap-8 p-4">
       {looks.map(({ look, level }) => (
-        <Heading key={look} level={level} look={look}>
-          {sample(look, globals.locale)}
-        </Heading>
+        <div
+          key={look}
+          className="flex flex-col gap-2 desk:flex-row desk:items-baseline desk:gap-8"
+        >
+          <p className="w-40 shrink-0 text-label text-grey uppercase">
+            {look} · h{level}
+          </p>
+          <Heading level={level} look={look}>
+            {sample(look, globals.locale)}
+          </Heading>
+        </div>
       ))}
     </div>
   ),
