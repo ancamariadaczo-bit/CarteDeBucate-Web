@@ -32,7 +32,7 @@ const looks = [
 ] as const;
 
 const meta = {
-  title: 'Building blocks/Heading',
+  title: 'Blocks/Heading',
   component: Heading,
   render: (args, { globals }) => (
     <Heading {...args}>{sample(args.look, globals.locale)}</Heading>
