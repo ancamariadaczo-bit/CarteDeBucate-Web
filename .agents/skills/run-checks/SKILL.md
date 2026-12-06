@@ -35,9 +35,9 @@ It runs, in this order, and stops at the first failure:
 
 1. `npm run format:check`: Prettier checks the formatting. `npm run format` fixes it.
 2. `npm run tokens:check`: fails when `packages/tokens/theme.css` or `reference.md` differ from what `packages/tokens/src/tokens.json` makes. `npm run tokens:build` rewrites them; commit the result, never edit them by hand.
-3. `npm run lint`: ESLint, with no warning allowed. It includes the two project rules: no browser code in `packages/core`, and another feature only through its door `index.ts`.
+3. `npm run lint`: ESLint, with no warning allowed. It includes the project rules: no browser code in `packages/core`; another feature only through its door `index.ts`; and in `apps/web/src`, only classes the theme defines, with no bracket values, in `className` and in variables named `classes` or `…Classes` (strings and object values). For a class it rejects, pick one from `packages/tokens/reference.md`; if none fits, ask a person.
 4. `npm run typecheck`: the TypeScript type check of the root and of every workspace.
-5. `npm run test`: every Vitest test, with line coverage; it fails below 90% of lines. The tests in `lint/` prove the two project lint rules; the tests in `packages/tokens/scripts` prove the theme script.
+5. `npm run test`: every Vitest test, with line coverage; it fails below 90% of lines. The tests in `lint/` prove the project lint rules; the tests in `packages/tokens/scripts` prove the theme script.
 6. `npm run build`: the build of the website into `apps/web/dist`.
 7. `npm run build:storybook`: the Storybook build into `apps/web/storybook-static`.
 

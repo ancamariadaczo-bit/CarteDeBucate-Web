@@ -1,16 +1,30 @@
 import { ESLint } from 'eslint';
 import { fileURLToPath } from 'node:url';
+import tseslint from 'typescript-eslint';
 import { describe, expect, it } from 'vitest';
 
 // The fixtures sit at real paths, so the real eslint.config.js applies to them.
 // The main lint run ignores them; ignore: false lints them here.
-const eslint = new ESLint({
-  cwd: fileURLToPath(new URL('..', import.meta.url)),
-  ignore: false,
+const cwd = fileURLToPath(new URL('..', import.meta.url));
+const eslint = new ESLint({ cwd, ignore: false });
+
+// Code with no file on disk: the type-aware rules need a real file, so they are off here.
+const inlineEslint = new ESLint({
+  cwd,
+  overrideConfig: tseslint.configs.disableTypeChecked,
 });
 
 // The first run loads typescript-eslint, which can pass the 5-second default on a cold runner.
 const timeout = 30_000;
+
+async function inlineRuleIds(
+  code: string,
+  filePath: string,
+): Promise<(string | null)[]> {
+  const [result] = await inlineEslint.lintText(code, { filePath });
+  if (!result) throw new Error(`ESLint returned no result for ${filePath}.`);
+  return result.messages.map((message) => message.ruleId).sort();
+}
 
 async function ruleIds(fixture: string): Promise<(string | null)[]> {
   const [result] = await eslint.lintFiles([fixture]);
@@ -69,6 +83,71 @@ describe('feature doors', () => {
           'apps/web/src/features/__lint-fixture-caller__/uses-door.ts',
         ),
       ).toEqual([]);
+    },
+    timeout,
+  );
+});
+
+describe('classes the theme defines', () => {
+  const appFile = 'apps/web/src/Example.tsx';
+  const unknown = 'better-tailwindcss/no-unknown-classes';
+  const bracket = 'better-tailwindcss/no-restricted-classes';
+  const inClassName = (classes: string) =>
+    `export const example = <p className="${classes}" />;`;
+
+  it.each([
+    ['p-[13px]', bracket],
+    ['bg-[#123456]', bracket],
+    ['@min-[400px]:px-4', bracket],
+    ['bg-gray-500', unknown],
+    ['rounded-lg', unknown],
+    ['shadow-md', unknown],
+    ['hovered:bg-ink', unknown],
+    ['md:px-4', unknown],
+    ['bg-inc', unknown],
+  ])(
+    'rejects %s in className',
+    async (classes, rule) => {
+      expect(await inlineRuleIds(inClassName(classes), appFile)).toEqual([
+        rule,
+      ]);
+    },
+    timeout,
+  );
+
+  it.each([
+    'bg-ink hover:bg-ink-hover pressed:bg-ink-pressed',
+    'px-3.5',
+    'desk:px-14',
+    'rounded-full',
+    'focus-visible:outline-2',
+  ])(
+    'allows %s in className',
+    async (classes) => {
+      expect(await inlineRuleIds(inClassName(classes), appFile)).toEqual([]);
+    },
+    timeout,
+  );
+
+  it.each([
+    "export const buttonClasses = { main: 'bg-gray-500' };",
+    "export const linkClasses = 'text-blue-500';",
+    "export const classes = { main: 'bg-gray-500' };",
+  ])(
+    'rejects an unknown class in %s',
+    async (code) => {
+      expect(await inlineRuleIds(code, appFile)).toEqual([unknown]);
+    },
+    timeout,
+  );
+
+  it.each([
+    "export const buttonClasses = { main: 'bg-ink text-paper' };",
+    "export const subclasses = 'bg-gray-500';",
+  ])(
+    'allows %s',
+    async (code) => {
+      expect(await inlineRuleIds(code, appFile)).toEqual([]);
     },
     timeout,
   );
