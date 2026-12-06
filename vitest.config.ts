@@ -1,4 +1,5 @@
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
+import tailwindcss from '@tailwindcss/vite';
 import { playwright } from '@vitest/browser-playwright';
 import { defineConfig } from 'vitest/config';
 
@@ -6,7 +7,9 @@ import { defineConfig } from 'vitest/config';
 // CI sets SKIP_STORY_TESTS when no interface file changed, to save installing the browser.
 const storyTests = {
   extends: true,
+  // Tailwind too, so the stories are tested with the look they ship with.
   plugins: [
+    tailwindcss(),
     storybookTest({ configDir: `${import.meta.dirname}/apps/web/.storybook` }),
   ],
   test: {

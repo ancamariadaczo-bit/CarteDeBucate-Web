@@ -90,8 +90,7 @@ describe('feature doors', () => {
 
 describe('building blocks door', () => {
   const screenFile = 'apps/web/src/features/recipes/RecipeList.tsx';
-  const insideImport =
-    "export { inside } from '../../ui/__lint-fixture__/inside';";
+  const insideImport = "export { Icon } from '../../ui/Icon/Icon';";
 
   it(
     'rejects an import of src/ui past its door',
@@ -121,7 +120,7 @@ describe('building blocks door', () => {
     async () => {
       expect(
         await inlineRuleIds(
-          "export { inside } from './__lint-fixture__/inside';",
+          "export { Icon } from './Icon/Icon';",
           'apps/web/src/ui/Button.tsx',
         ),
       ).toEqual([]);
