@@ -99,6 +99,11 @@ export const builtIns = [
   },
   { classes: 'border-b border-line', value: '1 px #DEDEDE', use: 'Row line' },
   {
+    classes: 'border-0 border-t',
+    value: '1 px on top only',
+    use: 'Divider: a line drawn on its top edge, with border-ink or border-line',
+  },
+  {
     classes: 'border-2 border-ink',
     value: '2 px #111111',
     use: 'Field in use',
