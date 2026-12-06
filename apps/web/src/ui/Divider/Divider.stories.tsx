@@ -1,0 +1,118 @@
+import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
+import { Divider, type DividerProps } from '..';
+
+const meta = {
+  component: Divider,
+  parameters: { layout: 'padded' },
+} satisfies Meta<typeof Divider>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
+
+type Sample = {
+  section: string;
+  rows: [string, string, string];
+  phone: string;
+  desktop: string;
+};
+
+// Story text is sample data in Storybook, not app text.
+const samples: Record<'ro-RO' | 'en-US', Sample> = {
+  'ro-RO': {
+    section: 'Ingrediente',
+    rows: [
+      '2 linguri de ulei de măsline extravirgin',
+      'o legătură de pătrunjel și mărar tocate',
+      'brânză sărată de burduf, rasă mărunt',
+    ],
+    phone: 'Telefon',
+    desktop: 'Calculator',
+  },
+  'en-US': {
+    section: 'Ingredients',
+    rows: [
+      '2 tablespoons of extra virgin olive oil',
+      'a bunch of parsley and dill, chopped',
+      'salty sheep cheese, finely grated',
+    ],
+    phone: 'Phone',
+    desktop: 'Desktop',
+  },
+};
+
+function sampleFor({ globals }: StoryContext) {
+  return globals.locale === 'en-US' ? samples['en-US'] : samples['ro-RO'];
+}
+
+function Lines({
+  kind,
+  above,
+  below,
+}: DividerProps & { above: string; below: string }) {
+  return (
+    <div className="flex flex-col gap-3.5 text-body text-ink">
+      <p>{above}</p>
+      <Divider kind={kind} />
+      <p>{below}</p>
+    </div>
+  );
+}
+
+export const Structure: Story = {
+  args: { kind: 'structure' },
+  render: (args, context) => (
+    <Lines
+      kind={args.kind}
+      above={sampleFor(context).section}
+      below={sampleFor(context).rows[0]}
+    />
+  ),
+};
+
+export const Row: Story = {
+  args: { kind: 'row' },
+  render: (args, context) => (
+    <Lines
+      kind={args.kind}
+      above={sampleFor(context).rows[0]}
+      below={sampleFor(context).rows[1]}
+    />
+  ),
+};
+
+function Board({ title, text }: { title: string; text: Sample }) {
+  return (
+    <div className="flex flex-col gap-3">
+      <p className="text-label text-grey uppercase">{title}</p>
+      <div className="flex flex-col gap-3.5 text-body text-ink">
+        <p className="text-heading">{text.section}</p>
+        <Divider kind="structure" />
+        {text.rows.map((row, index) => (
+          <div key={row} className="flex flex-col gap-3.5">
+            {index > 0 && <Divider kind="row" />}
+            <p>{row}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export const AllKinds: Story = {
+  args: { kind: 'structure' },
+  parameters: { layout: 'fullscreen' },
+  render: (_args, context) => {
+    const text = sampleFor(context);
+    return (
+      <div className="flex items-start gap-11 p-6">
+        <div className="w-97.5">
+          <Board title={text.phone} text={text} />
+        </div>
+        <div className="w-320">
+          <Board title={text.desktop} text={text} />
+        </div>
+      </div>
+    );
+  },
+};
