@@ -34,7 +34,7 @@ const buttonVariantClasses = {
   danger:
     'rounded-pill border border-red bg-paper text-red hover:bg-red-hover pressed:bg-red-pressed disabled:border-line disabled:text-off-text',
   plain:
-    'rounded-focus bg-transparent px-1.5 text-ink underline decoration-1 underline-offset-4 hover:decoration-2 pressed:text-grey disabled:text-off-text disabled:no-underline',
+    'rounded-focus px-1.5 text-ink underline decoration-1 underline-offset-4 hover:decoration-2 pressed:text-grey disabled:text-off-text disabled:no-underline',
 };
 
 /**

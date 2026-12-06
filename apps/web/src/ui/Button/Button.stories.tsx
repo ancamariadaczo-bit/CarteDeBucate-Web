@@ -162,6 +162,17 @@ export const LargeOnPhone: Story = {
   },
 };
 
+/** The same button from the desktop width up is the default size. */
+export const LargeOnDesktop: Story = {
+  ...textStory('save', { variant: 'main', size: 'large-on-phone' }),
+  globals: { viewport: { value: 'desktop' } },
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole('button');
+    await expect(button.getBoundingClientRect().height).toBe(46);
+    await expect(getComputedStyle(button).fontSize).toBe('15px');
+  },
+};
+
 export const AsLink: Story = {
   ...textStory('newRecipe', {
     variant: 'main',

@@ -149,6 +149,12 @@ export const builtIns = [
     value: 'transparent',
     use: 'Start or end of a fade, with entering: or exiting:',
   },
+  {
+    classes:
+      'underline underline-offset-4 decoration-1 decoration-2 no-underline',
+    value: '1 px line, 4 px below the letters; 2 px under the pointer',
+    use: 'Plain button and link; no-underline when not available',
+  },
 ];
 
 /** The state and width prefixes. */
