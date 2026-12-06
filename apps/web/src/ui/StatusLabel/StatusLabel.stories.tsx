@@ -10,7 +10,10 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-// Story samples are sample data in Storybook, not app text. They are today's six recipe statuses.
+/**
+ * Example words for Storybook only; the app gets its words from translations.
+ * They are the six recipe statuses the app has today.
+ */
 const samples = {
   'ro-RO': [
     'Salvată',
