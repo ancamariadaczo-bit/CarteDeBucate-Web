@@ -97,6 +97,32 @@ The unit is 4 px, so a class number is px ÷ 4: `p-4` is 16 px. Every padding, m
 
 None yet. A component that needs a container query gets its sizes added to tokens.json through its own design, reviewed by a person.
 
+## Motion
+
+A plain `transition` or `transition-colors` runs at `duration-fast` with `ease-enter`. With reduced motion on, the theme shortens every duration to fast and stops the loops.
+
+| Token | Class | Value | Use |
+| --- | --- | --- | --- |
+| duration.fast | `duration-fast` | 120 ms | Default; state changes; leaving after base; the reduced-motion fade |
+| duration.base | `duration-base` | 200 ms | Appearing |
+| duration.slow | `duration-slow` | 320 ms | Larger moves such as a dialog |
+| ease.enter | `ease-enter` | cubic-bezier(0.2, 0, 0, 1) | Appearing and moving; default |
+| ease.leave | `ease-leave` | cubic-bezier(0.4, 0, 1, 1) | Leaving |
+| stagger | `stagger-0`, `stagger-1`, `stagger-2` | 120 ms × n (animation delay) | Rows of loading shapes |
+| loop.turn | `animate-turn` | one full turn per 900 ms, linear | Waiting ring in Button |
+| loop.breathe | `animate-breathe` | opacity 100% to 45% and back, 1400 ms, ease-in-out | Loading shapes |
+| hold.message | none (JavaScript: `tokens.motion.hold.message`) | 5000 ms | How long the saved message stays |
+
+### Rules for motion
+
+- State changes (hover, press, focus, selected): a plain transition-colors or transition, which runs at fast.
+- Appearing: fade in while moving 8 px; a dialog moves 16 px. React Aria popovers, dialogs and messages run their own enter and exit, so use the plugin prefixes, for example entering:opacity-0 motion-safe:entering:translate-y-2 duration-base ease-enter. Movement always sits behind motion-safe:.
+- Leaving: exiting:ease-leave and the next shorter duration, about two thirds of the entering time. Slow leaves at base, and base leaves at fast.
+- Timer and step progress: ease-linear.
+- Loops: only waiting signs, and only while the app is working. Rows of breathing shapes are 120 ms apart. A block that loops over rows keeps a literal class list (['stagger-0', 'stagger-1', 'stagger-2']), because a class built as `stagger-${i}` makes no CSS and the lint cannot see it.
+- Reduced motion: all movement is dropped and only a 120 ms fade remains. motion-safe: keeps movement out, and the theme shortens every duration to fast and stops the loops. Blocks add nothing else.
+- Saved message: stays for motion.hold.message (5 seconds; React Aria asks for at least 5).
+
 ## Tailwind's own classes the design uses
 
 These are not theme values, so they survive the wipe.
@@ -112,6 +138,10 @@ These are not theme values, so they survive the wipe.
 | `h-1 gap-1.5 rounded-bar` | 4 high, 6 apart | Step progress bar |
 | `uppercase` | capitals | With text-label |
 | `tabular-nums` | even-width digits | With text-timer |
+| `transition, transition-colors, transition-opacity` | duration-fast, ease-enter unless set | Which properties move: state changes, appearing |
+| `ease-linear` | linear | Timer and step progress |
+| `animate-none` | no animation | Stops a loop when the app is no longer working |
+| `opacity-0` | transparent | Start or end of a fade, with entering: or exiting: |
 
 ## Prefixes
 
@@ -124,6 +154,10 @@ These are not theme values, so they survive the wipe.
 | `disabled:` | Not available |
 | `selected:` | Chosen item, chip or segment |
 | `desk:` | Desktop, from the desk breakpoint up |
+| `motion-safe:` | Movement (translate, scale); every movement sits behind it |
+| `motion-reduce:` | Reduced motion on; rarely needed, the theme already handles it |
+| `entering:` | React Aria popover, dialog or message while it appears |
+| `exiting:` | React Aria popover, dialog or message while it leaves |
 
 ## Not allowed
 
@@ -132,3 +166,4 @@ These are not theme values, so they survive the wipe.
 - Shadows (shadow-md and the like). The design has no shadows and no cards.
 - hovered: and focused:. The prefixes are hover: and focus:.
 - Colours, sizes or spacing written in a style attribute. Use a class, or a CSS variable from the theme in the rare inline case.
+- Bare durations and delays such as duration-120, delay-120 or hover:duration-75. Use duration-fast, duration-base or duration-slow, and stagger-* for loops.

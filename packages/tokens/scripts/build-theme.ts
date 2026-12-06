@@ -3,7 +3,7 @@
 //   node scripts/build-theme.ts          writes them
 //   node scripts/build-theme.ts --check  fails when the committed ones are stale
 import { readFileSync, writeFileSync } from 'node:fs';
-import { banned, builtIns, prefixes, uses } from '../src/guide.ts';
+import { banned, builtIns, motionRules, prefixes, uses } from '../src/guide.ts';
 
 interface TextStyle {
   size: number;
@@ -21,6 +21,18 @@ interface TokenFile {
   radius: Record<string, number>;
   breakpoint: Record<string, number>;
   container: Record<string, number>;
+  motion: Motion;
+}
+
+interface Motion {
+  duration: Record<string, number> & { fast: number };
+  ease: Record<string, string> & { enter: string };
+  stagger: number;
+  hold: Record<string, number>;
+  loop: {
+    turn: { duration: number };
+    breathe: { duration: number; opacity: number };
+  };
 }
 
 const groups = [
@@ -32,10 +44,12 @@ const groups = [
   'radius',
   'breakpoint',
   'container',
+  'motion',
 ] as const;
 const textKeys = ['size', 'lineHeight', 'weight', 'letterSpacing'] as const;
 const namePattern = /^[a-z][a-z0-9-]*$/;
 const hexPattern = /^#[0-9A-F]{6}$/;
+const curvePattern = /^cubic-bezier\((-?[0-9.]+, ){3}-?[0-9.]+\)$/;
 
 function fail(key: string, problem: string): never {
   throw new Error(`tokens.json: ${key} ${problem}`);
@@ -92,6 +106,62 @@ function onlyKeys(
   for (const name of allowed) {
     if (!(name in value)) fail(`${key}.${name}`, 'is missing');
   }
+}
+
+function required<T, K extends string>(
+  value: Record<string, T>,
+  name: K,
+  key: string,
+): Record<string, T> & Record<K, T> {
+  if (!(name in value)) fail(`${key}.${name}`, 'is missing');
+  return value;
+}
+
+function parseMotion(raw: unknown): Motion {
+  const motion = object(raw, 'motion');
+  onlyKeys(motion, ['duration', 'ease', 'stagger', 'hold', 'loop'], 'motion');
+
+  // The default transition and the reduced-motion fade use fast.
+  const duration = required(
+    numbers(motion.duration, 'motion.duration'),
+    'fast',
+    'motion.duration',
+  );
+
+  const curves = Object.fromEntries(
+    Object.entries(record(motion.ease, 'motion.ease')).map(([name, curve]) => {
+      if (typeof curve !== 'string' || !curvePattern.test(curve)) {
+        fail(`motion.ease.${name}`, 'must be cubic-bezier(...)');
+      }
+      return [name, curve];
+    }),
+  );
+  const ease = required(curves, 'enter', 'motion.ease');
+
+  const loop = object(motion.loop, 'motion.loop');
+  onlyKeys(loop, ['turn', 'breathe'], 'motion.loop');
+  const turn = object(loop.turn, 'motion.loop.turn');
+  onlyKeys(turn, ['duration'], 'motion.loop.turn');
+  const breathe = object(loop.breathe, 'motion.loop.breathe');
+  onlyKeys(breathe, ['duration', 'opacity'], 'motion.loop.breathe');
+  const opacity = number(breathe.opacity, 'motion.loop.breathe.opacity');
+  if (opacity < 0 || opacity > 1) {
+    fail('motion.loop.breathe.opacity', 'must be between 0 and 1');
+  }
+
+  return {
+    duration,
+    ease,
+    stagger: positive(motion.stagger, 'motion.stagger'),
+    hold: numbers(motion.hold, 'motion.hold'),
+    loop: {
+      turn: { duration: positive(turn.duration, 'motion.loop.turn.duration') },
+      breathe: {
+        duration: positive(breathe.duration, 'motion.loop.breathe.duration'),
+        opacity,
+      },
+    },
+  };
 }
 
 /** Checks the shape of tokens.json and names the first key that is wrong. */
@@ -158,11 +228,16 @@ export function parseTokens(raw: unknown): TokenFile {
     radius: numbers(root.radius, 'radius'),
     breakpoint: numbers(root.breakpoint, 'breakpoint'),
     container: numbers(root.container, 'container'),
+    motion: parseMotion(root.motion),
   };
 }
 
 function rem(px: number): string {
   return `${String(px / 16)}rem`;
+}
+
+function ms(n: number): string {
+  return `${String(n)}ms`;
 }
 
 function fontName(name: string): string {
@@ -231,7 +306,58 @@ function themeCss(tokens: TokenFile): string {
   for (const [name, px] of Object.entries(tokens.container)) {
     add(`--container-${name}`, rem(px));
   }
-  lines.push('}', '');
+  lines.push('');
+
+  const { duration, ease, stagger, loop } = tokens.motion;
+  const fast = ms(duration.fast);
+  for (const [name, n] of Object.entries(duration)) {
+    add(`--transition-duration-${name}`, ms(n));
+  }
+  for (const [name, curve] of Object.entries(ease)) {
+    add(`--ease-${name}`, curve);
+  }
+  // The wipe removes Tailwind's defaults, so a plain transition would run in 0 s.
+  add('--default-transition-duration', fast);
+  add('--default-transition-timing-function', ease.enter);
+  add('--motion-stagger', ms(stagger));
+  add('--animate-turn', `turn ${ms(loop.turn.duration)} linear infinite`);
+  add(
+    '--animate-breathe',
+    `breathe ${ms(loop.breathe.duration)} ease-in-out infinite`,
+  );
+  lines.push(
+    '',
+    '  @keyframes turn {',
+    '    to {',
+    '      transform: rotate(360deg);',
+    '    }',
+    '  }',
+    '',
+    '  @keyframes breathe {',
+    '    50% {',
+    `      opacity: ${String(loop.breathe.opacity)};`,
+    '    }',
+    '  }',
+    '}',
+    '',
+    // Tailwind has no class for an animation delay, and @utility cannot sit inside @theme.
+    '@utility stagger-* {',
+    '  animation-delay: calc(--value(integer) * var(--motion-stagger));',
+    '}',
+    '',
+    // Movement sits behind motion-safe:; here every duration shrinks to the
+    // fast fade and the loops stop, so blocks add nothing for reduced motion.
+    '@media (prefers-reduced-motion: reduce) {',
+    '  :root {',
+    ...Object.keys(duration)
+      .filter((name) => name !== 'fast')
+      .map((name) => `    --transition-duration-${name}: ${fast};`),
+    '    --animate-turn: none;',
+    '    --animate-breathe: none;',
+    '  }',
+    '}',
+    '',
+  );
   return lines.join('\n');
 }
 
@@ -362,6 +488,59 @@ function referenceMd(tokens: TokenFile): string {
       ),
     );
   }
+
+  const { motion } = tokens;
+  out.push(
+    '## Motion',
+    '',
+    `A plain \`transition\` or \`transition-colors\` runs at \`duration-fast\` with \`ease-enter\`. With reduced motion on, the theme shortens every duration to fast and stops the loops.`,
+    '',
+    ...table(
+      ['Token', 'Class', 'Value', 'Use'],
+      [
+        ...Object.entries(motion.duration).map(([name, n]) => [
+          `duration.${name}`,
+          code(`duration-${name}`),
+          `${String(n)} ms`,
+          use(`motion.duration.${name}`),
+        ]),
+        ...Object.entries(motion.ease).map(([name, curve]) => [
+          `ease.${name}`,
+          code(`ease-${name}`),
+          curve,
+          use(`motion.ease.${name}`),
+        ]),
+        [
+          'stagger',
+          code('stagger-0, stagger-1, stagger-2'),
+          `${String(motion.stagger)} ms × n (animation delay)`,
+          use('motion.stagger'),
+        ],
+        [
+          'loop.turn',
+          code('animate-turn'),
+          `one full turn per ${String(motion.loop.turn.duration)} ms, linear`,
+          use('motion.loop.turn'),
+        ],
+        [
+          'loop.breathe',
+          code('animate-breathe'),
+          `opacity 100% to ${String(Math.round(motion.loop.breathe.opacity * 100))}% and back, ${String(motion.loop.breathe.duration)} ms, ease-in-out`,
+          use('motion.loop.breathe'),
+        ],
+        ...Object.entries(motion.hold).map(([name, n]) => [
+          `hold.${name}`,
+          `none (JavaScript: \`tokens.motion.hold.${name}\`)`,
+          `${String(n)} ms`,
+          use(`motion.hold.${name}`),
+        ]),
+      ],
+    ),
+    '### Rules for motion',
+    '',
+    ...motionRules.map((rule) => `- ${rule}`),
+    '',
+  );
 
   out.push(
     "## Tailwind's own classes the design uses",

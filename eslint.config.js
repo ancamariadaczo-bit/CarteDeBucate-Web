@@ -142,6 +142,12 @@ export default defineConfig([
               message:
                 'Bracket values are not tokens. Use a class from packages/tokens/reference.md, or ask a person for a new token.',
             },
+            {
+              // Tailwind accepts any number as a duration or delay, even behind a prefix.
+              pattern: '(^|:)!?(duration|delay)-\\d',
+              message:
+                'Bare durations and delays are not tokens. Use duration-fast, duration-base or duration-slow, and stagger-* for loops.',
+            },
           ],
         },
       ],

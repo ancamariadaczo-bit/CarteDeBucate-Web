@@ -67,6 +67,17 @@ export const uses: Record<string, string> = {
   'radius.bar': 'Step progress bar',
 
   'breakpoint.desk': 'Desktop layout from this width up',
+
+  'motion.duration.fast':
+    'Default; state changes; leaving after base; the reduced-motion fade',
+  'motion.duration.base': 'Appearing',
+  'motion.duration.slow': 'Larger moves such as a dialog',
+  'motion.ease.enter': 'Appearing and moving; default',
+  'motion.ease.leave': 'Leaving',
+  'motion.stagger': 'Rows of loading shapes',
+  'motion.loop.turn': 'Waiting ring in Button',
+  'motion.loop.breathe': 'Loading shapes',
+  'motion.hold.message': 'How long the saved message stays',
 };
 
 /** The spacing steps the design uses, in px. Any other step of the unit is allowed too. */
@@ -111,6 +122,26 @@ export const builtIns = [
     value: 'even-width digits',
     use: 'With text-timer',
   },
+  {
+    classes: 'transition, transition-colors, transition-opacity',
+    value: 'duration-fast, ease-enter unless set',
+    use: 'Which properties move: state changes, appearing',
+  },
+  {
+    classes: 'ease-linear',
+    value: 'linear',
+    use: 'Timer and step progress',
+  },
+  {
+    classes: 'animate-none',
+    value: 'no animation',
+    use: 'Stops a loop when the app is no longer working',
+  },
+  {
+    classes: 'opacity-0',
+    value: 'transparent',
+    use: 'Start or end of a fade, with entering: or exiting:',
+  },
 ];
 
 /** The state and width prefixes. */
@@ -122,6 +153,22 @@ export const prefixes = [
   { prefix: 'disabled:', use: 'Not available' },
   { prefix: 'selected:', use: 'Chosen item, chip or segment' },
   { prefix: 'desk:', use: 'Desktop, from the desk breakpoint up' },
+  {
+    prefix: 'motion-safe:',
+    use: 'Movement (translate, scale); every movement sits behind it',
+  },
+  {
+    prefix: 'motion-reduce:',
+    use: 'Reduced motion on; rarely needed, the theme already handles it',
+  },
+  {
+    prefix: 'entering:',
+    use: 'React Aria popover, dialog or message while it appears',
+  },
+  {
+    prefix: 'exiting:',
+    use: 'React Aria popover, dialog or message while it leaves',
+  },
 ];
 
 /** Habits the theme does not allow. */
@@ -131,4 +178,16 @@ export const banned = [
   'Shadows (shadow-md and the like). The design has no shadows and no cards.',
   'hovered: and focused:. The prefixes are hover: and focus:.',
   'Colours, sizes or spacing written in a style attribute. Use a class, or a CSS variable from the theme in the rare inline case.',
+  'Bare durations and delays such as duration-120, delay-120 or hover:duration-75. Use duration-fast, duration-base or duration-slow, and stagger-* for loops.',
+];
+
+/** How to use the motion classes. */
+export const motionRules = [
+  'State changes (hover, press, focus, selected): a plain transition-colors or transition, which runs at fast.',
+  'Appearing: fade in while moving 8 px; a dialog moves 16 px. React Aria popovers, dialogs and messages run their own enter and exit, so use the plugin prefixes, for example entering:opacity-0 motion-safe:entering:translate-y-2 duration-base ease-enter. Movement always sits behind motion-safe:.',
+  'Leaving: exiting:ease-leave and the next shorter duration, about two thirds of the entering time. Slow leaves at base, and base leaves at fast.',
+  'Timer and step progress: ease-linear.',
+  "Loops: only waiting signs, and only while the app is working. Rows of breathing shapes are 120 ms apart. A block that loops over rows keeps a literal class list (['stagger-0', 'stagger-1', 'stagger-2']), because a class built as `stagger-${i}` makes no CSS and the lint cannot see it.",
+  'Reduced motion: all movement is dropped and only a 120 ms fade remains. motion-safe: keeps movement out, and the theme shortens every duration to fast and stops the loops. Blocks add nothing else.',
+  'Saved message: stays for motion.hold.message (5 seconds; React Aria asks for at least 5).',
 ];

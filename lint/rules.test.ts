@@ -91,20 +91,28 @@ describe('feature doors', () => {
 describe('classes the theme defines', () => {
   const appFile = 'apps/web/src/Example.tsx';
   const unknown = 'better-tailwindcss/no-unknown-classes';
-  const bracket = 'better-tailwindcss/no-restricted-classes';
+  const restricted = 'better-tailwindcss/no-restricted-classes';
   const inClassName = (classes: string) =>
     `export const example = <p className="${classes}" />;`;
 
   it.each([
-    ['p-[13px]', bracket],
-    ['bg-[#123456]', bracket],
-    ['@min-[400px]:px-4', bracket],
+    ['p-[13px]', restricted],
+    ['bg-[#123456]', restricted],
+    ['@min-[400px]:px-4', restricted],
     ['bg-gray-500', unknown],
     ['rounded-lg', unknown],
     ['shadow-md', unknown],
     ['hovered:bg-ink', unknown],
     ['md:px-4', unknown],
     ['bg-inc', unknown],
+    ['duration-120', restricted],
+    ['delay-120', restricted],
+    ['hover:duration-120', restricted],
+    ['motion-reduce:delay-75', restricted],
+    ['duration-[120ms]', restricted],
+    ['ease-in-out', unknown],
+    ['animate-spin', unknown],
+    ['animate-pulse', unknown],
   ])(
     'rejects %s in className',
     async (classes, rule) => {
@@ -121,6 +129,14 @@ describe('classes the theme defines', () => {
     'desk:px-14',
     'rounded-full',
     'focus-visible:outline-2',
+    'transition-colors',
+    'transition-opacity duration-base ease-enter',
+    'animate-turn',
+    'animate-breathe stagger-2',
+    'ease-linear',
+    'entering:opacity-0 motion-safe:entering:translate-y-2',
+    'exiting:duration-fast exiting:ease-leave',
+    'stagger-0',
   ])(
     'allows %s in className',
     async (classes) => {
