@@ -6,6 +6,7 @@ import {
   banned,
   builtIns,
   prefixes,
+  sizeVariable,
   spacingSteps,
   tokens,
   uses,
@@ -140,18 +141,12 @@ export function StyleGuide() {
         <Table
           head={['', 'Token', 'Value', 'Use']}
           rows={Object.entries(tokens.size).map(([name, px]) => {
-            const base = name.replace(/-[wh]$/, '');
-            const variable = name.endsWith('-w')
-              ? `--width-${base}`
-              : name.endsWith('-h')
-                ? `--height-${base}`
-                : `--spacing-${name}`;
             const side = name.endsWith('-w') ? 'width' : 'height';
             return [
               <Box
                 key={name}
                 style={{
-                  [side]: `var(${variable})`,
+                  [side]: `var(${sizeVariable(name)})`,
                   [side === 'width' ? 'height' : 'width']:
                     'var(--spacing-tick)',
                 }}

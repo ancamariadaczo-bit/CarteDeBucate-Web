@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { sizeVariable } from '../src/size-variable';
 import { build, parseTokens } from './build-theme';
 
 const sample = {
@@ -171,6 +172,14 @@ describe('the committed files', () => {
     expect(build(json)).toEqual({ css, reference });
   });
 
+  const variables: Record<string, (name: string) => string> = {
+    color: (name) => `--color-${name}`,
+    text: (name) => `--text-${name}`,
+    size: sizeVariable,
+    radius: (name) => `--radius-${name}`,
+    breakpoint: (name) => `--breakpoint-${name}`,
+    container: (name) => `--container-${name}`,
+  };
   const named: Record<string, object> = {
     color: tokens.color,
     text: tokens.text,
@@ -179,13 +188,16 @@ describe('the committed files', () => {
     breakpoint: tokens.breakpoint,
     container: tokens.container,
   };
-  const names = Object.entries(named).flatMap(([group, entries]) =>
-    Object.keys(entries).map((name) => `${group}.${name}`),
+  const rows = Object.entries(named).flatMap(([group, entries]) =>
+    Object.keys(entries).map((name) => ({ group, name })),
   );
 
-  it.each(names)('list %s in theme.css and reference.md', (key) => {
-    const name = key.slice(key.indexOf('.') + 1).replace(/-[wh]$/, '');
-    expect(css).toMatch(new RegExp(`--[a-z-]+-${name}:`));
-    expect(reference).toContain(`| ${key.slice(key.indexOf('.') + 1)} |`);
-  });
+  it.each(rows)(
+    'list $group.$name in theme.css and reference.md',
+    ({ group, name }) => {
+      const variable = variables[group]?.(name);
+      expect(css).toContain(`\n  ${String(variable)}: `);
+      expect(reference).toContain(`| ${name} |`);
+    },
+  );
 });

@@ -4,6 +4,7 @@
 //   node scripts/build-theme.ts --check  fails when the committed ones are stale
 import { readFileSync, writeFileSync } from 'node:fs';
 import { banned, builtIns, prefixes, uses } from '../src/guide.ts';
+import { sizeVariable } from '../src/size-variable.ts';
 
 export interface TextStyle {
   size: number;
@@ -168,14 +169,6 @@ function rem(px: number): string {
 
 function fontName(name: string): string {
   return /^[A-Za-z-]+$/.test(name) ? name : `'${name}'`;
-}
-
-// Tailwind has one namespace for w-, h- and size-, so a size that is only a
-// width or only a height (switch-w) goes to its own namespace, giving w-switch.
-function sizeVariable(name: string): string {
-  if (name.endsWith('-w')) return `--width-${name.slice(0, -2)}`;
-  if (name.endsWith('-h')) return `--height-${name.slice(0, -2)}`;
-  return `--spacing-${name}`;
 }
 
 function sizeClasses(name: string): string {
