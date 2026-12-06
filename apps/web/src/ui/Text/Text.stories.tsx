@@ -17,7 +17,7 @@ function sample(locale: unknown): string {
 }
 
 const meta = {
-  title: 'Building blocks/Text',
+  title: 'Blocks/Text',
   component: Text,
   args: { look: 'body', children: '' },
   render: (args, { globals }) => (
