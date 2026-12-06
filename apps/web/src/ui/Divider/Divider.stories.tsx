@@ -17,7 +17,7 @@ type Sample = {
   desktop: string;
 };
 
-// Story text is sample data in Storybook, not app text.
+/** Sample words for the stories only. The app takes its words from the translations, never from here. */
 const samples: Record<'ro-RO' | 'en-US', Sample> = {
   'ro-RO': {
     section: 'Ingrediente',
