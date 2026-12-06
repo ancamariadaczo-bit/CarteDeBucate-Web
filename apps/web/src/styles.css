@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @plugin 'tailwindcss-react-aria-components';
+@import '@cdb/tokens/fonts.css';
 @import '@cdb/tokens/theme.css';
 
 @layer base {
