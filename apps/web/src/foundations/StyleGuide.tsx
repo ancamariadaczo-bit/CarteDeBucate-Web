@@ -12,6 +12,11 @@ import {
 } from '@cdb/tokens';
 import type { CSSProperties, ReactNode } from 'react';
 
+// Every Romanian letter outside ASCII, and the fractions recipes use. ș and ț
+// must show a comma below, not a cedilla; any letter in another font means a
+// font file is missing it.
+export const glyphTestLine = 'ă â î ș ț Ă Â Î Ș Ț ½ ¼ ¾';
+
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-4 py-8">
@@ -84,6 +89,19 @@ export function StyleGuide() {
             .map(([name, weight]) => `font-${name} ${String(weight)}`)
             .join(', ')}.`}
         </p>
+        <Table
+          head={['Test line', 'Weight']}
+          rows={Object.entries(tokens.font.weight).map(([name, weight]) => [
+            <span
+              key={name}
+              className="text-reading"
+              style={{ fontWeight: `var(--font-weight-${name})` }}
+            >
+              {glyphTestLine}
+            </span>,
+            `font-${name} ${String(weight)}`,
+          ])}
+        />
         <Table
           head={[
             'Sample',
