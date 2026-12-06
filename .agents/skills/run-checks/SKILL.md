@@ -1,6 +1,6 @@
 ---
 name: run-checks
-description: Run the automatic checks of this repository (formatting, lint, type check, tests with coverage, build and Storybook build) and act on the result. Use before shipping, as a step of review-and-ship, and whenever you need to know that the code is sound: after an implementation, after a fix, or when the user says "run the checks" or "run the tests". Also read it when you add a new kind of check, because this skill must then be updated.
+description: Run the automatic checks of this repository (formatting, generated token files, lint, type check, tests with coverage, build and Storybook build) and act on the result. Use before shipping, as a step of review-and-ship, and whenever you need to know that the code is sound: after an implementation, after a fix, or when the user says "run the checks" or "run the tests". Also read it when you add a new kind of check, because this skill must then be updated.
 ---
 
 # Run the checks
@@ -34,11 +34,12 @@ npm run check
 It runs, in this order, and stops at the first failure:
 
 1. `npm run format:check`: Prettier checks the formatting. `npm run format` fixes it.
-2. `npm run lint`: ESLint, with no warning allowed. It includes the two project rules: no browser code in `packages/core`, and another feature only through its door `index.ts`.
-3. `npm run typecheck`: the TypeScript type check of the root and of every workspace.
-4. `npm run test`: every Vitest test, with line coverage; it fails below 90% of lines. The tests in `lint/` prove the two project lint rules.
-5. `npm run build`: the build of the website into `apps/web/dist`.
-6. `npm run build:storybook`: the Storybook build into `apps/web/storybook-static`.
+2. `npm run tokens:check`: fails when `packages/tokens/theme.css` or `reference.md` differ from what `packages/tokens/src/tokens.json` makes. `npm run tokens:build` rewrites them; commit the result, never edit them by hand.
+3. `npm run lint`: ESLint, with no warning allowed. It includes the two project rules: no browser code in `packages/core`, and another feature only through its door `index.ts`.
+4. `npm run typecheck`: the TypeScript type check of the root and of every workspace.
+5. `npm run test`: every Vitest test, with line coverage; it fails below 90% of lines. The tests in `lint/` prove the two project lint rules; the tests in `packages/tokens/scripts` prove the theme script.
+6. `npm run build`: the build of the website into `apps/web/dist`.
+7. `npm run build:storybook`: the Storybook build into `apps/web/storybook-static`.
 
 The workflow `Checks` (`.github/workflows/checks.yml`) runs the same command, so a pass here means a pass there.
 

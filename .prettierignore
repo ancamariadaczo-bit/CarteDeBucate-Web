@@ -9,3 +9,4 @@ package-lock.json
 **/dist/
 **/storybook-static/
 **/coverage/
+packages/tokens/theme.css

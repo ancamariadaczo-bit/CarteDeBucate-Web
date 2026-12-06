@@ -19,7 +19,9 @@
     "test": "vitest run --coverage",
     "build": "npm run build -w @cdb/web",
     "build:storybook": "npm run build:storybook -w @cdb/web",
-    "check": "npm run format:check && npm run lint && npm run typecheck && npm run test && npm run build && npm run build:storybook"
+    "tokens:build": "node packages/tokens/scripts/build-theme.ts",
+    "tokens:check": "node packages/tokens/scripts/build-theme.ts --check",
+    "check": "npm run format:check && npm run tokens:check && npm run lint && npm run typecheck && npm run test && npm run build && npm run build:storybook"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",

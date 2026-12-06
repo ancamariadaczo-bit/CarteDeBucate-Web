@@ -80,10 +80,18 @@ and a local host (`localhost`, `127.0.0.1`, `[::1]`) are accepted.
 `npm run format` fixes the formatting with Prettier; `npm run lint` lints with
 ESLint. Markdown files are not formatted.
 
+### Design tokens
+
+The look is in `packages/tokens/src/tokens.json`, the only file to edit to
+change it. `npm run tokens:build` writes `packages/tokens/theme.css` (the
+Tailwind theme) and `packages/tokens/reference.md` (every class that exists)
+from it; commit both. The Storybook page Foundations shows every token.
+
 ### Checks
 
 `npm run check` runs every automatic check, in order, and stops at the first
-failure: the formatting (`npm run format:check`), the lint (`npm run lint`),
+failure: the formatting (`npm run format:check`), the stale check of the
+generated token files (`npm run tokens:check`), the lint (`npm run lint`),
 the type check (`npm run typecheck`), the tests with coverage
 (`npm test`), the build, then the Storybook build. The skill
 `run-checks` runs it before every push, and skips it when a change touches only
