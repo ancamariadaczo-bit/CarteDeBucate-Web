@@ -138,6 +138,11 @@ export const builtIns = [
     use: 'Stops a loop when the app is no longer working',
   },
   {
+    classes: 'group',
+    value: 'marks a parent',
+    use: 'With group-hover: on a child',
+  },
+  {
     classes: 'opacity-0',
     value: 'transparent',
     use: 'Start or end of a fade, with entering: or exiting:',
@@ -147,6 +152,7 @@ export const builtIns = [
 /** The state and width prefixes. */
 export const prefixes = [
   { prefix: 'hover:', use: 'Pointer over' },
+  { prefix: 'group-hover:', use: 'Pointer over the parent marked group' },
   { prefix: 'pressed:', use: 'While pressed' },
   { prefix: 'focus-visible:', use: 'Keyboard focus (the focus ring)' },
   { prefix: 'focus:', use: 'Any focus' },

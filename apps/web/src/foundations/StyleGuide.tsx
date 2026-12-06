@@ -60,7 +60,7 @@ function Mover({ style }: { style: CSSProperties }) {
   return (
     <div className="group w-32 py-1">
       <div
-        className="size-6 bg-ink transition-transform motion-safe:group-hover:translate-x-24"
+        className="size-6 bg-ink transition motion-safe:group-hover:translate-x-24"
         style={style}
       />
     </div>

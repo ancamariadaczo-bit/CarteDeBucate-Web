@@ -141,6 +141,7 @@ These are not theme values, so they survive the wipe.
 | `transition, transition-colors, transition-opacity` | duration-fast, ease-enter unless set | Which properties move: state changes, appearing |
 | `ease-linear` | linear | Timer and step progress |
 | `animate-none` | no animation | Stops a loop when the app is no longer working |
+| `group` | marks a parent | With group-hover: on a child |
 | `opacity-0` | transparent | Start or end of a fade, with entering: or exiting: |
 
 ## Prefixes
@@ -148,6 +149,7 @@ These are not theme values, so they survive the wipe.
 | Prefix | Use |
 | --- | --- |
 | `hover:` | Pointer over |
+| `group-hover:` | Pointer over the parent marked group |
 | `pressed:` | While pressed |
 | `focus-visible:` | Keyboard focus (the focus ring) |
 | `focus:` | Any focus |
