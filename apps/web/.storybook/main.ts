@@ -6,7 +6,7 @@ const config: StorybookConfig = {
   stories: ['../src/**/*.stories.tsx'],
   addons: ['@storybook/addon-vitest', '@storybook/addon-a11y'],
   core: { disableTelemetry: true },
-  // Storybook loads vite.config.ts, but needs neither the certificate nor the /api forward.
+  /** Storybook loads vite.config.ts, but needs neither the certificate nor the /api forward. */
   viteFinal: (viteConfig) => ({
     ...viteConfig,
     plugins: viteConfig.plugins?.filter(
