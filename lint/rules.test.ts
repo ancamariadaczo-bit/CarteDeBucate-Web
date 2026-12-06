@@ -1,33 +1,35 @@
 import { ESLint } from 'eslint';
 import { fileURLToPath } from 'node:url';
+import tseslint from 'typescript-eslint';
 import { describe, expect, it } from 'vitest';
 
 // The fixtures sit at real paths, so the real eslint.config.js applies to them.
 // The main lint run ignores them; ignore: false lints them here.
-const eslint = new ESLint({
-  cwd: fileURLToPath(new URL('..', import.meta.url)),
-  ignore: false,
+const cwd = fileURLToPath(new URL('..', import.meta.url));
+const eslint = new ESLint({ cwd, ignore: false });
+
+// Code with no file on disk: the type-aware rules need a real file, so they are off here.
+const inlineEslint = new ESLint({
+  cwd,
+  overrideConfig: tseslint.configs.disableTypeChecked,
 });
 
 // The first run loads typescript-eslint, which can pass the 5-second default on a cold runner.
 const timeout = 30_000;
 
+async function inlineRuleIds(
+  code: string,
+  filePath: string,
+): Promise<(string | null)[]> {
+  const [result] = await inlineEslint.lintText(code, { filePath });
+  if (!result) throw new Error(`ESLint returned no result for ${filePath}.`);
+  return result.messages.map((message) => message.ruleId).sort();
+}
+
 async function ruleIds(fixture: string): Promise<(string | null)[]> {
   const [result] = await eslint.lintFiles([fixture]);
   if (!result) throw new Error(`ESLint returned no result for ${fixture}.`);
   return result.messages.map((message) => message.ruleId).sort();
-}
-
-// Each problem as the class it points at, so a test names the classes that fail.
-async function classProblems(fixture: string): Promise<string[]> {
-  const [result] = await eslint.lintFiles([fixture]);
-  if (!result) throw new Error(`ESLint returned no result for ${fixture}.`);
-  const lines = (result.source ?? '').split('\n');
-  return result.messages.map(({ line, column, endColumn, ruleId }) => {
-    const end = endColumn === undefined ? undefined : endColumn - 1;
-    const className = lines[line - 1]?.slice(column - 1, end);
-    return `${className ?? ''} ${ruleId ?? ''}`;
-  });
 }
 
 describe('browser-free core', () => {
@@ -87,37 +89,65 @@ describe('feature doors', () => {
 });
 
 describe('classes the theme defines', () => {
-  it(
-    'rejects bracket values, Tailwind defaults, unknown prefixes and typos, also in *Classes variables',
-    async () => {
-      expect(
-        await classProblems(
-          'apps/web/src/__lint-fixtures__/unknown-classes.tsx',
-        ),
-      ).toEqual([
-        'p-[13px] better-tailwindcss/no-restricted-classes',
-        'bg-[#123456] better-tailwindcss/no-restricted-classes',
-        '@min-[400px]:px-4 better-tailwindcss/no-restricted-classes',
-        'bg-gray-500 better-tailwindcss/no-unknown-classes',
-        'rounded-lg better-tailwindcss/no-unknown-classes',
-        'shadow-md better-tailwindcss/no-unknown-classes',
-        'hovered:bg-ink better-tailwindcss/no-unknown-classes',
-        'md:px-4 better-tailwindcss/no-unknown-classes',
-        'bg-inc better-tailwindcss/no-unknown-classes',
-        'bg-gray-500 better-tailwindcss/no-unknown-classes',
-        'text-blue-500 better-tailwindcss/no-unknown-classes',
-        'bg-gray-500 better-tailwindcss/no-unknown-classes',
+  const appFile = 'apps/web/src/Example.tsx';
+  const unknown = 'better-tailwindcss/no-unknown-classes';
+  const bracket = 'better-tailwindcss/no-restricted-classes';
+  const inClassName = (classes: string) =>
+    `export const example = <p className="${classes}" />;`;
+
+  it.each([
+    ['p-[13px]', bracket],
+    ['bg-[#123456]', bracket],
+    ['@min-[400px]:px-4', bracket],
+    ['bg-gray-500', unknown],
+    ['rounded-lg', unknown],
+    ['shadow-md', unknown],
+    ['hovered:bg-ink', unknown],
+    ['md:px-4', unknown],
+    ['bg-inc', unknown],
+  ])(
+    'rejects %s in className',
+    async (classes, rule) => {
+      expect(await inlineRuleIds(inClassName(classes), appFile)).toEqual([
+        rule,
       ]);
     },
     timeout,
   );
 
-  it(
-    'allows token classes with the control-state and desk prefixes, and ignores other variables',
-    async () => {
-      expect(
-        await classProblems('apps/web/src/__lint-fixtures__/known-classes.tsx'),
-      ).toEqual([]);
+  it.each([
+    'bg-ink hover:bg-ink-hover pressed:bg-ink-pressed',
+    'px-3.5',
+    'desk:px-14',
+    'rounded-full',
+    'focus-visible:outline-2',
+  ])(
+    'allows %s in className',
+    async (classes) => {
+      expect(await inlineRuleIds(inClassName(classes), appFile)).toEqual([]);
+    },
+    timeout,
+  );
+
+  it.each([
+    "export const buttonClasses = { main: 'bg-gray-500' };",
+    "export const linkClasses = 'text-blue-500';",
+    "export const classes = { main: 'bg-gray-500' };",
+  ])(
+    'rejects an unknown class in %s',
+    async (code) => {
+      expect(await inlineRuleIds(code, appFile)).toEqual([unknown]);
+    },
+    timeout,
+  );
+
+  it.each([
+    "export const buttonClasses = { main: 'bg-ink text-paper' };",
+    "export const subclasses = 'bg-gray-500';",
+  ])(
+    'allows %s',
+    async (code) => {
+      expect(await inlineRuleIds(code, appFile)).toEqual([]);
     },
     timeout,
   );
