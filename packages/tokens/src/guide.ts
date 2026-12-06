@@ -153,11 +153,34 @@ export const builtIns = [
 export const prefixes = [
   { prefix: 'hover:', use: 'Pointer over' },
   { prefix: 'group-hover:', use: 'Pointer over the parent marked group' },
+  {
+    prefix: 'group-selected:',
+    use: 'Parent marked group is chosen (the knob of a switch, the mark in a tick)',
+  },
+  {
+    prefix: 'group-disabled:',
+    use: 'Parent marked group is not available',
+  },
+  {
+    prefix: 'group-focus-visible:',
+    use: 'Parent marked group has keyboard focus (the ring sits on a child)',
+  },
   { prefix: 'pressed:', use: 'While pressed' },
   { prefix: 'focus-visible:', use: 'Keyboard focus (the focus ring)' },
   { prefix: 'focus:', use: 'Any focus' },
+  {
+    prefix: 'focus-within:',
+    use: 'Focus is somewhere inside (a field box around its input)',
+  },
   { prefix: 'disabled:', use: 'Not available' },
   { prefix: 'selected:', use: 'Chosen item, chip or segment' },
+  { prefix: 'invalid:', use: 'Field with a mistake' },
+  { prefix: 'placeholder:', use: 'Hint text in an empty field' },
+  { prefix: 'pending:', use: 'Button while the app works on its press' },
+  {
+    prefix: 'drop-target:',
+    use: 'A file or row is held over the place it can drop',
+  },
   { prefix: 'desk:', use: 'Desktop, from the desk breakpoint up' },
   {
     prefix: 'motion-safe:',

@@ -1,6 +1,6 @@
 ---
 name: run-checks
-description: Run the automatic checks of this repository (formatting, generated token files, lint, type check, tests with coverage, build and Storybook build) and act on the result. Use before shipping, as a step of review-and-ship, and whenever you need to know that the code is sound: after an implementation, after a fix, or when the user says "run the checks" or "run the tests". Also read it when you add a new kind of check, because this skill must then be updated.
+description: Run the automatic checks of this repository (formatting, generated token files, lint, type check, tests with coverage including every story in Chromium, build and Storybook build) and act on the result. Use before shipping, as a step of review-and-ship, and whenever you need to know that the code is sound: after an implementation, after a fix, or when the user says "run the checks" or "run the tests". Also read it when you add a new kind of check, because this skill must then be updated.
 ---
 
 # Run the checks
@@ -35,9 +35,9 @@ It runs, in this order, and stops at the first failure:
 
 1. `npm run format:check`: Prettier checks the formatting. `npm run format` fixes it.
 2. `npm run tokens:check`: fails when `packages/tokens/theme.css` or `reference.md` differ from what `packages/tokens/src/tokens.json` makes. `npm run tokens:build` rewrites them; commit the result, never edit them by hand.
-3. `npm run lint`: ESLint, with no warning allowed. It includes the project rules: no browser code in `packages/core`; another feature only through its door `index.ts`; and in `apps/web/src`, only classes the theme defines, with no bracket values, in `className` and in variables named `classes` or `…Classes` (strings and object values). For a class it rejects, pick one from `packages/tokens/reference.md`; if none fits, ask a person.
+3. `npm run lint`: ESLint, with no warning allowed. It includes the project rules: no browser code in `packages/core`; another feature only through its door `index.ts`; the building blocks in `apps/web/src/ui` only through their door `ui/index.ts`; `react-aria-components` imported only inside `apps/web/src/ui`; and in `apps/web/src`, only classes the theme defines, with no bracket values, in `className` and in variables named `classes` or `…Classes` (strings and object values). For a class it rejects, pick one from `packages/tokens/reference.md`; if none fits, ask a person.
 4. `npm run typecheck`: the TypeScript type check of the root and of every workspace.
-5. `npm run test`: every Vitest test, with line coverage; it fails below 90% of lines. The tests in `lint/` prove the project lint rules; the tests in `packages/tokens/scripts` prove the theme script.
+5. `npm run test`: every Vitest test, with line coverage; it fails below 90% of lines. The tests in `lint/` prove the project lint rules; the tests in `packages/tokens/scripts` prove the theme script. The project `storybook` runs every story as a test in Chromium, with the accessibility check: an accessibility problem fails the story. It needs Chromium once per machine: `npx playwright install chromium`. CI skips it on a pull request that touches no interface file, by setting `SKIP_STORY_TESTS=true`; do not set it yourself to get past a failing story.
 6. `npm run build`: the build of the website into `apps/web/dist`.
 7. `npm run build:storybook`: the Storybook build into `apps/web/storybook-static`.
 

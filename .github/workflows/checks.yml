@@ -24,9 +24,37 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
+        with:
+          # The whole history, so a pull request can be compared with its base.
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # The story tests need Chromium, so a pull request that touches no
+      # interface file skips them. On main they always run.
+      - name: Check which files changed
+        id: changes
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --quiet "$BASE_SHA" HEAD -- apps/web packages/tokens packages/drawings package-lock.json vitest.config.ts; then
+            echo "skip-stories=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Read the Playwright version
+        id: playwright
+        if: steps.changes.outputs.skip-stories != 'true'
+        run: echo "version=$(npx playwright --version)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v6
+        if: steps.changes.outputs.skip-stories != 'true'
+        with:
+          path: ~/.cache/ms-playwright
+          key: chromium-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      - name: Install Chromium
+        if: steps.changes.outputs.skip-stories != 'true'
+        run: npx playwright install --with-deps --only-shell chromium
       - run: npm run check
+        env:
+          SKIP_STORY_TESTS: ${{ steps.changes.outputs.skip-stories == 'true' }}

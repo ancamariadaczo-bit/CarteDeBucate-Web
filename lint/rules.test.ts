@@ -88,6 +88,91 @@ describe('feature doors', () => {
   );
 });
 
+describe('building blocks door', () => {
+  const screenFile = 'apps/web/src/features/recipes/RecipeList.tsx';
+  const insideImport =
+    "export { inside } from '../../ui/__lint-fixture__/inside';";
+
+  it(
+    'rejects an import of src/ui past its door',
+    async () => {
+      expect(await inlineRuleIds(insideImport, screenFile)).toEqual([
+        'boundaries/dependencies',
+      ]);
+    },
+    timeout,
+  );
+
+  it(
+    'allows an import of src/ui through its door',
+    async () => {
+      expect(
+        await inlineRuleIds(
+          "export { I18nProvider } from '../../ui';",
+          screenFile,
+        ),
+      ).toEqual([]);
+    },
+    timeout,
+  );
+
+  it(
+    "lets the blocks' own files import each other",
+    async () => {
+      expect(
+        await inlineRuleIds(
+          "export { inside } from './__lint-fixture__/inside';",
+          'apps/web/src/ui/Button.tsx',
+        ),
+      ).toEqual([]);
+    },
+    timeout,
+  );
+});
+
+describe('react-aria-components only inside src/ui', () => {
+  const restricted = 'no-restricted-imports';
+
+  it.each([
+    "export { Button } from 'react-aria-components';",
+    "export { Button } from 'react-aria-components/Button';",
+  ])(
+    'rejects %s in a screen',
+    async (code) => {
+      expect(
+        await inlineRuleIds(code, 'apps/web/src/features/recipes/Recipe.tsx'),
+      ).toEqual([restricted]);
+    },
+    timeout,
+  );
+
+  it(
+    'rejects it in the Storybook setup',
+    async () => {
+      expect(
+        await inlineRuleIds(
+          "export { I18nProvider } from 'react-aria-components';",
+          'apps/web/.storybook/preview.tsx',
+        ),
+      ).toEqual([restricted]);
+    },
+    timeout,
+  );
+
+  it(
+    'allows it inside src/ui',
+    async () => {
+      expect(
+        await inlineRuleIds(
+          "export { Button } from 'react-aria-components';",
+          'apps/web/src/ui/Button/Button.tsx',
+        ),
+      ).toEqual([]);
+    },
+    timeout,
+  );
+});
+
 describe('classes the theme defines', () => {
   const appFile = 'apps/web/src/Example.tsx';
   const unknown = 'better-tailwindcss/no-unknown-classes';
@@ -137,6 +222,9 @@ describe('classes the theme defines', () => {
     'entering:opacity-0 motion-safe:entering:translate-y-2',
     'exiting:duration-fast exiting:ease-leave',
     'stagger-0',
+    'invalid:border-red focus-within:border-ink',
+    'group-selected:bg-ink group-disabled:bg-off group-focus-visible:outline-2',
+    'placeholder:text-off-text pending:bg-ink drop-target:bg-tint',
   ])(
     'allows %s in className',
     async (classes) => {

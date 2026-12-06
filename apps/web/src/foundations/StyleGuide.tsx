@@ -32,11 +32,16 @@ function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
     <table className="text-small">
       <thead>
         <tr className="border-b border-ink text-left">
-          {head.map((cell) => (
-            <th key={cell} className="py-2 pr-6 text-label uppercase">
-              {cell}
-            </th>
-          ))}
+          {head.map((cell) =>
+            // A header cell with no text fails the accessibility check; the swatch column has none.
+            cell === '' ? (
+              <td key={cell} />
+            ) : (
+              <th key={cell} className="py-2 pr-6 text-label uppercase">
+                {cell}
+              </th>
+            ),
+          )}
         </tr>
       </thead>
       <tbody>
