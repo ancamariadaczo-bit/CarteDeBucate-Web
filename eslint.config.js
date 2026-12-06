@@ -7,6 +7,9 @@ import reactHooks from 'eslint-plugin-react-hooks';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
+const outsideUi =
+  'Use our building blocks from src/ui, not react-aria-components directly. A missing block is its own work item.';
+
 const browserFree =
   'packages/core must also run outside a browser: the phone app imports it. Pass what you need in from the app.';
 
@@ -78,13 +81,14 @@ export default defineConfig([
     },
   },
 
-  // Feature doors: another feature is reached only through its index.ts.
+  // Doors: another feature, and the building blocks, are reached only through their index.ts.
   {
     files: ['apps/web/src/**/*.{ts,tsx}'],
     plugins: { boundaries },
     settings: {
       'boundaries/elements': [
         { type: 'feature', pattern: 'apps/web/src/features/*' },
+        { type: 'ui', pattern: 'apps/web/src/ui' },
       ],
       'import/resolver': { node: { extensions: ['.ts', '.tsx'] } },
     },
@@ -106,6 +110,33 @@ export default defineConfig([
                 },
               },
             },
+            {
+              disallow: { to: { element: { type: 'ui' } } },
+              message:
+                'Import the building blocks only through their door, src/ui/index.ts.',
+            },
+            {
+              allow: {
+                to: { element: { type: 'ui', fileInternalPath: 'index.ts' } },
+              },
+            },
+          ],
+        },
+      ],
+    },
+  },
+
+  // Screens build from our blocks, so React Aria is imported only inside src/ui.
+  {
+    files: ['apps/web/**/*.{ts,tsx}'],
+    ignores: ['apps/web/src/ui/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [{ name: 'react-aria-components', message: outsideUi }],
+          patterns: [
+            { group: ['react-aria-components/*'], message: outsideUi },
           ],
         },
       ],

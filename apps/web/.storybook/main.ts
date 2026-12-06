@@ -4,6 +4,7 @@ import { LOCAL_HTTPS_PLUGIN } from '../dev/local-https';
 const config: StorybookConfig = {
   framework: '@storybook/react-vite',
   stories: ['../src/**/*.stories.tsx'],
+  addons: ['@storybook/addon-vitest', '@storybook/addon-a11y'],
   core: { disableTelemetry: true },
   // Storybook loads vite.config.ts, but needs neither the certificate nor the /api forward.
   viteFinal: (viteConfig) => ({

@@ -150,11 +150,19 @@ These are not theme values, so they survive the wipe.
 | --- | --- |
 | `hover:` | Pointer over |
 | `group-hover:` | Pointer over the parent marked group |
+| `group-selected:` | Parent marked group is chosen (the knob of a switch, the mark in a tick) |
+| `group-disabled:` | Parent marked group is not available |
+| `group-focus-visible:` | Parent marked group has keyboard focus (the ring sits on a child) |
 | `pressed:` | While pressed |
 | `focus-visible:` | Keyboard focus (the focus ring) |
 | `focus:` | Any focus |
+| `focus-within:` | Focus is somewhere inside (a field box around its input) |
 | `disabled:` | Not available |
 | `selected:` | Chosen item, chip or segment |
+| `invalid:` | Field with a mistake |
+| `placeholder:` | Hint text in an empty field |
+| `pending:` | Button while the app works on its press |
+| `drop-target:` | A file or row is held over the place it can drop |
 | `desk:` | Desktop, from the desk breakpoint up |
 | `motion-safe:` | Movement (translate, scale); every movement sits behind it |
 | `motion-reduce:` | Reduced motion on; rarely needed, the theme already handles it |
