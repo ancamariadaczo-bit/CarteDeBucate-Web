@@ -45,7 +45,7 @@ const colours = {
 };
 
 const meta = {
-  title: 'Building blocks/Button',
+  title: 'Blocks/Button',
   component: Button,
   args: { onPress: fn() },
   argTypes: {
