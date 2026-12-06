@@ -20,3 +20,4 @@ Inside the app, code is organized by feature (folders such as `recipes` or `acco
 10. **Handle loading, empty and error on every screen.** The happy path alone is half a screen.
 11. **No performance tricks without a measurement.** No `useMemo` or `useCallback` by habit. Simple first, optimise when something is shown to be slow.
 12. **TypeScript strict, no `any`.** Types are the cheapest review we have.
+13. **A comment that stays is written `/** … */`.** Editors show this kind of comment when you hover over the name below it, so the explanation travels with the code. `//` is only for a temporary note that names the work item which removes it, for example `// CDB-57 deletes this example.` Lines that tools read, such as `/// <reference>`, `// eslint-disable` and `// @ts-expect-error`, keep their own form, because the tools do not read them otherwise. The lint checks this.

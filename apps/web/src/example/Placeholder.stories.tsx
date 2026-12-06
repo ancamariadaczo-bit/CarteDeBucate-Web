@@ -9,7 +9,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-// Story arguments are sample data in Storybook, not app text.
+/** Story arguments are sample data in Storybook, not app text. */
 export const Default: Story = {
   args: { label: 'Example text' },
 };

@@ -1,7 +1,9 @@
-// The Foundations page of Storybook. It is never part of the app, so its
-// words are not translated. It reads tokens.json itself, so it cannot drift
-// from it. Colours, type and radii are drawn through the theme's CSS
-// variables; sizes are drawn from their px values.
+/**
+ * The Foundations page of Storybook. It is never part of the app, so its
+ * words are not translated. It reads tokens.json itself, so it cannot drift
+ * from it. Colours, type and radii are drawn through the theme's CSS
+ * variables; sizes are drawn from their px values.
+ */
 import {
   banned,
   builtIns,
@@ -13,9 +15,11 @@ import {
 } from '@cdb/tokens';
 import type { CSSProperties, ReactNode } from 'react';
 
-// Every Romanian letter outside ASCII, and the fractions recipes use. ș and ț
-// must show a comma below, not a cedilla; any letter in another font means a
-// font file is missing it.
+/**
+ * Every Romanian letter outside ASCII, and the fractions recipes use. ș and ț
+ * must show a comma below, not a cedilla; any letter in another font means a
+ * font file is missing it.
+ */
 export const glyphTestLine = 'ă â î ș ț Ă Â Î Ș Ț ½ ¼ ¾';
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
@@ -33,7 +37,7 @@ function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
       <thead>
         <tr className="border-b border-ink text-left">
           {head.map((cell) =>
-            // A header cell with no text fails the accessibility check; the swatch column has none.
+            /** A header cell with no text fails the accessibility check; the swatch column has none. */
             cell === '' ? (
               <td key={cell} />
             ) : (
@@ -59,8 +63,10 @@ function Table({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   );
 }
 
-// Moves when the pointer is over it, with the row's duration and curve.
-// Behind motion-safe:, so with reduced motion on it stands still.
+/**
+ * Moves when the pointer is over it, with the row's duration and curve.
+ * Behind motion-safe:, so with reduced motion on it stands still.
+ */
 function Mover({ style }: { style: CSSProperties }) {
   return (
     <div className="group w-32 py-1">
