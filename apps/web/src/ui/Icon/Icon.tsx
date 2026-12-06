@@ -15,7 +15,10 @@ export interface IconProps {
   size: keyof typeof iconSizeClasses;
 }
 
-// Always hidden from screen readers: the control around it carries the name.
+/**
+ * Draws one icon. Screen readers skip it, because the button or field around
+ * the icon already says what it does, for example "Închide" on a close button.
+ */
 export function Icon({ name, size }: IconProps) {
   const {
     shapes,

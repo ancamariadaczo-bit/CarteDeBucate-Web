@@ -1,10 +1,9 @@
-// Path data copied from the design boards, on a 24 by 24 grid.
 type IconShape = { d: string } | { cx: number; cy: number; r: number };
 
 export interface IconDrawing {
   shapes: readonly IconShape[];
   strokeWidth?: number;
-  // Dots drawn as filled circles instead of lines.
+  /** Draws the shapes as filled dots instead of lines, as in the more and grip icons. */
   isFilled?: boolean;
 }
 
@@ -15,6 +14,7 @@ const eyeShapes = [
   { cx: 12, cy: 12, r: 3 },
 ] as const;
 
+/** The drawing of each icon, copied from the design boards. The numbers are positions on a 24 by 24 grid. */
 export const icons = {
   plus: { shapes: [{ d: 'M12 5v14M5 12h14' }] },
   back: { shapes: [{ d: 'M14.5 5.5 8 12l6.5 6.5' }] },

@@ -49,7 +49,7 @@ export const Default: Story = {
   },
 };
 
-// Every icon at every size, for the picture check.
+/** Every icon at every size, for the picture check. */
 const board: Story = {
   args: Default.args,
   render: () => <IconBoard />,
