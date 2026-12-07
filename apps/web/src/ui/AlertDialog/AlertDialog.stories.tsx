@@ -9,6 +9,7 @@ type Sample = {
   sentence: string;
   cancel: string;
   confirm: string;
+  confirming: string;
 };
 
 type Question = 'delete' | 'fetchAgain';
@@ -27,6 +28,7 @@ const samples: Record<Question, Record<'ro-RO' | 'en-US', Sample>> = {
         'Rețeta „Ciorbă de perișoare cu smântână” dispare împreună cu fotografiile ei. Nu o mai poți recupera.',
       cancel: 'Renunță',
       confirm: 'Șterge rețeta',
+      confirming: 'Se șterge rețeta',
     },
     'en-US': {
       trigger: 'Delete the recipe',
@@ -35,6 +37,7 @@ const samples: Record<Question, Record<'ro-RO' | 'en-US', Sample>> = {
         'The recipe “Meatball soup with sour cream” disappears together with its photos. You cannot get it back.',
       cancel: 'Cancel',
       confirm: 'Delete the recipe',
+      confirming: 'Deleting the recipe',
     },
   },
   fetchAgain: {
@@ -45,6 +48,7 @@ const samples: Record<Question, Record<'ro-RO' | 'en-US', Sample>> = {
         'Citim încă o dată pagina sursă și înlocuim ingredientele și pașii cu cei găsiți acolo.',
       cancel: 'Renunță',
       confirm: 'Adu din nou',
+      confirming: 'Se aduce rețeta',
     },
     'en-US': {
       trigger: 'Fetch again',
@@ -53,6 +57,7 @@ const samples: Record<Question, Record<'ro-RO' | 'en-US', Sample>> = {
         'We read the source page once more and replace the ingredients and steps with the ones found there.',
       cancel: 'Cancel',
       confirm: 'Fetch again',
+      confirming: 'Fetching the recipe',
     },
   },
 };
@@ -103,6 +108,7 @@ function Demo({ text, startsOpen, onOpenChange, ...props }: DemoProps) {
         title={text.title}
         cancelLabel={text.cancel}
         confirmLabel={text.confirm}
+        confirmPendingLabel={text.confirming}
       >
         {text.sentence}
       </AlertDialog>
@@ -189,7 +195,9 @@ export const ConfirmPending: Story = {
     const text = sampleFor('delete', context);
     const dialog = await screen.findByRole('alertdialog');
     const confirm = within(dialog).getByRole('button', { name: text.confirm });
-    await expect(confirm.querySelector('svg')).not.toBeNull();
+    await expect(
+      within(confirm).getByRole('progressbar', { name: text.confirming }),
+    ).toBeInTheDocument();
 
     await userEvent.click(confirm);
     await expect(args.onConfirm).not.toHaveBeenCalled();

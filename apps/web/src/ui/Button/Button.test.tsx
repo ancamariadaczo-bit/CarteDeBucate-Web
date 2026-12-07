@@ -1,10 +1,10 @@
 import { composeStories } from '@storybook/react-vite';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { Button } from '..';
 import * as stories from './Button.stories';
 
-const { Main, Disabled, PendingMain, PendingWithIcon, AsLink, ExternalLink } =
+const { Main, Disabled, PendingMain, AsLink, ExternalLink } =
   composeStories(stories);
 
 describe('Button', () => {
@@ -91,18 +91,14 @@ describe('Button', () => {
       expect(button.hasAttribute('data-disabled')).toBe(false);
     });
 
-    it('does not call onPress again', () => {
-      const onPress = vi.fn();
-      render(<PendingMain onPress={onPress} />);
-
-      fireEvent.click(screen.getByRole('button'));
-
-      expect(onPress).not.toHaveBeenCalled();
-    });
-
     it('does not send its form a second time', () => {
       render(
-        <Button type="submit" form="recipe" isPending>
+        <Button
+          type="submit"
+          form="recipe"
+          isPending
+          pendingLabel="Se salvează"
+        >
           Salvează
         </Button>,
       );
@@ -110,13 +106,13 @@ describe('Button', () => {
       expect(screen.getByRole('button').getAttribute('type')).toBe('button');
     });
 
-    it('shows the ring in place of its icon, hidden from screen readers', () => {
-      render(<PendingWithIcon />);
+    it('names its progress bar with the waiting text', () => {
+      render(<PendingMain />);
 
-      const rings = screen.getByRole('button').querySelectorAll('svg');
-      expect(rings).toHaveLength(1);
-      expect(rings[0]?.getAttribute('aria-hidden')).toBe('true');
-      expect(rings[0]?.querySelector('circle')?.getAttribute('r')).toBe('6.5');
+      const button = screen.getByRole('button');
+      expect(
+        within(button).getByRole('progressbar', { name: 'Se intră în cont' }),
+      ).toBeTruthy();
     });
   });
 });

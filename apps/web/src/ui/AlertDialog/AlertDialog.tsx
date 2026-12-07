@@ -36,6 +36,8 @@ export interface AlertDialogProps {
    * see whether it worked.
    */
   isConfirmPending?: boolean;
+  /** What screen readers hear while the confirmation waits, for example "Se șterge rețeta". */
+  confirmPendingLabel?: string;
   /** The confirmation cannot be undone, such as deleting, so its button is the dangerous one. */
   isDanger?: boolean;
 }
@@ -54,6 +56,7 @@ export function AlertDialog({
   confirmLabel,
   onConfirm,
   isConfirmPending = false,
+  confirmPendingLabel,
   isDanger = false,
 }: AlertDialogProps) {
   const sentenceId = useId();
@@ -91,6 +94,7 @@ export function AlertDialog({
             <Button
               variant={isDanger ? 'danger' : 'main'}
               isPending={isConfirmPending}
+              pendingLabel={confirmPendingLabel}
               onPress={onConfirm}
             >
               {confirmLabel}

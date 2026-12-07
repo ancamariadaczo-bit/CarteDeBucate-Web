@@ -124,6 +124,16 @@ export const builtIns = [
     use: 'Veil behind a dialog, white, never dark',
   },
   {
+    classes: 'focus-visible:outline-2 outline-offset-2 outline-paper',
+    value: '2 px #FFFFFF, 2 px gap of ink',
+    use: 'Focus ring on a black surface, such as the saved message',
+  },
+  {
+    classes: 'left-1/2 -translate-x-1/2',
+    value: 'half the width',
+    use: 'Centres a fixed element across the page, such as the saved message on desktop',
+  },
+  {
     classes: 'h-1 gap-1.5 rounded-bar',
     value: '4 high, 6 apart',
     use: 'Step progress bar',
@@ -210,11 +220,19 @@ export const prefixes = [
   },
   {
     prefix: 'entering:',
-    use: 'React Aria popover, dialog or message while it appears',
+    use: 'React Aria popover or dialog while it appears',
   },
   {
     prefix: 'exiting:',
-    use: 'React Aria popover, dialog or message while it leaves',
+    use: 'React Aria popover or dialog while it leaves',
+  },
+  {
+    prefix: 'inert:',
+    use: 'A message on its way out, so it fades and takes no more presses',
+  },
+  {
+    prefix: 'starting:',
+    use: 'How an element looks the moment it appears; React Aria messages fade in with it',
   },
 ];
 
@@ -231,7 +249,7 @@ export const banned = [
 /** How to use the motion classes. */
 export const motionRules = [
   'State changes (hover, press, focus, selected): a plain transition-colors or transition, which runs at fast.',
-  'Appearing: fade in while moving 8 px; a dialog moves 16 px. React Aria popovers, dialogs and messages run their own enter and exit, so use the plugin prefixes, for example entering:opacity-0 motion-safe:entering:translate-y-2 duration-base ease-enter. Movement always sits behind motion-safe:.',
+  'Appearing: fade in while moving 8 px; a dialog moves 16 px. React Aria popovers and dialogs run their own enter and exit, so use the plugin prefixes, for example entering:opacity-0 motion-safe:entering:translate-y-2 duration-base ease-enter. React Aria messages (toasts) set no entering or exiting state, so they use starting: instead, for example starting:opacity-0 motion-safe:starting:translate-y-2, and fade out with inert:, which they set just before they leave. Movement always sits behind motion-safe:.',
   'Leaving: exiting:ease-leave and the next shorter duration, about two thirds of the entering time. Slow leaves at base, and base leaves at fast.',
   'Timer and step progress: ease-linear.',
   "Loops: only waiting signs, and only while the app is working. Rows of breathing shapes are 120 ms apart. A block that loops over rows keeps a literal class list (['stagger-0', 'stagger-1', 'stagger-2']), because a class built as `stagger-${i}` makes no CSS and the lint cannot see it.",
