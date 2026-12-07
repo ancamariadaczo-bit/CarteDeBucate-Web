@@ -10,3 +10,24 @@
     font-family: var(--font-sans);
   }
 }
+
+/**
+ * The saved message fades out when it leaves. React Aria removes it at once,
+ * so its last picture fades through a view transition; the new picture shows
+ * with no extra fade, because the message fades in through its own classes.
+ */
+::view-transition-group(.saved-message),
+::view-transition-new(.saved-message) {
+  animation: none;
+}
+
+::view-transition-old(.saved-message) {
+  animation: saved-message-leave var(--transition-duration-fast)
+    var(--ease-leave) forwards;
+}
+
+@keyframes saved-message-leave {
+  to {
+    opacity: 0;
+  }
+}

@@ -51,7 +51,7 @@ export const Saved: Story = {
     const message = await page.findByRole('alertdialog', {
       name: sampleFor({ globals }).text,
     });
-    await expect(within(message).queryByRole('button')).toBeNull();
+    await expect(within(message).getAllByRole('button')).toHaveLength(1);
   },
 };
 

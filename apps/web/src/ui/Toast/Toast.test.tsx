@@ -67,9 +67,19 @@ describe('the saved message', () => {
     expect(message('Rețeta a fost salvată')).toBeNull();
   });
 
-  it('has no button without an action', () => {
+  it('goes away when its close button is pressed', () => {
     show({ text: 'Rețeta a fost salvată' });
 
-    expect(screen.queryByRole('button')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+
+    expect(message('Rețeta a fost salvată')).toBeNull();
+  });
+
+  it('has only the close button without an action', () => {
+    show({ text: 'Rețeta a fost salvată' });
+
+    expect(
+      screen.getAllByRole('button').map((button) => button.ariaLabel),
+    ).toEqual(['Close']);
   });
 });
