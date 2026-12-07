@@ -64,6 +64,10 @@ export interface ButtonProps {
   onPress?: () => void;
   isDisabled?: boolean;
   type?: AriaButtonProps['type'];
+  /**
+   * The id of the form this button sends when it sits outside that form,
+   * for example a save button in a dialog's footer under the recipe form.
+   */
   form?: string;
 }
 
