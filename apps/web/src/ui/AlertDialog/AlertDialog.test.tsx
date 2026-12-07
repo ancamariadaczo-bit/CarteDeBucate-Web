@@ -5,11 +5,12 @@ import { describe, expect, it, vi } from 'vitest';
 import { AlertDialog } from '..';
 import * as stories from './AlertDialog.stories';
 
-const { Danger, Main, ConfirmPending, FromTrigger } = composeStories(stories);
+const { DangerousConfirm, MainConfirm, WaitingAfterConfirm, OpensAndCancels } =
+  composeStories(stories);
 
 describe('AlertDialog', () => {
   it('is an alert dialog named by its title and described by its sentence', () => {
-    render(<Danger />);
+    render(<DangerousConfirm />);
 
     const dialog = screen.getByRole('alertdialog', { name: 'Ștergi rețeta?' });
     const sentence = document.getElementById(
@@ -19,7 +20,7 @@ describe('AlertDialog', () => {
   });
 
   it('starts the keyboard on cancel', () => {
-    render(<Danger />);
+    render(<DangerousConfirm />);
 
     expect(document.activeElement).toBe(
       screen.getByRole('button', { name: 'Renunță' }),
@@ -28,7 +29,7 @@ describe('AlertDialog', () => {
 
   it('confirms and stays open for the screen to close', async () => {
     const onConfirm = vi.fn();
-    render(<Main onConfirm={onConfirm} />);
+    render(<MainConfirm onConfirm={onConfirm} />);
 
     await userEvent.click(screen.getByRole('button', { name: 'Adu din nou' }));
 
@@ -38,7 +39,7 @@ describe('AlertDialog', () => {
 
   it('does not confirm twice while the app works', async () => {
     const onConfirm = vi.fn();
-    render(<ConfirmPending onConfirm={onConfirm} />);
+    render(<WaitingAfterConfirm onConfirm={onConfirm} />);
 
     await userEvent.click(
       screen.getByRole('button', { name: 'Șterge rețeta' }),
@@ -49,7 +50,7 @@ describe('AlertDialog', () => {
 
   it('cannot be cancelled while the app works', async () => {
     const onOpenChange = vi.fn();
-    render(<ConfirmPending onOpenChange={onOpenChange} />);
+    render(<WaitingAfterConfirm onOpenChange={onOpenChange} />);
 
     await userEvent.click(screen.getByRole('button', { name: 'Renunță' }));
     await userEvent.keyboard('{Escape}');
@@ -59,7 +60,7 @@ describe('AlertDialog', () => {
 
   it('cancels on Escape and gives the focus back to its trigger', async () => {
     const onOpenChange = vi.fn();
-    render(<FromTrigger onOpenChange={onOpenChange} />);
+    render(<OpensAndCancels onOpenChange={onOpenChange} />);
     const trigger = screen.getByRole('button', { name: 'Șterge rețeta' });
 
     await userEvent.click(trigger);
@@ -96,7 +97,7 @@ describe('AlertDialog', () => {
 
   it('does not close on a press outside it', async () => {
     const onOpenChange = vi.fn();
-    render(<Danger onOpenChange={onOpenChange} />);
+    render(<DangerousConfirm onOpenChange={onOpenChange} />);
 
     await userEvent.click(document.body);
 

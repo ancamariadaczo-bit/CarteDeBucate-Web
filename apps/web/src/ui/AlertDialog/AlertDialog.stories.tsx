@@ -150,7 +150,7 @@ function demoStory(question: Question, startsOpen = true): Story {
   };
 }
 
-export const Danger: Story = {
+export const DangerousConfirm: Story = {
   ...demoStory('delete'),
   args: { isDanger: true },
   play: async ({ context }) => {
@@ -174,7 +174,7 @@ export const Danger: Story = {
   },
 };
 
-export const Main: Story = {
+export const MainConfirm: Story = {
   ...demoStory('fetchAgain'),
   play: async ({ context }) => {
     const text = sampleFor('fetchAgain', context);
@@ -186,6 +186,7 @@ export const Main: Story = {
 
 /** The dialog stays open after a confirmation, until the screen closes it. */
 export const ConfirmKeepsItOpen: Story = {
+  name: 'Test: confirm keeps it open',
   ...demoStory('fetchAgain'),
   play: async ({ args, context }) => {
     const text = sampleFor('fetchAgain', context);
@@ -199,7 +200,7 @@ export const ConfirmKeepsItOpen: Story = {
   },
 };
 
-export const ConfirmPending: Story = {
+export const WaitingAfterConfirm: Story = {
   ...demoStory('delete'),
   args: { isDanger: true, isConfirmPending: true },
   play: async ({ context }) => {
@@ -212,6 +213,8 @@ export const ConfirmPending: Story = {
     await expect(
       within(dialog).getByRole('button', { name: text.cancel }),
     ).toBeDisabled();
+    await expect(dialog).toHaveFocus();
+    await expect(getComputedStyle(dialog).outlineStyle).toBe('none');
   },
 };
 
@@ -219,25 +222,30 @@ export const ConfirmPending: Story = {
  * While the confirmation waits, presses do nothing. Kept apart from the
  * waiting look, because Storybook runs these presses when the story opens.
  */
-export const ConfirmPendingIgnoresPresses: Story = {
+export const NoPressesWhileWaiting: Story = {
+  name: 'Test: no presses while waiting',
   ...demoStory('delete'),
   args: { isDanger: true, isConfirmPending: true },
   play: async ({ args, context }) => {
     const text = sampleFor('delete', context);
     const dialog = await screen.findByRole('alertdialog');
 
-    await userEvent.click(
-      within(dialog).getByRole('button', { name: text.confirm }),
-    );
+    const confirm = within(dialog).getByRole('button', { name: text.confirm });
+    await userEvent.click(confirm);
     await expect(args.onConfirm).not.toHaveBeenCalled();
 
     await userEvent.keyboard('{Escape}');
     await expect(args.onOpenChange).not.toHaveBeenCalled();
+
+    await userEvent.tab();
+    await expect(confirm).toHaveFocus();
+    await expect(getComputedStyle(confirm).outlineWidth).toBe('2px');
   },
 };
 
 /** Opens from its button, cancels with Escape and gives the focus back. */
-export const FromTrigger: Story = {
+export const OpensAndCancels: Story = {
+  name: 'Test: opens, cancels, focus returns',
   ...demoStory('delete', false),
   args: { isDanger: true },
   play: async ({ args, context }) => {

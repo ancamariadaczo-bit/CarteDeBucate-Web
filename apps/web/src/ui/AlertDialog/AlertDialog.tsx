@@ -4,6 +4,9 @@ import { Button } from '../Button/Button';
 import { Heading } from '../Heading/Heading';
 
 /**
+ * The dialog box takes the focus only when no button can, so screen readers
+ * start reading it; Tab never lands on it, so it draws no focus ring.
+ *
  * The veil fades and the box fades while it rises 16 px, both at the slow
  * duration, and they leave together one step faster.
  */
@@ -11,7 +14,7 @@ const alertDialogClasses = {
   overlay:
     'fixed inset-0 flex items-center justify-center px-4 bg-paper/80 transition-opacity duration-slow ease-enter entering:opacity-0 exiting:opacity-0 exiting:duration-base exiting:ease-leave',
   box: 'w-full max-w-120 p-7 rounded-dialog border border-ink bg-paper transition duration-slow ease-enter entering:opacity-0 motion-safe:entering:translate-y-4 exiting:opacity-0 exiting:duration-base exiting:ease-leave',
-  dialog: 'flex flex-col gap-2.5',
+  dialog: 'flex flex-col gap-2.5 outline-none',
   sentence: 'text-field text-grey',
   buttons: 'flex justify-end gap-2.5 mt-3',
 };
