@@ -85,7 +85,12 @@ function Demo({ text, startsOpen, onOpenChange, ...props }: DemoProps) {
 
   return (
     <>
-      <Button variant="danger" onPress={() => setIsOpen(true)}>
+      <Button
+        variant="danger"
+        onPress={() => {
+          setIsOpen(true);
+        }}
+      >
         {text.trigger}
       </Button>
       <AlertDialog

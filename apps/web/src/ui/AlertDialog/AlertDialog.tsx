@@ -76,7 +76,9 @@ export function AlertDialog({
             <Button
               variant="outline"
               autoFocus
-              onPress={() => onOpenChange(false)}
+              onPress={() => {
+                onOpenChange(false);
+              }}
             >
               {cancelLabel}
             </Button>

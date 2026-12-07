@@ -56,8 +56,12 @@ describe('AlertDialog', () => {
     await userEvent.keyboard('{Escape}');
 
     expect(onOpenChange).toHaveBeenCalledWith(false);
-    await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull());
-    await waitFor(() => expect(document.activeElement).toBe(trigger));
+    await waitFor(() => {
+      expect(screen.queryByRole('alertdialog')).toBeNull();
+    });
+    await waitFor(() => {
+      expect(document.activeElement).toBe(trigger);
+    });
   });
 
   it('cancels with the cancel button', async () => {
