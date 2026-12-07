@@ -1,5 +1,4 @@
 import { tokens } from '@cdb/tokens';
-import { flushSync } from 'react-dom';
 import {
   Button,
   Text,
@@ -20,14 +19,13 @@ export type SavedMessageProps = { text: string } & (
 /**
  * React Aria does not mark a toast as entering or leaving, so entering: and
  * exiting: never apply here. The message fades in through the browser's
- * starting style, and fades out through a view transition whose look is in
- * styles.css, under the view transition class saved-message.
+ * starting style, and fades out while the queue below holds it inert.
  */
 const toastClasses = {
   region:
     'fixed inset-x-4 bottom-4 desk:inset-x-auto desk:bottom-6 desk:left-1/2 desk:w-95 desk:-translate-x-1/2',
   message:
-    'flex h-message items-center justify-between gap-3 rounded-message bg-ink pr-2 pl-4.5 text-message text-paper outline-ink outline-offset-2 transition duration-base ease-enter focus-visible:outline-2 starting:opacity-0 motion-safe:starting:translate-y-2',
+    'flex h-message items-center justify-between gap-3 rounded-message bg-ink pr-2 pl-4.5 text-message text-paper outline-ink outline-offset-2 transition duration-base ease-enter focus-visible:outline-2 starting:opacity-0 motion-safe:starting:translate-y-2 inert:opacity-0 inert:duration-fast inert:ease-leave',
   content: 'min-w-0 flex-1',
   action:
     'h-message-link px-3 font-medium text-paper underline underline-offset-4 outline-paper focus-visible:outline-2',
@@ -36,24 +34,21 @@ const toastClasses = {
 };
 
 /**
- * Each change to the queue runs inside a view transition where the browser has
- * one, so a message that goes away can fade out after React has removed it.
+ * React Aria removes a message at once, so before a removal the message on
+ * screen is made inert, which fades it out through its inert: classes, and the
+ * removal waits for that fade. Only one message shows, so it is the one leaving.
  */
 const savedMessages = new ToastQueue<SavedMessageProps>({
-  wrapUpdate: (update) => {
-    if (!('startViewTransition' in document)) {
+  wrapUpdate: (update, action) => {
+    const leaving = document.querySelector<HTMLElement>(
+      '[data-saved-message-region] [role="alertdialog"]',
+    );
+    if (action !== 'remove' || !leaving) {
       update();
       return;
     }
-    const transition = document.startViewTransition(() => {
-      flushSync(update);
-    });
-    /**
-     * A newer change skips the running transition, and the browser then
-     * rejects its ready promise. The update itself still ran, so the skip
-     * is expected and needs no handling.
-     */
-    transition.ready.catch(() => undefined);
+    leaving.inert = true;
+    setTimeout(update, tokens.motion.duration.fast);
   },
 });
 
@@ -74,14 +69,7 @@ export function SavedMessage({
 }) {
   const { text, actionLabel, onAction } = toast.content;
   return (
-    <AriaToast
-      toast={toast}
-      className={toastClasses.message}
-      style={{
-        viewTransitionName: toast.key,
-        viewTransitionClass: 'saved-message',
-      }}
-    >
+    <AriaToast toast={toast} className={toastClasses.message}>
       <ToastContent className={toastClasses.content}>
         <Text slot="title">{text}</Text>
       </ToastContent>
@@ -107,7 +95,11 @@ export function SavedMessage({
 /** Placed once in the app, so any screen can show a saved message. */
 export function ToastRegion() {
   return (
-    <AriaToastRegion queue={savedMessages} className={toastClasses.region}>
+    <AriaToastRegion
+      queue={savedMessages}
+      className={toastClasses.region}
+      data-saved-message-region
+    >
       {({ toast }) => <SavedMessage toast={toast} />}
     </AriaToastRegion>
   );

@@ -116,7 +116,7 @@ A plain `transition` or `transition-colors` runs at `duration-fast` with `ease-e
 ### Rules for motion
 
 - State changes (hover, press, focus, selected): a plain transition-colors or transition, which runs at fast.
-- Appearing: fade in while moving 8 px; a dialog moves 16 px. React Aria popovers and dialogs run their own enter and exit, so use the plugin prefixes, for example entering:opacity-0 motion-safe:entering:translate-y-2 duration-base ease-enter. React Aria messages (toasts) set no entering or exiting state, so they use starting: instead, for example starting:opacity-0 motion-safe:starting:translate-y-2, and fade out through a view transition. Movement always sits behind motion-safe:.
+- Appearing: fade in while moving 8 px; a dialog moves 16 px. React Aria popovers and dialogs run their own enter and exit, so use the plugin prefixes, for example entering:opacity-0 motion-safe:entering:translate-y-2 duration-base ease-enter. React Aria messages (toasts) set no entering or exiting state, so they use starting: instead, for example starting:opacity-0 motion-safe:starting:translate-y-2, and fade out with inert:, which they set just before they leave. Movement always sits behind motion-safe:.
 - Leaving: exiting:ease-leave and the next shorter duration, about two thirds of the entering time. Slow leaves at base, and base leaves at fast.
 - Timer and step progress: ease-linear.
 - Loops: only waiting signs, and only while the app is working. Rows of breathing shapes are 120 ms apart. A block that loops over rows keeps a literal class list (['stagger-0', 'stagger-1', 'stagger-2']), because a class built as `stagger-${i}` makes no CSS and the lint cannot see it.
@@ -172,6 +172,7 @@ These are not theme values, so they survive the wipe.
 | `motion-reduce:` | Reduced motion on; rarely needed, the theme already handles it |
 | `entering:` | React Aria popover or dialog while it appears |
 | `exiting:` | React Aria popover or dialog while it leaves |
+| `inert:` | A message on its way out, so it fades and takes no more presses |
 | `starting:` | How an element looks the moment it appears; React Aria messages fade in with it |
 
 ## Not allowed

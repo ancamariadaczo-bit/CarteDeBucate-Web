@@ -39,6 +39,9 @@ describe('the saved message', () => {
     expect(message('Rețeta a fost salvată')).not.toBeNull();
 
     wait(1);
+    expect(message('Rețeta a fost salvată')?.inert).toBe(true);
+
+    wait(120);
     expect(message('Rețeta a fost salvată')).toBeNull();
   });
 
@@ -49,7 +52,7 @@ describe('the saved message', () => {
     expect(screen.getAllByRole('alertdialog')).toHaveLength(1);
     expect(message('Lista a fost salvată')).not.toBeNull();
 
-    wait(5000);
+    wait(5120);
     expect(screen.queryAllByRole('alertdialog')).toHaveLength(0);
   });
 
@@ -64,6 +67,7 @@ describe('the saved message', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Anulează' }));
 
     expect(onAction).toHaveBeenCalledOnce();
+    wait(120);
     expect(message('Rețeta a fost salvată')).toBeNull();
   });
 
@@ -71,6 +75,7 @@ describe('the saved message', () => {
     show({ text: 'Rețeta a fost salvată' });
 
     fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+    wait(120);
 
     expect(message('Rețeta a fost salvată')).toBeNull();
   });
