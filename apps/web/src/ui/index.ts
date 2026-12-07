@@ -7,6 +7,7 @@ export { Button, type ButtonProps } from './Button/Button';
 export { Divider, type DividerProps } from './Divider/Divider';
 export { Heading, type HeadingProps } from './Heading/Heading';
 export { Icon, type IconProps } from './Icon/Icon';
+export { Link, type LinkProps } from './Link/Link';
 export { PageFrame, type PageFrameProps } from './PageFrame/PageFrame';
 export {
   ProblemMessage,
