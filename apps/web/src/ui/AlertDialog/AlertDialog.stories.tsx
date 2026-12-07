@@ -176,13 +176,24 @@ export const Danger: Story = {
 
 export const Main: Story = {
   ...demoStory('fetchAgain'),
-  play: async ({ args, context }) => {
+  play: async ({ context }) => {
     const text = sampleFor('fetchAgain', context);
     const dialog = await screen.findByRole('alertdialog');
     const confirm = within(dialog).getByRole('button', { name: text.confirm });
     await expect(getComputedStyle(confirm).backgroundColor).toBe(colours.ink);
+  },
+};
 
-    await userEvent.click(confirm);
+/** The dialog stays open after a confirmation, until the screen closes it. */
+export const ConfirmKeepsItOpen: Story = {
+  ...demoStory('fetchAgain'),
+  play: async ({ args, context }) => {
+    const text = sampleFor('fetchAgain', context);
+    const dialog = await screen.findByRole('alertdialog');
+
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: text.confirm }),
+    );
     await expect(args.onConfirm).toHaveBeenCalledOnce();
     await expect(dialog).toBeInTheDocument();
   },
@@ -191,20 +202,35 @@ export const Main: Story = {
 export const ConfirmPending: Story = {
   ...demoStory('delete'),
   args: { isDanger: true, isConfirmPending: true },
-  play: async ({ args, context }) => {
+  play: async ({ context }) => {
     const text = sampleFor('delete', context);
     const dialog = await screen.findByRole('alertdialog');
     const confirm = within(dialog).getByRole('button', { name: text.confirm });
     await expect(
       within(confirm).getByRole('progressbar', { name: text.confirming }),
     ).toBeInTheDocument();
-
-    await userEvent.click(confirm);
-    await expect(args.onConfirm).not.toHaveBeenCalled();
-
     await expect(
       within(dialog).getByRole('button', { name: text.cancel }),
     ).toBeDisabled();
+  },
+};
+
+/**
+ * While the confirmation waits, presses do nothing. Kept apart from the
+ * waiting look, because Storybook runs these presses when the story opens.
+ */
+export const ConfirmPendingIgnoresPresses: Story = {
+  ...demoStory('delete'),
+  args: { isDanger: true, isConfirmPending: true },
+  play: async ({ args, context }) => {
+    const text = sampleFor('delete', context);
+    const dialog = await screen.findByRole('alertdialog');
+
+    await userEvent.click(
+      within(dialog).getByRole('button', { name: text.confirm }),
+    );
+    await expect(args.onConfirm).not.toHaveBeenCalled();
+
     await userEvent.keyboard('{Escape}');
     await expect(args.onOpenChange).not.toHaveBeenCalled();
   },
