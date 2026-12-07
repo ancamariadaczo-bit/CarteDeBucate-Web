@@ -193,6 +193,12 @@ export const ConfirmPending: Story = {
 
     await userEvent.click(confirm);
     await expect(args.onConfirm).not.toHaveBeenCalled();
+
+    await expect(
+      within(dialog).getByRole('button', { name: text.cancel }),
+    ).toBeDisabled();
+    await userEvent.keyboard('{Escape}');
+    await expect(args.onOpenChange).not.toHaveBeenCalled();
   },
 };
 

@@ -47,6 +47,16 @@ describe('AlertDialog', () => {
     expect(onConfirm).not.toHaveBeenCalled();
   });
 
+  it('cannot be cancelled while the app works', async () => {
+    const onOpenChange = vi.fn();
+    render(<ConfirmPending onOpenChange={onOpenChange} />);
+
+    await userEvent.click(screen.getByRole('button', { name: 'Renunță' }));
+    await userEvent.keyboard('{Escape}');
+
+    expect(onOpenChange).not.toHaveBeenCalled();
+  });
+
   it('cancels on Escape and gives the focus back to its trigger', async () => {
     const onOpenChange = vi.fn();
     render(<FromTrigger onOpenChange={onOpenChange} />);

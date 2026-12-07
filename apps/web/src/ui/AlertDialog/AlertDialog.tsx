@@ -30,7 +30,11 @@ export interface AlertDialogProps {
    * closes it once the work is done, or shows isConfirmPending meanwhile.
    */
   onConfirm: () => void;
-  /** The app is working on the confirmation: the confirm button shows the waiting ring. */
+  /**
+   * The app is working on the confirmation: the confirm button shows the
+   * waiting ring, and cancel and Escape stop working, so the person stays to
+   * see whether it worked.
+   */
   isConfirmPending?: boolean;
   /** The confirmation cannot be undone, such as deleting, so its button is the dangerous one. */
   isDanger?: boolean;
@@ -58,6 +62,7 @@ export function AlertDialog({
     <ModalOverlay
       isOpen={isOpen}
       onOpenChange={onOpenChange}
+      isKeyboardDismissDisabled={isConfirmPending}
       className={alertDialogClasses.overlay}
     >
       <Modal className={alertDialogClasses.box}>
@@ -76,6 +81,7 @@ export function AlertDialog({
             <Button
               variant="outline"
               autoFocus
+              isDisabled={isConfirmPending}
               onPress={() => {
                 onOpenChange(false);
               }}
