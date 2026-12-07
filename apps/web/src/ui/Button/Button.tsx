@@ -70,6 +70,8 @@ export interface ButtonProps {
    * Only for a button; a link (href) has no waiting state and ignores it.
    */
   isPending?: boolean;
+  /** Takes the keyboard focus when it appears, for example the safe choice in a question. */
+  autoFocus?: boolean;
   type?: AriaButtonProps['type'];
   /**
    * The id of the form this button sends when it sits outside that form,
@@ -92,6 +94,7 @@ export function Button({
   onPress,
   isDisabled,
   isPending = false,
+  autoFocus,
   type,
   form,
 }: ButtonProps) {
@@ -122,6 +125,7 @@ export function Button({
       onPress={onPress}
       isDisabled={isDisabled}
       isPending={isPending}
+      autoFocus={autoFocus}
       type={type}
       form={form}
       className={className}
