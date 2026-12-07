@@ -144,6 +144,7 @@ These are not theme values, so they survive the wipe.
 | `animate-none` | no animation | Stops a loop when the app is no longer working |
 | `group` | marks a parent | With group-hover: on a child |
 | `opacity-0` | transparent | Start or end of a fade, with entering: or exiting: |
+| `underline underline-offset-4 decoration-1 decoration-2 no-underline` | 1 px line, 4 px below the letters; 2 px under the pointer | Plain button and link; no-underline when not available |
 
 ## Prefixes
 
