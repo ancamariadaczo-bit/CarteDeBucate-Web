@@ -3,6 +3,7 @@
  * keeps react-aria-components inside src/ui, so its providers pass through here.
  */
 export { I18nProvider, RouterProvider } from 'react-aria-components';
+export { Button, type ButtonProps } from './Button/Button';
 export { Divider, type DividerProps } from './Divider/Divider';
 export { Heading, type HeadingProps } from './Heading/Heading';
 export { Icon, type IconProps } from './Icon/Icon';
