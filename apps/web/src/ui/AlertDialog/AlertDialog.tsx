@@ -1,6 +1,7 @@
 import { useId, type ReactNode } from 'react';
-import { Dialog, Heading, Modal, ModalOverlay } from 'react-aria-components';
+import { Dialog, Modal, ModalOverlay } from 'react-aria-components';
 import { Button } from '../Button/Button';
+import { Heading } from '../Heading/Heading';
 
 /**
  * The veil fades and the box fades while it rises 16 px, both at the slow
@@ -11,7 +12,6 @@ const alertDialogClasses = {
     'fixed inset-0 flex items-center justify-center px-4 bg-paper/80 transition-opacity duration-slow ease-enter entering:opacity-0 exiting:opacity-0 exiting:duration-base exiting:ease-leave',
   box: 'w-full max-w-120 p-7 rounded-dialog border border-ink bg-paper transition duration-slow ease-enter entering:opacity-0 motion-safe:entering:translate-y-4 exiting:opacity-0 exiting:duration-base exiting:ease-leave',
   dialog: 'flex flex-col gap-2.5',
-  title: 'text-heading text-ink',
   sentence: 'text-field text-grey',
   buttons: 'flex justify-end gap-2.5 mt-3',
 };
@@ -66,7 +66,7 @@ export function AlertDialog({
           aria-describedby={sentenceId}
           className={alertDialogClasses.dialog}
         >
-          <Heading slot="title" className={alertDialogClasses.title}>
+          <Heading level={2} look="heading" slot="title">
             {title}
           </Heading>
           <p id={sentenceId} className={alertDialogClasses.sentence}>

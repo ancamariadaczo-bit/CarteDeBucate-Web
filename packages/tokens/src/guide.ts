@@ -119,6 +119,11 @@ export const builtIns = [
     use: 'Focus ring',
   },
   {
+    classes: 'bg-paper/80',
+    value: '#FFFFFF at 80 %',
+    use: 'Veil behind a dialog, white, never dark',
+  },
+  {
     classes: 'h-1 gap-1.5 rounded-bar',
     value: '4 high, 6 apart',
     use: 'Step progress bar',

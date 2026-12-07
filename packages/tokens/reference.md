@@ -136,6 +136,7 @@ These are not theme values, so they survive the wipe.
 | `border-2 border-ink` | 2 px #111111 | Field in use |
 | `border-2 border-red` | 2 px #B3261E | Field with a mistake |
 | `focus-visible:outline-2 outline-offset-2 outline-ink` | 2 px #111111, 2 px gap of paper | Focus ring |
+| `bg-paper/80` | #FFFFFF at 80 % | Veil behind a dialog, white, never dark |
 | `h-1 gap-1.5 rounded-bar` | 4 high, 6 apart | Step progress bar |
 | `uppercase` | capitals | With text-label |
 | `tabular-nums` | even-width digits | With text-timer |
