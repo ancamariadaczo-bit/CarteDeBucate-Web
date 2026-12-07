@@ -79,6 +79,8 @@ export interface ButtonProps {
    * example "Se salvează rețeta". Give it whenever isPending can be true.
    */
   pendingLabel?: string;
+  /** Takes the keyboard focus when it appears, for example the safe choice in a question. */
+  autoFocus?: boolean;
   type?: AriaButtonProps['type'];
   /**
    * The id of the form this button sends when it sits outside that form,
@@ -102,6 +104,7 @@ export function Button({
   isDisabled,
   isPending = false,
   pendingLabel,
+  autoFocus,
   type,
   form,
 }: ButtonProps) {
@@ -132,6 +135,7 @@ export function Button({
       onPress={onPress}
       isDisabled={isDisabled}
       isPending={isPending}
+      autoFocus={autoFocus}
       type={type}
       form={form}
       className={className}

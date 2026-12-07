@@ -136,6 +136,8 @@ These are not theme values, so they survive the wipe.
 | `border-2 border-ink` | 2 px #111111 | Field in use |
 | `border-2 border-red` | 2 px #B3261E | Field with a mistake |
 | `focus-visible:outline-2 outline-offset-2 outline-ink` | 2 px #111111, 2 px gap of paper | Focus ring |
+| `outline-none` | no outline | A box that takes the focus only from code, never from Tab, such as a dialog |
+| `bg-paper/80` | #FFFFFF at 80 % | Veil behind a dialog, white, never dark |
 | `focus-visible:outline-2 outline-offset-2 outline-paper` | 2 px #FFFFFF, 2 px gap of ink | Focus ring on a black surface, such as the saved message |
 | `left-1/2 -translate-x-1/2` | half the width | Centres a fixed element across the page, such as the saved message on desktop |
 | `h-1 gap-1.5 rounded-bar` | 4 high, 6 apart | Step progress bar |

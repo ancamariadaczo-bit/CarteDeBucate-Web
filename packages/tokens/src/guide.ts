@@ -119,6 +119,16 @@ export const builtIns = [
     use: 'Focus ring',
   },
   {
+    classes: 'outline-none',
+    value: 'no outline',
+    use: 'A box that takes the focus only from code, never from Tab, such as a dialog',
+  },
+  {
+    classes: 'bg-paper/80',
+    value: '#FFFFFF at 80 %',
+    use: 'Veil behind a dialog, white, never dark',
+  },
+  {
     classes: 'focus-visible:outline-2 outline-offset-2 outline-paper',
     value: '2 px #FFFFFF, 2 px gap of ink',
     use: 'Focus ring on a black surface, such as the saved message',
