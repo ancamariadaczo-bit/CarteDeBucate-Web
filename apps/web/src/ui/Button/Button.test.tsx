@@ -4,7 +4,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { Button } from '..';
 import * as stories from './Button.stories';
 
-const { Main, Disabled, AsLink, ExternalLink } = composeStories(stories);
+const { Main, Disabled, PendingMain, PendingWithIcon, AsLink, ExternalLink } =
+  composeStories(stories);
 
 describe('Button', () => {
   it('is spoken by its text', () => {
@@ -79,5 +80,43 @@ describe('Button', () => {
     const icon = button.firstElementChild;
     expect(icon?.tagName.toLowerCase()).toBe('svg');
     expect(icon?.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  describe('while the app works on its press', () => {
+    it('is still spoken by its text and tells it is busy', () => {
+      render(<PendingMain />);
+
+      const button = screen.getByRole('button', { name: 'Intră în cont' });
+      expect(button.getAttribute('aria-disabled')).toBe('true');
+      expect(button.hasAttribute('data-disabled')).toBe(false);
+    });
+
+    it('does not call onPress again', () => {
+      const onPress = vi.fn();
+      render(<PendingMain onPress={onPress} />);
+
+      fireEvent.click(screen.getByRole('button'));
+
+      expect(onPress).not.toHaveBeenCalled();
+    });
+
+    it('does not send its form a second time', () => {
+      render(
+        <Button type="submit" form="recipe" isPending>
+          Salvează
+        </Button>,
+      );
+
+      expect(screen.getByRole('button').getAttribute('type')).toBe('button');
+    });
+
+    it('shows the ring in place of its icon, hidden from screen readers', () => {
+      render(<PendingWithIcon />);
+
+      const rings = screen.getByRole('button').querySelectorAll('svg');
+      expect(rings).toHaveLength(1);
+      expect(rings[0]?.getAttribute('aria-hidden')).toBe('true');
+      expect(rings[0]?.querySelector('circle')?.getAttribute('r')).toBe('6.5');
+    });
   });
 });
