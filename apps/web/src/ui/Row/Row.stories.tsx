@@ -138,18 +138,16 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
 
-function Baseline({ text }: { text: Sample }) {
+function TitleAndCount({ text }: { text: Sample }) {
   return (
-    <div data-gap={3}>
-      <Row gap={3} align="baseline">
-        <Heading level={2} look="title">
-          {text.title}
-        </Heading>
-        <Text look="small" tone="grey">
-          {text.count}
-        </Text>
-      </Row>
-    </div>
+    <>
+      <Heading level={2} look="title">
+        {text.title}
+      </Heading>
+      <Text look="small" tone="grey">
+        {text.count}
+      </Text>
+    </>
   );
 }
 
@@ -158,8 +156,14 @@ function Baseline({ text }: { text: Sample }) {
  * on one line, where centring would let the small text float.
  */
 export const AlignBaseline: Story = {
-  args: { align: 'baseline' },
-  render: (_args, context) => <Baseline text={sampleFor(context)} />,
+  args: { gap: 3, align: 'baseline' },
+  render: (args, context) => (
+    <div data-gap={args.gap}>
+      <Row {...args}>
+        <TitleAndCount text={sampleFor(context)} />
+      </Row>
+    </div>
+  ),
   play: async ({ canvasElement }) => {
     await expectGapsMatch(canvasElement);
     const row = canvasElement.querySelector('[data-gap] > div') as HTMLElement;
@@ -169,20 +173,16 @@ export const AlignBaseline: Story = {
   },
 };
 
-function Wrapping({ text }: { text: Sample }) {
-  return (
-    <div data-gap={2} className="max-w-80">
-      <Row gap={2} wrap>
-        <Chips words={text.manyChips} />
-      </Row>
-    </div>
-  );
-}
-
 /** More chips than fit in a narrow column, so they flow onto more lines. */
 export const Wrap: Story = {
   args: { wrap: true },
-  render: (_args, context) => <Wrapping text={sampleFor(context)} />,
+  render: (args, context) => (
+    <div data-gap={args.gap} className="max-w-80">
+      <Row {...args}>
+        <Chips words={sampleFor(context).manyChips} />
+      </Row>
+    </div>
+  ),
   play: async ({ canvasElement }) => {
     await expectGapsMatch(canvasElement);
     const wrapper = canvasElement.querySelector('[data-gap]') as HTMLElement;
@@ -212,7 +212,11 @@ function Board({ title, text }: { title: string; text: Sample }) {
       </div>
       <div className="flex flex-col gap-2">
         <p className="text-small text-grey">{text.baseline}</p>
-        <Baseline text={text} />
+        <div data-gap={3}>
+          <Row gap={3} align="baseline">
+            <TitleAndCount text={text} />
+          </Row>
+        </div>
       </div>
       <div className="flex flex-col gap-2">
         <p className="text-small text-grey">{text.wrap}</p>
