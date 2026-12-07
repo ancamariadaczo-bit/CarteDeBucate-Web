@@ -1,8 +1,7 @@
 import { composeStories } from '@storybook/react-vite';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
-import { RouterProvider } from '..';
-import { Link } from './Link';
+import { Link, RouterProvider } from '..';
 import * as stories from './Link.stories';
 
 const { Underlined, External, Bare } = composeStories(stories);
