@@ -2,6 +2,7 @@ import { composeStories } from '@storybook/react-vite';
 import { render, screen } from '@testing-library/react';
 import { userEvent } from 'storybook/test';
 import { describe, expect, it, vi } from 'vitest';
+import { ProblemMessage } from '..';
 import * as stories from './ProblemMessage.stories';
 
 const { WithAction, MessageOnly } = composeStories(stories);
@@ -17,6 +18,16 @@ describe('ProblemMessage', () => {
 
   it('shows no button without a way out', () => {
     render(<MessageOnly />);
+
+    expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  it('shows no button for a label without a handler', () => {
+    render(
+      <ProblemMessage actionLabel="Încearcă din nou">
+        Nu am putut citi rețeta de pe pagina aceasta.
+      </ProblemMessage>,
+    );
 
     expect(screen.queryByRole('button')).toBeNull();
   });
