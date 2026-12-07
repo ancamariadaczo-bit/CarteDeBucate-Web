@@ -6,6 +6,7 @@ import {
 } from 'react-aria-components';
 import { Icon, type IconProps } from '../Icon/Icon';
 import type { IconName } from '../Icon/icons';
+import { PendingRing } from './PendingRing';
 
 /**
  * The plain button keeps its own padding, edge and corners, so the shape, size
@@ -63,6 +64,12 @@ export interface ButtonProps {
   isExternal?: boolean;
   onPress?: () => void;
   isDisabled?: boolean;
+  /**
+   * The app is working on this press: the waiting ring takes the place of the
+   * icon, a second press does nothing and screen readers hear that it is busy.
+   * Only for a button; a link (href) has no waiting state and ignores it.
+   */
+  isPending?: boolean;
   type?: AriaButtonProps['type'];
   /**
    * The id of the form this button sends when it sits outside that form,
@@ -84,6 +91,7 @@ export function Button({
   isExternal = false,
   onPress,
   isDisabled,
+  isPending = false,
   type,
   form,
 }: ButtonProps) {
@@ -93,13 +101,6 @@ export function Button({
     ...(variant === 'plain' ? [] : [buttonPaddingClasses[size]]),
     buttonVariantClasses[variant],
   ].join(' ');
-  const content = (
-    <>
-      {icon && <Icon name={icon} size={iconSizes[size]} />}
-      {children}
-    </>
-  );
-
   if (href !== undefined) {
     return (
       <AriaLink
@@ -110,7 +111,8 @@ export function Button({
         isDisabled={isDisabled}
         className={className}
       >
-        {content}
+        {icon && <Icon name={icon} size={iconSizes[size]} />}
+        {children}
       </AriaLink>
     );
   }
@@ -119,11 +121,17 @@ export function Button({
     <AriaButton
       onPress={onPress}
       isDisabled={isDisabled}
+      isPending={isPending}
       type={type}
       form={form}
       className={className}
     >
-      {content}
+      {isPending ? (
+        <PendingRing />
+      ) : (
+        icon && <Icon name={icon} size={iconSizes[size]} />
+      )}
+      {children}
     </AriaButton>
   );
 }

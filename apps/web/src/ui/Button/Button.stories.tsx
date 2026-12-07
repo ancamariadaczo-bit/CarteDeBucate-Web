@@ -17,6 +17,8 @@ const samples = {
     en: 'Print the shopping list',
   },
   source: { ro: 'Deschide pagina sursă', en: 'Open the source page' },
+  signIn: { ro: 'Intră în cont', en: 'Sign in' },
+  fetchRecipes: { ro: 'Adu rețetele', en: 'Fetch the recipes' },
 };
 
 type Sample = keyof typeof samples;
@@ -38,6 +40,7 @@ const variants = [
 /** Colours as the browser reports them, for the look checks below. */
 const colours = {
   ink: 'rgb(17, 17, 17)',
+  paper: 'rgb(255, 255, 255)',
   inkHover: 'rgb(46, 46, 46)',
   inkPressed: 'rgb(0, 0, 0)',
   off: 'rgb(242, 242, 242)',
@@ -173,6 +176,61 @@ export const LargeOnDesktop: Story = {
   },
 };
 
+/** The ring as the browser reports it while it turns. */
+async function expectTurningRing(button: HTMLElement) {
+  const ring = button.querySelector('svg');
+  await expect(ring?.getBoundingClientRect().width).toBe(16);
+  await expect(ring?.getAttribute('aria-hidden')).toBe('true');
+  await expect(getComputedStyle(ring as Element).animationDuration).toBe(
+    '0.9s',
+  );
+}
+
+export const PendingMain: Story = {
+  ...textStory('signIn', { variant: 'main', isPending: true }),
+  play: async ({ canvasElement, args }) => {
+    const button = within(canvasElement).getByRole('button');
+    await expectTurningRing(button);
+    await expect(getComputedStyle(button).backgroundColor).toBe(colours.ink);
+    await expect(getComputedStyle(button).color).toBe(colours.paper);
+    await userEvent.click(button);
+    await expect(args.onPress).not.toHaveBeenCalled();
+  },
+};
+
+export const PendingOutline: Story = {
+  ...textStory('fetchRecipes', { variant: 'outline', isPending: true }),
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole('button');
+    await expectTurningRing(button);
+    await expect(getComputedStyle(button).color).toBe(colours.ink);
+  },
+};
+
+/** The ring takes the place of the icon, so the button shows one sign only. */
+export const PendingWithIcon: Story = {
+  ...textStory('newRecipe', {
+    variant: 'outline',
+    icon: 'plus',
+    isPending: true,
+  }),
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole('button');
+    await expect(button.querySelectorAll('svg')).toHaveLength(1);
+    await expectTurningRing(button);
+  },
+};
+
+/** A main button on the phone that waits keeps its large height. */
+export const PendingLarge: Story = {
+  ...textStory('save', { variant: 'main', size: 'large', isPending: true }),
+  play: async ({ canvasElement }) => {
+    const button = within(canvasElement).getByRole('button');
+    await expect(button.getBoundingClientRect().height).toBe(58);
+    await expectTurningRing(button);
+  },
+};
+
 export const AsLink: Story = {
   ...textStory('newRecipe', {
     variant: 'main',
@@ -228,11 +286,26 @@ const board: Story = {
           {sample('print', globals.locale)}
         </Button>
       </div>
+      <div className={boardClasses.row}>
+        <Button variant="main">{sample('signIn', globals.locale)}</Button>
+        <Button variant="main" isPending>
+          {sample('signIn', globals.locale)}
+        </Button>
+        <Button variant="outline">
+          {sample('fetchRecipes', globals.locale)}
+        </Button>
+        <Button variant="outline" isPending>
+          {sample('fetchRecipes', globals.locale)}
+        </Button>
+        <Button variant="main" size="large" icon="check" isPending>
+          {sample('save', globals.locale)}
+        </Button>
+      </div>
     </div>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getAllByRole('button')).toHaveLength(12);
+    await expect(canvas.getAllByRole('button')).toHaveLength(17);
     await expect(canvas.getAllByRole('link')).toHaveLength(1);
   },
 };
