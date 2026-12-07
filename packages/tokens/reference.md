@@ -132,6 +132,7 @@ These are not theme values, so they survive the wipe.
 | `rounded-full` | 50% | Icon buttons, round photo in a row, switch knob |
 | `border border-ink` | 1 px #111111 | Structure line: top bar, section tops, control edges |
 | `border-b border-line` | 1 px #DEDEDE | Row line |
+| `border-0 border-t` | 1 px on top only | Divider: a line drawn on its top edge, with border-ink or border-line |
 | `border-2 border-ink` | 2 px #111111 | Field in use |
 | `border-2 border-red` | 2 px #B3261E | Field with a mistake |
 | `focus-visible:outline-2 outline-offset-2 outline-ink` | 2 px #111111, 2 px gap of paper | Focus ring |
