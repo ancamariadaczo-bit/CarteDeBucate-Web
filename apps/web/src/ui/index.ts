@@ -13,4 +13,5 @@ export {
   type ProblemMessageProps,
 } from './ProblemMessage/ProblemMessage';
 export { StatusLabel, type StatusLabelProps } from './StatusLabel/StatusLabel';
+export { Switch, type SwitchProps } from './Switch/Switch';
 export { Text, type TextProps } from './Text/Text';
