@@ -2,10 +2,8 @@ const pendingRingClasses = 'size-4 animate-turn';
 
 /**
  * The turning ring a Button shows while the app works on its press: a faint
- * full circle with a quarter arc on top, both in the text colour. It is the
- * only waiting sign for now; a later cooking animation replaces this file, and
- * Button stays as it is. Screen readers skip it, because React Aria already
- * tells them the button is busy.
+ * full circle with a quarter arc on top, both in the text colour. Screen
+ * readers skip it, because the progress bar around it carries the spoken text.
  */
 export function PendingRing() {
   return (

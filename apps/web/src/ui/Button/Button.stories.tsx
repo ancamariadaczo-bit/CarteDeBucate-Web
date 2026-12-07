@@ -18,7 +18,11 @@ const samples = {
   },
   source: { ro: 'Deschide pagina sursă', en: 'Open the source page' },
   signIn: { ro: 'Intră în cont', en: 'Sign in' },
+  signingIn: { ro: 'Se intră în cont', en: 'Signing in' },
   fetchRecipes: { ro: 'Adu rețetele', en: 'Fetch the recipes' },
+  fetchingRecipes: { ro: 'Se aduc rețetele', en: 'Fetching the recipes' },
+  saving: { ro: 'Se salvează rețeta', en: 'Saving the recipe' },
+  adding: { ro: 'Se adaugă rețeta', en: 'Adding the recipe' },
 };
 
 type Sample = keyof typeof samples;
@@ -75,6 +79,27 @@ function textStory(
     args: { ...args, children: samples[text].ro },
     render: (storyArgs, { globals }) => (
       <Button {...storyArgs}>{sample(text, globals.locale)}</Button>
+    ),
+  };
+}
+
+/** A waiting button, with the words and the spoken waiting text in the chosen language. */
+function pendingStory(
+  text: Sample,
+  pendingText: Sample,
+  args: Omit<ButtonProps, 'children' | 'onPress' | 'pendingLabel'>,
+): Story {
+  return {
+    args: {
+      ...args,
+      isPending: true,
+      pendingLabel: samples[pendingText].ro,
+      children: samples[text].ro,
+    },
+    render: (storyArgs, { globals }) => (
+      <Button {...storyArgs} pendingLabel={sample(pendingText, globals.locale)}>
+        {sample(text, globals.locale)}
+      </Button>
     ),
   };
 }
@@ -176,8 +201,11 @@ export const LargeOnDesktop: Story = {
   },
 };
 
-/** The ring as the browser reports it while it turns. */
-async function expectTurningRing(button: HTMLElement) {
+/** The ring as the browser reports it while it turns, inside a named progress bar. */
+async function expectTurningRing(button: HTMLElement, pendingLabel: string) {
+  await expect(
+    within(button).getByRole('progressbar', { name: pendingLabel }),
+  ).toBeTruthy();
   const ring = button.querySelector('svg');
   await expect(ring?.getBoundingClientRect().width).toBe(16);
   await expect(ring?.getAttribute('aria-hidden')).toBe('true');
@@ -187,10 +215,10 @@ async function expectTurningRing(button: HTMLElement) {
 }
 
 export const PendingMain: Story = {
-  ...textStory('signIn', { variant: 'main', isPending: true }),
+  ...pendingStory('signIn', 'signingIn', { variant: 'main' }),
   play: async ({ canvasElement, args }) => {
     const button = within(canvasElement).getByRole('button');
-    await expectTurningRing(button);
+    await expectTurningRing(button, samples.signingIn.ro);
     await expect(getComputedStyle(button).backgroundColor).toBe(colours.ink);
     await expect(getComputedStyle(button).color).toBe(colours.paper);
     await userEvent.click(button);
@@ -199,35 +227,31 @@ export const PendingMain: Story = {
 };
 
 export const PendingOutline: Story = {
-  ...textStory('fetchRecipes', { variant: 'outline', isPending: true }),
+  ...pendingStory('fetchRecipes', 'fetchingRecipes', { variant: 'outline' }),
   play: async ({ canvasElement }) => {
     const button = within(canvasElement).getByRole('button');
-    await expectTurningRing(button);
+    await expectTurningRing(button, samples.fetchingRecipes.ro);
     await expect(getComputedStyle(button).color).toBe(colours.ink);
   },
 };
 
 /** The ring takes the place of the icon, so the button shows one sign only. */
 export const PendingWithIcon: Story = {
-  ...textStory('newRecipe', {
-    variant: 'outline',
-    icon: 'plus',
-    isPending: true,
-  }),
+  ...pendingStory('newRecipe', 'adding', { variant: 'outline', icon: 'plus' }),
   play: async ({ canvasElement }) => {
     const button = within(canvasElement).getByRole('button');
     await expect(button.querySelectorAll('svg')).toHaveLength(1);
-    await expectTurningRing(button);
+    await expectTurningRing(button, samples.adding.ro);
   },
 };
 
 /** A main button on the phone that waits keeps its large height. */
 export const PendingLarge: Story = {
-  ...textStory('save', { variant: 'main', size: 'large', isPending: true }),
+  ...pendingStory('save', 'saving', { variant: 'main', size: 'large' }),
   play: async ({ canvasElement }) => {
     const button = within(canvasElement).getByRole('button');
     await expect(button.getBoundingClientRect().height).toBe(58);
-    await expectTurningRing(button);
+    await expectTurningRing(button, samples.saving.ro);
   },
 };
 
@@ -288,16 +312,30 @@ const board: Story = {
       </div>
       <div className={boardClasses.row}>
         <Button variant="main">{sample('signIn', globals.locale)}</Button>
-        <Button variant="main" isPending>
+        <Button
+          variant="main"
+          isPending
+          pendingLabel={sample('signingIn', globals.locale)}
+        >
           {sample('signIn', globals.locale)}
         </Button>
         <Button variant="outline">
           {sample('fetchRecipes', globals.locale)}
         </Button>
-        <Button variant="outline" isPending>
+        <Button
+          variant="outline"
+          isPending
+          pendingLabel={sample('fetchingRecipes', globals.locale)}
+        >
           {sample('fetchRecipes', globals.locale)}
         </Button>
-        <Button variant="main" size="large" icon="check" isPending>
+        <Button
+          variant="main"
+          size="large"
+          icon="check"
+          isPending
+          pendingLabel={sample('saving', globals.locale)}
+        >
           {sample('save', globals.locale)}
         </Button>
       </div>
