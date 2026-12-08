@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { ReactNode } from 'react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { Switch, type SwitchProps } from './Switch';
 
@@ -16,7 +17,30 @@ const samples = {
     ro: 'Arată fotografiile în lista de rețete',
     en: 'Show photos in the recipe list',
   },
+  long: {
+    ro: 'Păstrează ecranul aprins tot timpul cât gătești, chiar și când telefonul stă nemișcat pe masă',
+    en: 'Keep the screen on the whole time you cook, even when the phone lies still on the table',
+  },
 };
+
+/** The names of the catalog's rows and columns, in both languages. */
+const catalogNames = {
+  title: { ro: 'Comutator', en: 'Switch' },
+  rest: { ro: 'În repaus', en: 'At rest' },
+  notAvailable: { ro: 'Indisponibil', en: 'Not available' },
+  longLabel: { ro: 'Etichetă lungă', en: 'Long label' },
+  tryIt: { ro: 'Încearcă', en: 'Try it' },
+  off: { ro: 'Oprit', en: 'Off' },
+  on: { ro: 'Pornit', en: 'On' },
+  tryItHint: {
+    ro: 'Treci cu mouse-ul peste el, apasă Tab, apoi Spațiu sau click.',
+    en: 'Point at it, press Tab, then Space or click.',
+  },
+};
+
+function catalogName(name: keyof typeof catalogNames, locale: unknown) {
+  return catalogNames[name][locale === 'en-US' ? 'en' : 'ro'];
+}
 
 type Sample = keyof typeof samples;
 
@@ -41,10 +65,15 @@ function trackOf(canvasElement: HTMLElement) {
   return track;
 }
 
+/**
+ * Only the catalog shows in the sidebar. The single-state stories below stay
+ * hidden there, but still run as tests on every change.
+ */
 const meta = {
   title: 'Blocks/Switch',
   component: Switch,
   args: { onChange: fn() },
+  tags: ['!dev'],
 } satisfies Meta<typeof Switch>;
 
 export default meta;
@@ -170,28 +199,91 @@ export const DisabledOn: Story = {
   },
 };
 
-const boardClasses = {
-  board: 'flex flex-col gap-6 p-4 desk:p-8',
+const catalogClasses = {
+  page: 'flex flex-col gap-10 p-4 desk:p-8',
+  title: 'text-label text-grey uppercase',
+  row: 'flex flex-col gap-3 desk:flex-row desk:gap-8',
+  rowName: 'w-40 shrink-0 text-label text-grey uppercase desk:pt-3',
+  cells: 'flex flex-col gap-6 desk:flex-row desk:gap-10',
+  cell: 'flex flex-col gap-1 desk:w-96',
+  cellName: 'text-small text-grey',
 };
 
-/**
- * Every state side by side, for the picture check. On the phone the long
- * Romanian label wraps, and the track must keep its width beside it.
- */
-const board: Story = {
-  args: Off.args,
-  render: (_args, { globals }) => (
-    <div className={boardClasses.board}>
-      <Switch>{sample('screen', globals.locale)}</Switch>
-      <Switch isSelected>{sample('screen', globals.locale)}</Switch>
-      <Switch isDisabled>{sample('photos', globals.locale)}</Switch>
-      <Switch isDisabled isSelected>
-        {sample('photos', globals.locale)}
-      </Switch>
+function CatalogRow({ name, children }: { name: string; children: ReactNode }) {
+  return (
+    <section className={catalogClasses.row} aria-label={name}>
+      <p className={catalogClasses.rowName}>{name}</p>
+      <div className={catalogClasses.cells}>{children}</div>
+    </section>
+  );
+}
+
+function CatalogCell({
+  name,
+  children,
+}: {
+  name: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className={catalogClasses.cell}>
+      <p className={catalogClasses.cellName}>{name}</p>
+      {children}
     </div>
-  ),
+  );
+}
+
+/**
+ * Every state of the switch on one page, as in a catalog: rows are states,
+ * columns are off and on. On a phone the columns stack. The last row is a live
+ * switch, because pointer over and keyboard focus only show when a person
+ * points at it or tabs to it.
+ */
+export const Catalog: Story = {
+  args: Off.args,
+  tags: ['dev'],
+  parameters: { controls: { disable: true } },
+  render: (_args, { globals }) => {
+    const name = (key: keyof typeof catalogNames) =>
+      catalogName(key, globals.locale);
+    return (
+      <div className={catalogClasses.page}>
+        <h1 className={catalogClasses.title}>{name('title')}</h1>
+        <CatalogRow name={name('rest')}>
+          <CatalogCell name={name('off')}>
+            <Switch isSelected={false}>
+              {sample('screen', globals.locale)}
+            </Switch>
+          </CatalogCell>
+          <CatalogCell name={name('on')}>
+            <Switch isSelected>{sample('screen', globals.locale)}</Switch>
+          </CatalogCell>
+        </CatalogRow>
+        <CatalogRow name={name('notAvailable')}>
+          <CatalogCell name={name('off')}>
+            <Switch isDisabled>{sample('photos', globals.locale)}</Switch>
+          </CatalogCell>
+          <CatalogCell name={name('on')}>
+            <Switch isDisabled isSelected>
+              {sample('photos', globals.locale)}
+            </Switch>
+          </CatalogCell>
+        </CatalogRow>
+        <CatalogRow name={name('longLabel')}>
+          <CatalogCell name={name('off')}>
+            <Switch isSelected={false}>{sample('long', globals.locale)}</Switch>
+          </CatalogCell>
+        </CatalogRow>
+        <CatalogRow name={name('tryIt')}>
+          <CatalogCell name={name('tryItHint')}>
+            <Switch>{sample('screen', globals.locale)}</Switch>
+          </CatalogCell>
+        </CatalogRow>
+      </div>
+    );
+  },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getAllByRole('switch')).toHaveLength(4);
+    await expect(within(canvasElement).getAllByRole('switch')).toHaveLength(6);
     const tracks = canvasElement.querySelectorAll(
       'label > span[aria-hidden="true"]',
     );
@@ -201,12 +293,16 @@ const board: Story = {
   },
 };
 
-export const BoardPhone: Story = {
-  ...board,
+/** The catalog at the phone width, where the long label wraps beside the track. */
+export const CatalogPhone: Story = {
+  ...Catalog,
+  tags: [],
   globals: { viewport: { value: 'phone' } },
 };
 
-export const BoardDesktop: Story = {
-  ...board,
+/** The catalog at the desktop width. */
+export const CatalogDesktop: Story = {
+  ...Catalog,
+  tags: [],
   globals: { viewport: { value: 'desktop' } },
 };

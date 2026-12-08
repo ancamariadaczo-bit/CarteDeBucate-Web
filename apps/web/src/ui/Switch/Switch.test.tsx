@@ -6,7 +6,7 @@ import { Switch } from '..';
 import * as stories from './Switch.stories';
 
 const { Off, On, Disabled } = composeStories(stories);
-const { BoardDesktop } = composeStories(stories, {
+const { CatalogDesktop } = composeStories(stories, {
   initialGlobals: { locale: 'en-US' },
 });
 
@@ -72,11 +72,12 @@ describe('Switch', () => {
   });
 
   it('shows every state in English when the language is English', () => {
-    render(<BoardDesktop />);
+    render(<CatalogDesktop />);
 
-    expect(screen.getAllByRole('switch')).toHaveLength(4);
+    expect(screen.getAllByRole('switch')).toHaveLength(6);
     expect(
       screen.getAllByText('Keep the screen on while cooking'),
-    ).toHaveLength(2);
+    ).toHaveLength(3);
+    expect(screen.getByText('Not available')).toBeTruthy();
   });
 });
