@@ -31,10 +31,15 @@ const colours = {
   offText: 'rgb(138, 138, 138)',
 };
 
+/**
+ * The stories stay out of the sidebar, where the group catalog pages show the
+ * blocks, but they still run as tests on every change.
+ */
 const meta = {
   title: 'Blocks/IconButton',
   component: IconButton,
   args: { onPress: fn() },
+  tags: ['!dev'],
   argTypes: {
     icon: { control: 'select', options: Object.keys(icons) },
     size: { control: 'select', options: ['default', 'large'] },
