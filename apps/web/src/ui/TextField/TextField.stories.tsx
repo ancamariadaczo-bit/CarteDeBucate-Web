@@ -55,6 +55,7 @@ const looks = {
   paperHover: 'rgb(243, 243, 243)',
 };
 
+/** The stories stay out of the sidebar but still run as tests on every change. */
 const meta = {
   title: 'Blocks/TextField',
   component: TextField,
@@ -63,6 +64,7 @@ const meta = {
     label: samples.email.ro,
     onChange: fn(),
   },
+  tags: ['!dev'],
 } satisfies Meta<typeof TextField>;
 
 export default meta;
