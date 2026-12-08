@@ -280,6 +280,13 @@ describe('the committed files', () => {
     expect(build(json)).toEqual({ css, reference });
   });
 
+  it.each(Object.keys(tokens.color))(
+    'list the fill and stroke classes of colour %s, which Tailwind builds too',
+    (name) => {
+      expect(reference).toContain(`\`fill-${name}\`, \`stroke-${name}\``);
+    },
+  );
+
   const variables: Record<string, (name: string) => string> = {
     color: (name) => `--color-${name}`,
     text: (name) => `--text-${name}`,

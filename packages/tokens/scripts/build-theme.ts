@@ -407,7 +407,9 @@ function referenceMd(tokens: TokenFile): string {
       ['Token', 'Classes', 'Value', 'Use'],
       Object.entries(tokens.color).map(([name, hex]) => [
         name,
-        code(`bg-${name}, text-${name}, border-${name}, outline-${name}`),
+        code(
+          `bg-${name}, text-${name}, border-${name}, outline-${name}, fill-${name}, stroke-${name}`,
+        ),
         hex,
         use(`color.${name}`),
       ]),
