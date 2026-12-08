@@ -109,12 +109,16 @@ function centre(box: DOMRect) {
   return box.top + box.height / 2;
 }
 
+/**
+ * The stories stay out of the sidebar but still run as tests on every change.
+ */
 const meta = {
   title: 'Blocks/Row',
   component: Row,
   args: { gap: 2, children: null },
   argTypes: { gap: { control: 'select', options: everyGap } },
   parameters: { layout: 'padded' },
+  tags: ['!dev'],
   render: (args, context) => (
     <div data-gap={args.gap}>
       <Row {...args}>
