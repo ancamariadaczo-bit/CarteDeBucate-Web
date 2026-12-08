@@ -23,9 +23,8 @@ const samples = {
   },
 };
 
-/** The names of the catalog's rows and columns, in both languages. */
-const catalogNames = {
-  title: { ro: 'Comutator', en: 'Switch' },
+/** The names of the board's rows and columns, in both languages. */
+const boardNames = {
   rest: { ro: 'În repaus', en: 'At rest' },
   notAvailable: { ro: 'Indisponibil', en: 'Not available' },
   longLabel: { ro: 'Etichetă lungă', en: 'Long label' },
@@ -38,8 +37,8 @@ const catalogNames = {
   },
 };
 
-function catalogName(name: keyof typeof catalogNames, locale: unknown) {
-  return catalogNames[name][locale === 'en-US' ? 'en' : 'ro'];
+function boardName(name: keyof typeof boardNames, locale: unknown) {
+  return boardNames[name][locale === 'en-US' ? 'en' : 'ro'];
 }
 
 type Sample = keyof typeof samples;
@@ -65,10 +64,6 @@ function trackOf(canvasElement: HTMLElement) {
   return track;
 }
 
-/**
- * Only the catalog shows in the sidebar. The single-state stories below stay
- * hidden there, but still run as tests on every change.
- */
 const meta = {
   title: 'Blocks/Switch',
   component: Switch,
@@ -199,9 +194,8 @@ export const DisabledOn: Story = {
   },
 };
 
-const catalogClasses = {
+const boardClasses = {
   page: 'flex flex-col gap-10 p-4 desk:p-8',
-  title: 'text-label text-grey uppercase',
   row: 'flex flex-col gap-3 desk:flex-row desk:gap-8',
   rowName: 'w-40 shrink-0 text-label text-grey uppercase desk:pt-3',
   cells: 'flex flex-col gap-6 desk:flex-row desk:gap-10',
@@ -209,76 +203,68 @@ const catalogClasses = {
   cellName: 'text-small text-grey',
 };
 
-function CatalogRow({ name, children }: { name: string; children: ReactNode }) {
+function BoardRow({ name, children }: { name: string; children: ReactNode }) {
   return (
-    <section className={catalogClasses.row} aria-label={name}>
-      <p className={catalogClasses.rowName}>{name}</p>
-      <div className={catalogClasses.cells}>{children}</div>
+    <section className={boardClasses.row} aria-label={name}>
+      <p className={boardClasses.rowName}>{name}</p>
+      <div className={boardClasses.cells}>{children}</div>
     </section>
   );
 }
 
-function CatalogCell({
-  name,
-  children,
-}: {
-  name: string;
-  children: ReactNode;
-}) {
+function BoardCell({ name, children }: { name: string; children: ReactNode }) {
   return (
-    <div className={catalogClasses.cell}>
-      <p className={catalogClasses.cellName}>{name}</p>
+    <div className={boardClasses.cell}>
+      <p className={boardClasses.cellName}>{name}</p>
       {children}
     </div>
   );
 }
 
 /**
- * Every state of the switch on one page, as in a catalog: rows are states,
- * columns are off and on. On a phone the columns stack. The last row is a live
+ * Every state of the switch, for the catalog page and the picture check: rows
+ * are states, columns are off and on. On a phone the columns stack. The last row is a live
  * switch, because pointer over and keyboard focus only show when a person
  * points at it or tabs to it.
  */
-export const Catalog: Story = {
+const board: Story = {
   args: Off.args,
-  tags: ['dev'],
   parameters: { controls: { disable: true } },
   render: (_args, { globals }) => {
-    const name = (key: keyof typeof catalogNames) =>
-      catalogName(key, globals.locale);
+    const name = (key: keyof typeof boardNames) =>
+      boardName(key, globals.locale);
     return (
-      <div className={catalogClasses.page}>
-        <h1 className={catalogClasses.title}>{name('title')}</h1>
-        <CatalogRow name={name('rest')}>
-          <CatalogCell name={name('off')}>
+      <div className={boardClasses.page}>
+        <BoardRow name={name('rest')}>
+          <BoardCell name={name('off')}>
             <Switch isSelected={false}>
               {sample('screen', globals.locale)}
             </Switch>
-          </CatalogCell>
-          <CatalogCell name={name('on')}>
+          </BoardCell>
+          <BoardCell name={name('on')}>
             <Switch isSelected>{sample('screen', globals.locale)}</Switch>
-          </CatalogCell>
-        </CatalogRow>
-        <CatalogRow name={name('notAvailable')}>
-          <CatalogCell name={name('off')}>
+          </BoardCell>
+        </BoardRow>
+        <BoardRow name={name('notAvailable')}>
+          <BoardCell name={name('off')}>
             <Switch isDisabled>{sample('photos', globals.locale)}</Switch>
-          </CatalogCell>
-          <CatalogCell name={name('on')}>
+          </BoardCell>
+          <BoardCell name={name('on')}>
             <Switch isDisabled isSelected>
               {sample('photos', globals.locale)}
             </Switch>
-          </CatalogCell>
-        </CatalogRow>
-        <CatalogRow name={name('longLabel')}>
-          <CatalogCell name={name('off')}>
+          </BoardCell>
+        </BoardRow>
+        <BoardRow name={name('longLabel')}>
+          <BoardCell name={name('off')}>
             <Switch isSelected={false}>{sample('long', globals.locale)}</Switch>
-          </CatalogCell>
-        </CatalogRow>
-        <CatalogRow name={name('tryIt')}>
-          <CatalogCell name={name('tryItHint')}>
+          </BoardCell>
+        </BoardRow>
+        <BoardRow name={name('tryIt')}>
+          <BoardCell name={name('tryItHint')}>
             <Switch>{sample('screen', globals.locale)}</Switch>
-          </CatalogCell>
-        </CatalogRow>
+          </BoardCell>
+        </BoardRow>
       </div>
     );
   },
@@ -293,16 +279,14 @@ export const Catalog: Story = {
   },
 };
 
-/** The catalog at the phone width, where the long label wraps beside the track. */
-export const CatalogPhone: Story = {
-  ...Catalog,
-  tags: [],
+/** The board at the phone width, where the long label wraps beside the track. */
+export const BoardPhone: Story = {
+  ...board,
   globals: { viewport: { value: 'phone' } },
 };
 
-/** The catalog at the desktop width. */
-export const CatalogDesktop: Story = {
-  ...Catalog,
-  tags: [],
+/** The board at the desktop width. */
+export const BoardDesktop: Story = {
+  ...board,
   globals: { viewport: { value: 'desktop' } },
 };
