@@ -136,10 +136,20 @@ export const Disabled: Story = {
   },
 };
 
-export const DisabledOn: Story = textStory('photos', {
-  isDisabled: true,
-  isSelected: true,
-});
+/** On and not available keeps the on shape, with the fill in grey. */
+export const DisabledOn: Story = {
+  ...textStory('photos', { isDisabled: true, isSelected: true }),
+  play: async ({ canvasElement }) => {
+    const track = trackOf(canvasElement);
+    const knob = track.firstElementChild as HTMLElement;
+    await expect(getComputedStyle(track).backgroundColor).toBe(colours.offText);
+    await expect(getComputedStyle(track).borderColor).toBe(colours.offText);
+    await expect(getComputedStyle(knob).backgroundColor).toBe(colours.paper);
+    await expect(getComputedStyle(knob).borderTopWidth).toBe('0px');
+    const trackRight = track.getBoundingClientRect().right;
+    await expect(trackRight - knob.getBoundingClientRect().right).toBe(4);
+  },
+};
 
 const boardClasses = {
   board: 'flex flex-col gap-6 p-4 desk:p-8',
