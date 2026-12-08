@@ -74,9 +74,20 @@ export const Off: Story = {
     const row = control.closest('label') ?? control;
     await expect(row.getBoundingClientRect().height).toBe(44);
     await expect(getComputedStyle(track).backgroundColor).toBe(colours.paper);
+    const knob = track.firstElementChild as HTMLElement;
+    await expect(getComputedStyle(knob).transitionProperty).toContain(
+      'transform',
+    );
+    await expect(getComputedStyle(knob).transitionDuration).toBe('0.12s');
     await userEvent.click(control);
     await expect(control).toBeChecked();
     await expect(args.onChange).toHaveBeenCalledWith(true);
+    await waitFor(() =>
+      expect(
+        track.getBoundingClientRect().right -
+          knob.getBoundingClientRect().right,
+      ).toBe(4),
+    );
   },
 };
 
@@ -90,8 +101,12 @@ export const On: Story = {
       expect(getComputedStyle(track).backgroundColor).toBe(colours.ink),
     );
     await expect(getComputedStyle(knob).backgroundColor).toBe(colours.paper);
-    const trackRight = track.getBoundingClientRect().right;
-    await expect(trackRight - knob.getBoundingClientRect().right).toBe(4);
+    await waitFor(() =>
+      expect(
+        track.getBoundingClientRect().right -
+          knob.getBoundingClientRect().right,
+      ).toBe(4),
+    );
   },
 };
 
@@ -146,8 +161,12 @@ export const DisabledOn: Story = {
     await expect(getComputedStyle(track).borderColor).toBe(colours.offText);
     await expect(getComputedStyle(knob).backgroundColor).toBe(colours.paper);
     await expect(getComputedStyle(knob).borderTopWidth).toBe('0px');
-    const trackRight = track.getBoundingClientRect().right;
-    await expect(trackRight - knob.getBoundingClientRect().right).toBe(4);
+    await waitFor(() =>
+      expect(
+        track.getBoundingClientRect().right -
+          knob.getBoundingClientRect().right,
+      ).toBe(4),
+    );
   },
 };
 
