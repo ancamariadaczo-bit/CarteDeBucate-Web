@@ -4,7 +4,7 @@ import { Button } from 'react-aria-components';
 const problemMessageClasses = {
   box: 'flex items-center justify-between gap-3 min-h-message py-3 px-4.5 rounded-message border border-red text-red text-message',
   action:
-    'h-message-link px-1.5 text-red font-medium underline underline-offset-4 whitespace-nowrap outline-ink outline-offset-2 focus-visible:outline-2',
+    'h-message-link px-1.5 rounded-focus text-red font-medium underline decoration-1 underline-offset-4 whitespace-nowrap transition-colors outline-ink outline-offset-2 hover:decoration-2 pressed:bg-red-hover focus-visible:outline-2',
 };
 
 export type ProblemMessageProps = {

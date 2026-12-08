@@ -2,10 +2,12 @@ import type { ReactNode } from 'react';
 import {
   Button as AriaButton,
   Link as AriaLink,
+  ProgressBar as AriaProgressBar,
   type ButtonProps as AriaButtonProps,
 } from 'react-aria-components';
 import { Icon, type IconProps } from '../Icon/Icon';
 import type { IconName } from '../Icon/icons';
+import { PendingRing } from './PendingRing';
 
 /**
  * The plain button keeps its own padding, edge and corners, so the shape, size
@@ -37,6 +39,9 @@ const buttonVariantClasses = {
     'rounded-focus px-1.5 text-ink underline decoration-1 underline-offset-4 hover:decoration-2 pressed:text-grey disabled:text-off-text disabled:no-underline',
 };
 
+/** Keeps the box around the ring as tall as the ring, not as a line of text. */
+const pendingClasses = 'flex';
+
 /**
  * The design gives no icon size for a large-on-phone button on a desktop, and
  * an icon has one size, so it keeps the phone's 18.
@@ -63,6 +68,19 @@ export interface ButtonProps {
   isExternal?: boolean;
   onPress?: () => void;
   isDisabled?: boolean;
+  /**
+   * The app is working on this press: the waiting ring takes the place of the
+   * icon, a second press does nothing and screen readers hear pendingLabel.
+   * Only for a button; a link (href) has no waiting state and ignores it.
+   */
+  isPending?: boolean;
+  /**
+   * What screen readers hear while the button waits, already translated, for
+   * example "Se salvează rețeta". Give it whenever isPending can be true.
+   */
+  pendingLabel?: string;
+  /** Takes the keyboard focus when it appears, for example the safe choice in a question. */
+  autoFocus?: boolean;
   type?: AriaButtonProps['type'];
   /**
    * The id of the form this button sends when it sits outside that form,
@@ -84,6 +102,9 @@ export function Button({
   isExternal = false,
   onPress,
   isDisabled,
+  isPending = false,
+  pendingLabel,
+  autoFocus,
   type,
   form,
 }: ButtonProps) {
@@ -93,13 +114,6 @@ export function Button({
     ...(variant === 'plain' ? [] : [buttonPaddingClasses[size]]),
     buttonVariantClasses[variant],
   ].join(' ');
-  const content = (
-    <>
-      {icon && <Icon name={icon} size={iconSizes[size]} />}
-      {children}
-    </>
-  );
-
   if (href !== undefined) {
     return (
       <AriaLink
@@ -110,7 +124,8 @@ export function Button({
         isDisabled={isDisabled}
         className={className}
       >
-        {content}
+        {icon && <Icon name={icon} size={iconSizes[size]} />}
+        {children}
       </AriaLink>
     );
   }
@@ -119,11 +134,24 @@ export function Button({
     <AriaButton
       onPress={onPress}
       isDisabled={isDisabled}
+      isPending={isPending}
+      autoFocus={autoFocus}
       type={type}
       form={form}
       className={className}
     >
-      {content}
+      {isPending ? (
+        <AriaProgressBar
+          aria-label={pendingLabel}
+          isIndeterminate
+          className={pendingClasses}
+        >
+          <PendingRing />
+        </AriaProgressBar>
+      ) : (
+        icon && <Icon name={icon} size={iconSizes[size]} />
+      )}
+      {children}
     </AriaButton>
   );
 }

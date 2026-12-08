@@ -1,5 +1,5 @@
 import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
-import { expect, fn, userEvent, within } from 'storybook/test';
+import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { ProblemMessage } from '..';
 
 type Sample = {
@@ -38,6 +38,9 @@ function sampleFor({ globals }: StoryContext) {
  */
 const redInBrowser = 'rgb(179, 38, 30)';
 
+/** The light red fill #FBEDEC behind the way out while it is pressed. */
+const redHoverInBrowser = 'rgb(251, 237, 236)';
+
 const meta = {
   title: 'Blocks/ProblemMessage',
   component: ProblemMessage,
@@ -71,6 +74,45 @@ export const WithAction: Story = {
     await expect(action).toHaveFocus();
     await userEvent.keyboard('{Enter}');
     await expect(args.onAction).toHaveBeenCalledTimes(2);
+  },
+};
+
+function wayOut(canvasElement: HTMLElement) {
+  return within(canvasElement).getByRole('button');
+}
+
+export const PointerOver: Story = {
+  ...WithAction,
+  play: async ({ canvasElement }) => {
+    const button = wayOut(canvasElement);
+    await expect(getComputedStyle(button).textDecorationThickness).toBe('1px');
+    await userEvent.hover(button);
+    await waitFor(() =>
+      expect(getComputedStyle(button).textDecorationThickness).toBe('2px'),
+    );
+  },
+};
+
+export const Pressed: Story = {
+  ...WithAction,
+  play: async ({ canvasElement }) => {
+    const button = wayOut(canvasElement);
+    await userEvent.pointer({ keys: '[MouseLeft>]', target: button });
+    await waitFor(() =>
+      expect(getComputedStyle(button).backgroundColor).toBe(redHoverInBrowser),
+    );
+  },
+};
+
+export const Focused: Story = {
+  ...WithAction,
+  play: async ({ canvasElement }) => {
+    const button = wayOut(canvasElement);
+    await userEvent.tab();
+    await expect(button).toHaveFocus();
+    const style = getComputedStyle(button);
+    await expect(style.outlineWidth).toBe('2px');
+    await expect(style.borderTopLeftRadius).toBe('8px');
   },
 };
 
