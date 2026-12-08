@@ -1,5 +1,5 @@
 import type { StorybookConfig } from '@storybook/react-vite';
-import { LOCAL_HTTPS_PLUGIN } from '../dev/local-https';
+import { LOCAL_HTTPS_PLUGIN } from '../dev/local-https.ts';
 
 const config: StorybookConfig = {
   framework: '@storybook/react-vite',
