@@ -77,6 +77,10 @@ async function expectGapsMatch(canvasElement: HTMLElement) {
   }
 }
 
+/**
+ * The stories stay out of the sidebar but still run as tests on every change.
+ * The block is shown on its group's catalog page.
+ */
 const meta = {
   title: 'Blocks/Stack',
   component: Stack,
@@ -89,6 +93,7 @@ const meta = {
     </div>
   ),
   play: ({ canvasElement }) => expectGapsMatch(canvasElement),
+  tags: ['!dev'],
 } satisfies Meta<typeof Stack>;
 
 export default meta;
