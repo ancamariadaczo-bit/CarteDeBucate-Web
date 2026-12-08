@@ -71,6 +71,8 @@ export const Off: Story = {
     await expect(control).not.toBeChecked();
     await expect(track.getBoundingClientRect().width).toBe(60);
     await expect(track.getBoundingClientRect().height).toBe(34);
+    const row = control.closest('label') ?? control;
+    await expect(row.getBoundingClientRect().height).toBe(44);
     await expect(getComputedStyle(track).backgroundColor).toBe(colours.paper);
     await userEvent.click(control);
     await expect(control).toBeChecked();

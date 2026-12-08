@@ -9,7 +9,7 @@ import { SwitchButton, SwitchField } from 'react-aria-components';
  */
 const switchClasses = {
   label:
-    'group inline-flex items-center gap-3 text-body text-ink disabled:text-off-text',
+    'group inline-flex min-h-target items-center gap-3 text-body text-ink disabled:text-off-text',
   track:
     'inline-flex shrink-0 items-center w-switch h-switch px-0.75 rounded-pill border border-ink bg-paper transition-colors outline-ink outline-offset-2 group-hover:bg-paper-hover group-selected:bg-ink group-selected:justify-end group-focus-visible:outline-2 group-disabled:bg-off group-disabled:border-line',
   knob: 'size-knob rounded-full bg-paper border border-ink transition-colors group-selected:border-0 group-disabled:border-line',
