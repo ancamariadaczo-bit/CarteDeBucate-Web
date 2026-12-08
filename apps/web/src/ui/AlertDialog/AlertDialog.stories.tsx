@@ -118,6 +118,7 @@ function Demo({ text, startsOpen, onOpenChange, ...props }: DemoProps) {
 
 const meta = {
   title: 'Blocks/AlertDialog',
+  tags: ['!dev'],
   component: AlertDialog,
   parameters: { layout: 'padded' },
   args: {

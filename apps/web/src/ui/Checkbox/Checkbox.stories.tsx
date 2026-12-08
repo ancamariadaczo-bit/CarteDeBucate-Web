@@ -45,6 +45,7 @@ function parts(canvasElement: HTMLElement) {
 
 const meta = {
   title: 'Blocks/Checkbox',
+  tags: ['!dev'],
   component: Checkbox,
   parameters: { layout: 'padded' },
   args: { onChange: fn() },
