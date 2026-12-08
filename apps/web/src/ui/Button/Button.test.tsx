@@ -1,10 +1,11 @@
 import { composeStories } from '@storybook/react-vite';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { Button } from '..';
 import * as stories from './Button.stories';
 
-const { Main, Disabled, AsLink, ExternalLink } = composeStories(stories);
+const { Main, Disabled, PendingMain, AsLink, ExternalLink } =
+  composeStories(stories);
 
 describe('Button', () => {
   it('is spoken by its text', () => {
@@ -79,5 +80,39 @@ describe('Button', () => {
     const icon = button.firstElementChild;
     expect(icon?.tagName.toLowerCase()).toBe('svg');
     expect(icon?.getAttribute('aria-hidden')).toBe('true');
+  });
+
+  describe('while the app works on its press', () => {
+    it('is still spoken by its text and tells it is busy', () => {
+      render(<PendingMain />);
+
+      const button = screen.getByRole('button', { name: 'Intră în cont' });
+      expect(button.getAttribute('aria-disabled')).toBe('true');
+      expect(button.hasAttribute('data-disabled')).toBe(false);
+    });
+
+    it('does not send its form a second time', () => {
+      render(
+        <Button
+          type="submit"
+          form="recipe"
+          isPending
+          pendingLabel="Se salvează"
+        >
+          Salvează
+        </Button>,
+      );
+
+      expect(screen.getByRole('button').getAttribute('type')).toBe('button');
+    });
+
+    it('names its progress bar with the waiting text', () => {
+      render(<PendingMain />);
+
+      const button = screen.getByRole('button');
+      expect(
+        within(button).getByRole('progressbar', { name: 'Se intră în cont' }),
+      ).toBeTruthy();
+    });
   });
 });
