@@ -21,13 +21,12 @@ describe('Checkbox', () => {
     expect(screen.getByRole<HTMLInputElement>('checkbox').checked).toBe(true);
   });
 
-  it('toggles with Space and reports the new state', () => {
+  /** Space is proven in a real browser by the Focused story. */
+  it('reports the new state when ticked', () => {
     const onChange = vi.fn();
     render(<Checkbox onChange={onChange}>Făină</Checkbox>);
     const checkbox = screen.getByRole<HTMLInputElement>('checkbox');
 
-    fireEvent.keyDown(checkbox, { key: ' ' });
-    fireEvent.keyUp(checkbox, { key: ' ' });
     fireEvent.click(checkbox);
 
     expect(checkbox.checked).toBe(true);
