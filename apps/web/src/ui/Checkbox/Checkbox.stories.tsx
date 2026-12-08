@@ -29,6 +29,7 @@ const colours = {
   tint: 'rgb(237, 237, 237)',
   line: 'rgb(222, 222, 222)',
   off: 'rgb(242, 242, 242)',
+  offText: 'rgb(138, 138, 138)',
 };
 
 function parts(canvasElement: HTMLElement) {
@@ -143,6 +144,21 @@ export const Disabled: Story = {
   },
 };
 
+export const SelectedDisabled: Story = {
+  ...textStory('eggs', { defaultSelected: true, isDisabled: true }),
+  play: async ({ canvasElement, args }) => {
+    const { checkbox, label, circle, check } = parts(canvasElement);
+    await expect(getComputedStyle(circle).fill).toBe(colours.offText);
+    await expect(getComputedStyle(circle).stroke).toBe(colours.offText);
+    await expect(getComputedStyle(check).display).toBe('block');
+    await expect(getComputedStyle(check).stroke).toBe(colours.paper);
+    await expect(getComputedStyle(label).color).toBe(colours.offText);
+    await userEvent.click(label, { pointerEventsCheck: 0 });
+    await expect(checkbox).toBeChecked();
+    await expect(args.onChange).not.toHaveBeenCalled();
+  },
+};
+
 export const LongLabel: Story = textStory('cheese');
 
 const boardClasses = {
@@ -159,13 +175,16 @@ const board: Story = {
         <Checkbox>{sample('flour', globals.locale)}</Checkbox>
         <Checkbox defaultSelected>{sample('eggs', globals.locale)}</Checkbox>
         <Checkbox isDisabled>{sample('flour', globals.locale)}</Checkbox>
+        <Checkbox defaultSelected isDisabled>
+          {sample('eggs', globals.locale)}
+        </Checkbox>
         <Checkbox>{sample('cheese', globals.locale)}</Checkbox>
       </div>
     </div>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getAllByRole('checkbox')).toHaveLength(4);
+    await expect(canvas.getAllByRole('checkbox')).toHaveLength(5);
   },
 };
 

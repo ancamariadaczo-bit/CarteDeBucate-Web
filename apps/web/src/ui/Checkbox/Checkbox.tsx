@@ -7,7 +7,7 @@ import { CheckboxButton, CheckboxField } from 'react-aria-components';
  * follow it with the group- variants.
  */
 const checkboxClasses =
-  'group inline-flex min-h-target items-center gap-3.5 text-body text-ink';
+  'group inline-flex min-h-target items-center gap-3.5 text-body text-ink disabled:selected:text-off-text';
 
 /**
  * The focus ring sits on a wrapper around the drawing, because the circle's
@@ -16,8 +16,13 @@ const checkboxClasses =
 const tickClasses =
   'inline-flex size-tick shrink-0 rounded-full outline-ink outline-offset-2 group-focus-visible:outline-2';
 
+/**
+ * A tick that is on and cannot be changed keeps its on shape, and its fill
+ * turns from ink to the grey of things that are not available, so the paper
+ * check stays readable.
+ */
 const circleClasses =
-  'fill-paper stroke-ink transition-colors group-hover:fill-tint group-selected:fill-ink group-selected:stroke-ink group-disabled:fill-off group-disabled:stroke-line';
+  'fill-paper stroke-ink transition-colors group-hover:fill-tint group-selected:fill-ink group-selected:stroke-ink group-disabled:fill-off group-disabled:stroke-line group-disabled:group-selected:fill-off-text group-disabled:group-selected:stroke-off-text';
 
 const checkClasses = 'hidden stroke-paper group-selected:block';
 
