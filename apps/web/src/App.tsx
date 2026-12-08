@@ -1,3 +1,5 @@
+import { ToastRegion } from './ui';
+
 export function App() {
-  return null;
+  return <ToastRegion />;
 }

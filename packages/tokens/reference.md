@@ -8,20 +8,20 @@ The theme wipes Tailwind's default values, so only the classes below exist. Any 
 
 | Token | Classes | Value | Use |
 | --- | --- | --- | --- |
-| ink | `bg-ink`, `text-ink`, `border-ink`, `outline-ink` | #111111 | Text, lines, outline buttons, filled and selected controls |
-| ink-hover | `bg-ink-hover`, `text-ink-hover`, `border-ink-hover`, `outline-ink-hover` | #2E2E2E | Pointer over a filled control |
-| ink-pressed | `bg-ink-pressed`, `text-ink-pressed`, `border-ink-pressed`, `outline-ink-pressed` | #000000 | Filled control while pressed |
-| grey | `bg-grey`, `text-grey`, `border-grey`, `outline-grey` | #5A5A5A | Secondary text, labels |
-| line | `bg-line`, `text-line`, `border-line`, `outline-line` | #DEDEDE | Dividers between rows |
-| paper | `bg-paper`, `text-paper`, `border-paper`, `outline-paper` | #FFFFFF | Every background; text on a filled control |
-| paper-hover | `bg-paper-hover`, `text-paper-hover`, `border-paper-hover`, `outline-paper-hover` | #F3F3F3 | Pointer over an outline or icon button, chip, switch |
-| paper-pressed | `bg-paper-pressed`, `text-paper-pressed`, `border-paper-pressed`, `outline-paper-pressed` | #E4E4E4 | Outline or icon button while pressed |
-| tint | `bg-tint`, `text-tint`, `border-tint`, `outline-tint` | #EDEDED | Running timer fill, pointer over a tick, chosen menu item |
-| red | `bg-red`, `text-red`, `border-red`, `outline-red` | #B3261E | Errors and deleting only |
-| red-hover | `bg-red-hover`, `text-red-hover`, `border-red-hover`, `outline-red-hover` | #FBEDEC | Pointer over a dangerous button |
-| red-pressed | `bg-red-pressed`, `text-red-pressed`, `border-red-pressed`, `outline-red-pressed` | #F4D5D2 | Dangerous button while pressed |
-| off | `bg-off`, `text-off`, `border-off`, `outline-off` | #F2F2F2 | Background when not available |
-| off-text | `bg-off-text`, `text-off-text`, `border-off-text`, `outline-off-text` | #8A8A8A | Text when not available, placeholders |
+| ink | `bg-ink`, `text-ink`, `border-ink`, `outline-ink`, `fill-ink`, `stroke-ink` | #111111 | Text, lines, outline buttons, filled and selected controls |
+| ink-hover | `bg-ink-hover`, `text-ink-hover`, `border-ink-hover`, `outline-ink-hover`, `fill-ink-hover`, `stroke-ink-hover` | #2E2E2E | Pointer over a filled control |
+| ink-pressed | `bg-ink-pressed`, `text-ink-pressed`, `border-ink-pressed`, `outline-ink-pressed`, `fill-ink-pressed`, `stroke-ink-pressed` | #000000 | Filled control while pressed |
+| grey | `bg-grey`, `text-grey`, `border-grey`, `outline-grey`, `fill-grey`, `stroke-grey` | #5A5A5A | Secondary text, labels |
+| line | `bg-line`, `text-line`, `border-line`, `outline-line`, `fill-line`, `stroke-line` | #DEDEDE | Dividers between rows |
+| paper | `bg-paper`, `text-paper`, `border-paper`, `outline-paper`, `fill-paper`, `stroke-paper` | #FFFFFF | Every background; text on a filled control |
+| paper-hover | `bg-paper-hover`, `text-paper-hover`, `border-paper-hover`, `outline-paper-hover`, `fill-paper-hover`, `stroke-paper-hover` | #F3F3F3 | Pointer over an outline or icon button, chip, switch |
+| paper-pressed | `bg-paper-pressed`, `text-paper-pressed`, `border-paper-pressed`, `outline-paper-pressed`, `fill-paper-pressed`, `stroke-paper-pressed` | #E4E4E4 | Outline or icon button while pressed |
+| tint | `bg-tint`, `text-tint`, `border-tint`, `outline-tint`, `fill-tint`, `stroke-tint` | #EDEDED | Running timer fill, pointer over a tick, chosen menu item |
+| red | `bg-red`, `text-red`, `border-red`, `outline-red`, `fill-red`, `stroke-red` | #B3261E | Errors and deleting only |
+| red-hover | `bg-red-hover`, `text-red-hover`, `border-red-hover`, `outline-red-hover`, `fill-red-hover`, `stroke-red-hover` | #FBEDEC | Pointer over a dangerous button |
+| red-pressed | `bg-red-pressed`, `text-red-pressed`, `border-red-pressed`, `outline-red-pressed`, `fill-red-pressed`, `stroke-red-pressed` | #F4D5D2 | Dangerous button while pressed |
+| off | `bg-off`, `text-off`, `border-off`, `outline-off`, `fill-off`, `stroke-off` | #F2F2F2 | Background when not available |
+| off-text | `bg-off-text`, `text-off-text`, `border-off-text`, `outline-off-text`, `fill-off-text`, `stroke-off-text` | #8A8A8A | Text when not available, placeholders |
 
 ## Type
 
@@ -116,7 +116,7 @@ A plain `transition` or `transition-colors` runs at `duration-fast` with `ease-e
 ### Rules for motion
 
 - State changes (hover, press, focus, selected): a plain transition-colors or transition, which runs at fast.
-- Appearing: fade in while moving 8 px; a dialog moves 16 px. React Aria popovers, dialogs and messages run their own enter and exit, so use the plugin prefixes, for example entering:opacity-0 motion-safe:entering:translate-y-2 duration-base ease-enter. Movement always sits behind motion-safe:.
+- Appearing: fade in while moving 8 px; a dialog moves 16 px. React Aria popovers and dialogs run their own enter and exit, so use the plugin prefixes, for example entering:opacity-0 motion-safe:entering:translate-y-2 duration-base ease-enter. React Aria messages (toasts) set no entering or exiting state, so they use starting: instead, for example starting:opacity-0 motion-safe:starting:translate-y-2, and fade out with inert:, which they set just before they leave. Movement always sits behind motion-safe:.
 - Leaving: exiting:ease-leave and the next shorter duration, about two thirds of the entering time. Slow leaves at base, and base leaves at fast.
 - Timer and step progress: ease-linear.
 - Loops: only waiting signs, and only while the app is working. Rows of breathing shapes are 120 ms apart. A block that loops over rows keeps a literal class list (['stagger-0', 'stagger-1', 'stagger-2']), because a class built as `stagger-${i}` makes no CSS and the lint cannot see it.
@@ -136,6 +136,10 @@ These are not theme values, so they survive the wipe.
 | `border-2 border-ink` | 2 px #111111 | Field in use |
 | `border-2 border-red` | 2 px #B3261E | Field with a mistake |
 | `focus-visible:outline-2 outline-offset-2 outline-ink` | 2 px #111111, 2 px gap of paper | Focus ring |
+| `outline-none` | no outline | A box that takes the focus only from code, never from Tab, such as a dialog |
+| `bg-paper/80` | #FFFFFF at 80 % | Veil behind a dialog, white, never dark |
+| `focus-visible:outline-2 outline-offset-2 outline-paper` | 2 px #FFFFFF, 2 px gap of ink | Focus ring on a black surface, such as the saved message |
+| `left-1/2 -translate-x-1/2` | half the width | Centres a fixed element across the page, such as the saved message on desktop |
 | `h-1 gap-1.5 rounded-bar` | 4 high, 6 apart | Step progress bar |
 | `uppercase` | capitals | With text-label |
 | `tabular-nums` | even-width digits | With text-timer |
@@ -168,8 +172,10 @@ These are not theme values, so they survive the wipe.
 | `desk:` | Desktop, from the desk breakpoint up |
 | `motion-safe:` | Movement (translate, scale); every movement sits behind it |
 | `motion-reduce:` | Reduced motion on; rarely needed, the theme already handles it |
-| `entering:` | React Aria popover, dialog or message while it appears |
-| `exiting:` | React Aria popover, dialog or message while it leaves |
+| `entering:` | React Aria popover or dialog while it appears |
+| `exiting:` | React Aria popover or dialog while it leaves |
+| `inert:` | A message on its way out, so it fades and takes no more presses |
+| `starting:` | How an element looks the moment it appears; React Aria messages fade in with it |
 
 ## Not allowed
 
