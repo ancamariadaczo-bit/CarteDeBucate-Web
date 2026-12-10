@@ -34,6 +34,7 @@ const onAction = fn();
  */
 const meta = {
   title: 'Blocks/Toast',
+  tags: ['!dev'],
   component: ToastRegion,
   parameters: { layout: 'fullscreen' },
 } satisfies Meta<typeof ToastRegion>;

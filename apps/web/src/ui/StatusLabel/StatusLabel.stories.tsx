@@ -3,6 +3,7 @@ import { StatusLabel } from './StatusLabel';
 
 const meta = {
   title: 'Blocks/StatusLabel',
+  tags: ['!dev'],
   component: StatusLabel,
 } satisfies Meta<typeof StatusLabel>;
 

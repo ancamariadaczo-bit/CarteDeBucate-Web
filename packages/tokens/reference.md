@@ -8,20 +8,20 @@ The theme wipes Tailwind's default values, so only the classes below exist. Any 
 
 | Token | Classes | Value | Use |
 | --- | --- | --- | --- |
-| ink | `bg-ink`, `text-ink`, `border-ink`, `outline-ink` | #111111 | Text, lines, outline buttons, filled and selected controls |
-| ink-hover | `bg-ink-hover`, `text-ink-hover`, `border-ink-hover`, `outline-ink-hover` | #2E2E2E | Pointer over a filled control |
-| ink-pressed | `bg-ink-pressed`, `text-ink-pressed`, `border-ink-pressed`, `outline-ink-pressed` | #000000 | Filled control while pressed |
-| grey | `bg-grey`, `text-grey`, `border-grey`, `outline-grey` | #5A5A5A | Secondary text, labels |
-| line | `bg-line`, `text-line`, `border-line`, `outline-line` | #DEDEDE | Dividers between rows |
-| paper | `bg-paper`, `text-paper`, `border-paper`, `outline-paper` | #FFFFFF | Every background; text on a filled control |
-| paper-hover | `bg-paper-hover`, `text-paper-hover`, `border-paper-hover`, `outline-paper-hover` | #F3F3F3 | Pointer over an outline or icon button, chip, switch |
-| paper-pressed | `bg-paper-pressed`, `text-paper-pressed`, `border-paper-pressed`, `outline-paper-pressed` | #E4E4E4 | Outline or icon button while pressed |
-| tint | `bg-tint`, `text-tint`, `border-tint`, `outline-tint` | #EDEDED | Running timer fill, pointer over a tick, chosen menu item |
-| red | `bg-red`, `text-red`, `border-red`, `outline-red` | #B3261E | Errors and deleting only |
-| red-hover | `bg-red-hover`, `text-red-hover`, `border-red-hover`, `outline-red-hover` | #FBEDEC | Pointer over a dangerous button |
-| red-pressed | `bg-red-pressed`, `text-red-pressed`, `border-red-pressed`, `outline-red-pressed` | #F4D5D2 | Dangerous button while pressed |
-| off | `bg-off`, `text-off`, `border-off`, `outline-off` | #F2F2F2 | Background when not available |
-| off-text | `bg-off-text`, `text-off-text`, `border-off-text`, `outline-off-text` | #8A8A8A | Text when not available, placeholders |
+| ink | `bg-ink`, `text-ink`, `border-ink`, `outline-ink`, `fill-ink`, `stroke-ink` | #111111 | Text, lines, outline buttons, filled and selected controls |
+| ink-hover | `bg-ink-hover`, `text-ink-hover`, `border-ink-hover`, `outline-ink-hover`, `fill-ink-hover`, `stroke-ink-hover` | #2E2E2E | Pointer over a filled control |
+| ink-pressed | `bg-ink-pressed`, `text-ink-pressed`, `border-ink-pressed`, `outline-ink-pressed`, `fill-ink-pressed`, `stroke-ink-pressed` | #000000 | Filled control while pressed |
+| grey | `bg-grey`, `text-grey`, `border-grey`, `outline-grey`, `fill-grey`, `stroke-grey` | #5A5A5A | Secondary text, labels |
+| line | `bg-line`, `text-line`, `border-line`, `outline-line`, `fill-line`, `stroke-line` | #DEDEDE | Dividers between rows |
+| paper | `bg-paper`, `text-paper`, `border-paper`, `outline-paper`, `fill-paper`, `stroke-paper` | #FFFFFF | Every background; text on a filled control |
+| paper-hover | `bg-paper-hover`, `text-paper-hover`, `border-paper-hover`, `outline-paper-hover`, `fill-paper-hover`, `stroke-paper-hover` | #F3F3F3 | Pointer over an outline or icon button, chip, switch |
+| paper-pressed | `bg-paper-pressed`, `text-paper-pressed`, `border-paper-pressed`, `outline-paper-pressed`, `fill-paper-pressed`, `stroke-paper-pressed` | #E4E4E4 | Outline or icon button while pressed |
+| tint | `bg-tint`, `text-tint`, `border-tint`, `outline-tint`, `fill-tint`, `stroke-tint` | #EDEDED | Running timer fill, pointer over a tick, chosen menu item |
+| red | `bg-red`, `text-red`, `border-red`, `outline-red`, `fill-red`, `stroke-red` | #B3261E | Errors and deleting only |
+| red-hover | `bg-red-hover`, `text-red-hover`, `border-red-hover`, `outline-red-hover`, `fill-red-hover`, `stroke-red-hover` | #FBEDEC | Pointer over a dangerous button |
+| red-pressed | `bg-red-pressed`, `text-red-pressed`, `border-red-pressed`, `outline-red-pressed`, `fill-red-pressed`, `stroke-red-pressed` | #F4D5D2 | Dangerous button while pressed |
+| off | `bg-off`, `text-off`, `border-off`, `outline-off`, `fill-off`, `stroke-off` | #F2F2F2 | Background when not available |
+| off-text | `bg-off-text`, `text-off-text`, `border-off-text`, `outline-off-text`, `fill-off-text`, `stroke-off-text` | #8A8A8A | Text when not available, placeholders |
 
 ## Type
 
