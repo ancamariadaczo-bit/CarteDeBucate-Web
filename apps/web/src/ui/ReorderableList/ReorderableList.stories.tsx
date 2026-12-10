@@ -180,6 +180,10 @@ export const AtRest: Story = {
     const [first, second] = grips(canvasElement);
     if (!first || !second) throw new Error('No grips.');
     await expect(first).toHaveAccessibleName('Glisați 6 pulpe de pui');
+    await expect(first).toHaveAttribute('draggable', 'true');
+    await expect(first.closest('[role="row"]')).not.toHaveAttribute(
+      'draggable',
+    );
     await expect(first.getBoundingClientRect().width).toBe(44);
     await expect(first.getBoundingClientRect().height).toBe(44);
     const field =
