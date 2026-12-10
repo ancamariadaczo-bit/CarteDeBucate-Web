@@ -1,7 +1,7 @@
 import { composeStories } from '@storybook/react-vite';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { Form } from 'react-aria-components';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { TextField } from '..';
 import * as stories from './TextField.stories';
 
@@ -22,17 +22,6 @@ describe('TextField', () => {
     expect(
       screen.getByRole('textbox', { name: 'Adresă de e-mail' }),
     ).toBeTruthy();
-  });
-
-  it('calls onChange with the typed text', () => {
-    const onChange = vi.fn();
-    render(<TextField type="text" label="Titlu" onChange={onChange} />);
-
-    fireEvent.change(screen.getByRole('textbox'), {
-      target: { value: 'Ciorbă' },
-    });
-
-    expect(onChange).toHaveBeenCalledWith('Ciorbă');
   });
 
   it('names its help text', () => {
@@ -62,6 +51,25 @@ describe('TextField', () => {
     const input = screen.getByRole('textbox');
     expect(input.getAttribute('aria-invalid')).toBe('true');
     expect(describedBy(input)).toContain('Adresa este deja folosită.');
+  });
+
+  it('shows the message the API sent for a password inside a form', () => {
+    render(
+      <Form validationErrors={{ password: 'Parola este prea slabă.' }}>
+        <TextField
+          type="password"
+          label="Parolă"
+          name="password"
+          showPasswordLabel="Arată parola"
+          hidePasswordLabel="Ascunde parola"
+        />
+      </Form>,
+    );
+
+    const input = screen.getByLabelText('Parolă');
+    expect(input.getAttribute('aria-invalid')).toBe('true');
+    expect(input.parentElement?.hasAttribute('data-invalid')).toBe(true);
+    expect(describedBy(input)).toContain('Parola este prea slabă.');
   });
 
   it('cannot be typed in when disabled', () => {

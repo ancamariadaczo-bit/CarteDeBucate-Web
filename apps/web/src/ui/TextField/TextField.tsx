@@ -31,7 +31,7 @@ const textFieldClasses = {
 const passwordClasses = {
   box: 'flex items-center h-field pl-3.5 pr-0.5 rounded-field border border-ink bg-paper transition-colors focus-within:border-2 focus-within:pl-3.25 focus-within:pr-0.25 invalid:border-2 invalid:border-red invalid:pl-3.25 invalid:pr-0.25 disabled:bg-off disabled:border-line',
   input:
-    'flex-1 min-w-0 h-full bg-transparent text-field text-ink placeholder:text-off-text outline-none disabled:text-off-text',
+    'flex-1 min-w-0 h-full text-field text-ink placeholder:text-off-text outline-none disabled:text-off-text',
   eye: 'flex items-center justify-center size-target rounded-full text-ink transition-colors hover:bg-paper-hover outline-ink outline-offset-2 focus-visible:outline-2',
 };
 

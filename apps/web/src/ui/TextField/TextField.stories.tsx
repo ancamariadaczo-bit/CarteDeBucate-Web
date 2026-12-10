@@ -235,9 +235,11 @@ export const PasswordShown: Story = {
     { type: 'password' },
   ),
   play: async ({ canvasElement }) => {
-    const eye = within(canvasElement).getByRole('button');
-    await userEvent.click(eye);
-    await expect(eye.querySelectorAll('path')).toHaveLength(2);
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button'));
+    await expect(
+      canvas.getByLabelText(samples.password.ro).getAttribute('type'),
+    ).toBe('text');
   },
 };
 
