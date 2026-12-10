@@ -82,8 +82,9 @@ type DemoProps = Pick<
 > & { text: Sample; startsOpen: boolean };
 
 /**
- * A screen in small: a button that asks the question. The dialog stays open
- * after a confirmation, as it does in the app until the work is done.
+ * A screen in small: a button that asks the question, dangerous when the
+ * question is. The dialog stays open after a confirmation, as it does in the
+ * app until the work is done.
  */
 function Demo({ text, startsOpen, onOpenChange, ...props }: DemoProps) {
   const [isOpen, setIsOpen] = useState(startsOpen);
@@ -91,7 +92,7 @@ function Demo({ text, startsOpen, onOpenChange, ...props }: DemoProps) {
   return (
     <>
       <Button
-        variant="danger"
+        variant={props.isDanger ? 'danger' : 'main'}
         onPress={() => {
           setIsOpen(true);
         }}
@@ -269,6 +270,16 @@ export const OpensAndCancels: Story = {
     );
     await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull());
     await expect(args.onOpenChange).toHaveBeenCalledTimes(2);
+  },
+};
+
+/** The button that asks a question that is not dangerous, still closed. */
+export const OpensMainQuestion: Story = {
+  ...demoStory('fetchAgain', false),
+  play: async ({ context }) => {
+    const text = sampleFor('fetchAgain', context);
+    const trigger = screen.getByRole('button', { name: text.trigger });
+    await expect(getComputedStyle(trigger).backgroundColor).toBe(colours.ink);
   },
 };
 
