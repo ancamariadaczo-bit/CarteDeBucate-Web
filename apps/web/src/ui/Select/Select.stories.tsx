@@ -66,6 +66,7 @@ const colours = {
   ink: 'rgb(17, 17, 17)',
   paper: 'rgb(255, 255, 255)',
   paperHover: 'rgb(243, 243, 243)',
+  paperPressed: 'rgb(228, 228, 228)',
   tint: 'rgb(237, 237, 237)',
   line: 'rgb(222, 222, 222)',
   offText: 'rgb(138, 138, 138)',
@@ -111,6 +112,8 @@ const meta = {
 export default meta;
 
 type Story = StoryObj<typeof meta>;
+
+const storyClasses = { inset: 'p-4' };
 
 function triggerOf(canvasElement: HTMLElement) {
   return within(canvasElement).getByRole('button');
@@ -160,9 +163,18 @@ export const Focused: Story = {
 
 /**
  * The list is open: the chosen item is filled with tint and carries the
- * check, and the item under the arrow keys is filled with paper-hover.
+ * check, and the item under the arrow keys is filled with paper-hover. The
+ * story sits 16 px in from the edge, as a pill on a page does, because React
+ * Aria keeps a popover 12 px away from the edge of the window.
  */
 export const Open: Story = {
+  decorators: [
+    (Story) => (
+      <div className={storyClasses.inset}>
+        <Story />
+      </div>
+    ),
+  ],
   play: async ({ canvasElement }) => {
     const trigger = triggerOf(canvasElement);
     await userEvent.click(trigger);
@@ -180,6 +192,12 @@ export const Open: Story = {
         popover.getBoundingClientRect().top -
           trigger.getBoundingClientRect().bottom,
       ).toBe(2),
+    );
+    await expect(popover.getBoundingClientRect().left).toBe(
+      trigger.getBoundingClientRect().left,
+    );
+    await expect(getComputedStyle(trigger).backgroundColor).toBe(
+      colours.paperPressed,
     );
     await userEvent.keyboard('{ArrowDown}');
     const next = within(list).getByRole('option', { name: 'Încercată' });
