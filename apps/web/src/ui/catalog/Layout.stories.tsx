@@ -4,6 +4,7 @@ import {
   type StoryObj,
 } from '@storybook/react-vite';
 import * as pageFrameStories from '../PageFrame/PageFrame.stories';
+import * as rowStories from '../Row/Row.stories';
 import * as stackStories from '../Stack/Stack.stories';
 import {
   CatalogPage,
@@ -29,6 +30,7 @@ export const Layout: StoryObj<typeof meta> = {
       options,
     );
     const { AllGaps: Stack } = composeStories(stackStories, options);
+    const { AllStates: Row } = composeStories(rowStories, options);
     return (
       <CatalogPage title={title} locale={locale}>
         <CatalogSection name="PageFrame">
@@ -36,6 +38,9 @@ export const Layout: StoryObj<typeof meta> = {
         </CatalogSection>
         <CatalogSection name="Stack">
           <Stack />
+        </CatalogSection>
+        <CatalogSection name="Row">
+          <Row />
         </CatalogSection>
       </CatalogPage>
     );
