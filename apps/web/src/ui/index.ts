@@ -20,6 +20,7 @@ export { Row, type RowProps } from './Row/Row';
 export { Stack, type StackProps } from './Stack/Stack';
 export { StatusLabel, type StatusLabelProps } from './StatusLabel/StatusLabel';
 export { Switch, type SwitchProps } from './Switch/Switch';
+export { Tabs, type TabsProps } from './Tabs/Tabs';
 export { Text, type TextProps } from './Text/Text';
 export { TextField, type TextFieldProps } from './TextField/TextField';
 export {
