@@ -32,7 +32,6 @@ describe('FileRow', () => {
     rerender(
       <FileRow
         name="ciorbă-de-perișoare.jpg"
-        progress={100}
         doneText="2,4 MB · trimis"
         removeLabel="Elimină fișierul"
         onRemove={() => {}}
@@ -41,19 +40,6 @@ describe('FileRow', () => {
 
     expect(screen.queryByRole('progressbar')).toBeNull();
     expect(screen.getByText('2,4 MB · trimis')).toBeTruthy();
-    expect(screen.getByText('ciorbă-de-perișoare.jpg')).toBeTruthy();
-  });
-
-  it('shows only the name when neither progress nor the sent line is given', () => {
-    render(
-      <FileRow
-        name="ciorbă-de-perișoare.jpg"
-        removeLabel="Elimină fișierul"
-        onRemove={() => {}}
-      />,
-    );
-
-    expect(screen.queryByRole('progressbar')).toBeNull();
     expect(screen.getByText('ciorbă-de-perișoare.jpg')).toBeTruthy();
   });
 

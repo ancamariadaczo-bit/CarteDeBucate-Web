@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ReactNode } from 'react';
 import { expect, fn, userEvent, within } from 'storybook/test';
-import { FileRow, type FileRowProps } from './FileRow';
+import { FileRow } from './FileRow';
 
 /**
  * Sample text for Storybook only; the app passes its own translated text.
@@ -54,16 +54,11 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-type SampleArgs = Omit<FileRowProps, 'onRemove'>;
-
-function sampleArgs(
-  locale: unknown,
-  { isSent = false, isLong = false } = {},
-): SampleArgs {
+/** The name and spoken close label a story row shows, in the chosen language. */
+function sampleArgs(locale: unknown, { isSent = false, isLong = false } = {}) {
   return {
     name: sample(isLong ? 'longName' : 'name', locale),
     removeLabel: sample(isSent ? 'remove' : 'stop', locale),
-    ...(isSent ? { doneText: sample('doneText', locale) } : {}),
   };
 }
 
@@ -124,9 +119,14 @@ export const Sending: Story = {
 };
 
 export const Sent: Story = {
+  args: { doneText: samples.doneText.ro },
   render: (args, { globals }) => (
     <ListWidth>
-      <FileRow {...args} {...sampleArgs(globals.locale, { isSent: true })} />
+      <FileRow
+        {...sampleArgs(globals.locale, { isSent: true })}
+        doneText={sample('doneText', globals.locale)}
+        onRemove={args.onRemove}
+      />
     </ListWidth>
   ),
   play: async ({ canvasElement, args, globals }) => {
@@ -190,6 +190,7 @@ function BoardRow({ name, children }: { name: string; children: ReactNode }) {
  * the row. On a phone the row takes the whole width.
  */
 const board: Story = {
+  args: { progress: 0 },
   parameters: { controls: { disable: true } },
   render: (_args, { globals }) => {
     const { locale } = globals;
@@ -205,6 +206,7 @@ const board: Story = {
         <BoardRow name={name('sent')}>
           <FileRow
             {...sampleArgs(locale, { isSent: true })}
+            doneText={sample('doneText', locale)}
             onRemove={onRemove}
           />
         </BoardRow>
@@ -216,6 +218,7 @@ const board: Story = {
           />
           <FileRow
             {...sampleArgs(locale, { isLong: true, isSent: true })}
+            doneText={sample('doneText', locale)}
             onRemove={onRemove}
           />
         </BoardRow>

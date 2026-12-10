@@ -19,17 +19,25 @@ const fileRowClasses = {
   remove: 'flex shrink-0',
 };
 
-export type FileRowProps = {
+/**
+ * A row shows a file either while it is sent or once it is sent, never both,
+ * so the two props exclude each other.
+ */
+type FileRowState =
+  | {
+      /** How much is sent, from 0 to 100. */
+      progress: number;
+      doneText?: never;
+    }
+  | {
+      /** The size and the word for sent, already translated, for example "2,4 MB · trimis". */
+      doneText: string;
+      progress?: never;
+    };
+
+export type FileRowProps = FileRowState & {
   /** The file's name, shown on one line and cut with an ellipsis when too long. */
   name: string;
-  /** How much is sent, from 0 to 100. Leave it out once the file is sent. */
-  progress?: number;
-  /**
-   * The size and the word for sent, already translated, for example
-   * "2,4 MB · trimis". When it is set, the row shows the file as sent, even
-   * if progress is still set.
-   */
-  doneText?: string;
   /** What a screen reader says for the close button, for example "Oprește trimiterea". */
   removeLabel: string;
   /** Stops sending the file, or removes it once sent. */
@@ -48,14 +56,12 @@ export function FileRow({
   removeLabel,
   onRemove,
 }: FileRowProps) {
-  const isSending = doneText === undefined && progress !== undefined;
-
   return (
     <div className={fileRowClasses.row}>
       <span className={fileRowClasses.icon}>
         <Icon name="file" size={22} />
       </span>
-      {isSending ? (
+      {doneText === undefined ? (
         <ProgressBar value={progress} className={fileRowClasses.middle}>
           {({ percentage = 0, valueText }) => (
             <>
@@ -77,9 +83,7 @@ export function FileRow({
       ) : (
         <span className={fileRowClasses.column}>
           <span className={fileRowClasses.name}>{name}</span>
-          {doneText !== undefined && (
-            <span className={fileRowClasses.doneText}>{doneText}</span>
-          )}
+          <span className={fileRowClasses.doneText}>{doneText}</span>
         </span>
       )}
       <span className={fileRowClasses.remove}>
