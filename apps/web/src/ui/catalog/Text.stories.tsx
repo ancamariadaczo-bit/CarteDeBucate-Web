@@ -7,6 +7,7 @@ import * as headingStories from '../Heading/Heading.stories';
 import * as textStories from '../Text/Text.stories';
 import * as dividerStories from '../Divider/Divider.stories';
 import * as iconStories from '../Icon/Icon.stories';
+import * as photoStories from '../Photo/Photo.stories';
 import {
   CatalogPage,
   CatalogSection,
@@ -30,6 +31,7 @@ export const Text: StoryObj<typeof meta> = {
     const { Board: Text } = composeStories(textStories, options);
     const { AllKinds: Divider } = composeStories(dividerStories, options);
     const { BoardDesktop: Icon } = composeStories(iconStories, options);
+    const { BoardDesktop: Photo } = composeStories(photoStories, options);
     return (
       <CatalogPage title={title} locale={locale}>
         <CatalogSection name="Heading">
@@ -43,6 +45,9 @@ export const Text: StoryObj<typeof meta> = {
         </CatalogSection>
         <CatalogSection name="Icon">
           <Icon />
+        </CatalogSection>
+        <CatalogSection name="Photo">
+          <Photo />
         </CatalogSection>
       </CatalogPage>
     );

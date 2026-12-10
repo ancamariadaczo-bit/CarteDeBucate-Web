@@ -12,6 +12,7 @@ export { Icon, type IconProps } from './Icon/Icon';
 export { IconButton, type IconButtonProps } from './IconButton/IconButton';
 export { Link, type LinkProps } from './Link/Link';
 export { PageFrame, type PageFrameProps } from './PageFrame/PageFrame';
+export { Photo, type PhotoProps } from './Photo/Photo';
 export {
   ProblemMessage,
   type ProblemMessageProps,
