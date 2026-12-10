@@ -121,7 +121,7 @@ export const builtIns = [
   {
     classes: 'outline-none',
     value: 'no outline',
-    use: 'A box that takes the focus only from code, never from Tab, such as a dialog',
+    use: 'A box that takes the focus only from code, such as a dialog, and a text field, which shows focus by its thicker edge',
   },
   {
     classes: 'bg-paper/80',

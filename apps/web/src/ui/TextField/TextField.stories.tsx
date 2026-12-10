@@ -308,7 +308,9 @@ export const PasswordDisabled: Story = {
     const input = canvas.getByLabelText(samples.password.ro);
     const box = input.parentElement as HTMLElement;
     await expect(getComputedStyle(box).backgroundColor).toBe(looks.off);
-    await expect(canvas.getByRole('button')).toBeDisabled();
+    const eye = canvas.getByRole('button');
+    await expect(eye).toBeDisabled();
+    await expect(getComputedStyle(eye).color).toBe(looks.offText);
   },
 };
 
