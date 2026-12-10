@@ -3,6 +3,7 @@ import {
   type Meta,
   type StoryObj,
 } from '@storybook/react-vite';
+import * as formStories from '../Form/Form.stories';
 import * as textFieldStories from '../TextField/TextField.stories';
 import {
   CatalogPage,
@@ -27,10 +28,14 @@ export const Fields: StoryObj<typeof meta> = {
       textFieldStories,
       options,
     );
+    const { BoardDesktop: Form } = composeStories(formStories, options);
     return (
       <CatalogPage title={title} locale={locale}>
         <CatalogSection name="TextField">
           <TextField />
+        </CatalogSection>
+        <CatalogSection name="Form">
+          <Form />
         </CatalogSection>
       </CatalogPage>
     );
