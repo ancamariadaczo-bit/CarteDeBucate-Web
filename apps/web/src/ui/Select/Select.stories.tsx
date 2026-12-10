@@ -173,7 +173,7 @@ export const Open: Story = {
     await expect(getComputedStyle(chosen).backgroundColor).toBe(colours.tint);
     await expect(getComputedStyle(chosen).fontWeight).toBe('500');
     await expect(chosen.querySelector('svg')).not.toBeNull();
-    await expect(chosen.getBoundingClientRect().height).toBe(44);
+    await expect(chosen.offsetHeight).toBe(44);
     const popover = list.parentElement as HTMLElement;
     await waitFor(() =>
       expect(
