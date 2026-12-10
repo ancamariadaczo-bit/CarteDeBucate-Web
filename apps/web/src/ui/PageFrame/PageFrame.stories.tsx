@@ -49,6 +49,7 @@ async function expectFrameFitsWindow(canvasElement: HTMLElement) {
 
 const meta = {
   title: 'Blocks/PageFrame',
+  tags: ['!dev'],
   component: PageFrame,
   args: { children: null },
   parameters: { layout: 'fullscreen' },
