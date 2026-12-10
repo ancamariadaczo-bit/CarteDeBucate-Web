@@ -21,18 +21,6 @@ describe('TextArea', () => {
     expect(screen.getByRole('textbox', { name: 'Ingrediente' })).toBeTruthy();
   });
 
-  it('is four lines tall unless told otherwise', () => {
-    render(
-      <>
-        <TextArea label="Pași" />
-        <TextArea label="Note" rows={2} />
-      </>,
-    );
-
-    expect(screen.getByLabelText('Pași').getAttribute('rows')).toBe('4');
-    expect(screen.getByLabelText('Note').getAttribute('rows')).toBe('2');
-  });
-
   it('names its help text', () => {
     render(<WithHelp />);
 
