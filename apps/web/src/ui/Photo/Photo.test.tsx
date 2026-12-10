@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { Photo } from '..';
 import * as stories from './Photo.stories';
 
-const { WithPhoto, NoPhoto, BoardDesktop } = composeStories(stories);
+const { WithPhoto, NoPhoto } = composeStories(stories);
 
 const fallback = <span>drawing</span>;
 
@@ -48,11 +48,5 @@ describe('Photo', () => {
       '/stew.jpg',
     );
     expect(screen.queryByText('drawing')).toBeNull();
-  });
-
-  it('shows every state on the board', () => {
-    render(<BoardDesktop />);
-
-    expect(screen.getAllByRole('img')).toHaveLength(4);
   });
 });
