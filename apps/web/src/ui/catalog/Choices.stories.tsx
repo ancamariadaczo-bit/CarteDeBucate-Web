@@ -4,6 +4,7 @@ import {
   type StoryObj,
 } from '@storybook/react-vite';
 import * as checkboxStories from '../Checkbox/Checkbox.stories';
+import * as selectStories from '../Select/Select.stories';
 import * as switchStories from '../Switch/Switch.stories';
 import {
   CatalogPage,
@@ -25,11 +26,15 @@ export const Choices: StoryObj<typeof meta> = {
   render: (_args, { globals }) => {
     const { locale, options } = catalogLocale(globals);
     const { BoardDesktop: Checkbox } = composeStories(checkboxStories, options);
+    const { BoardDesktop: Select } = composeStories(selectStories, options);
     const { BoardDesktop: Switch } = composeStories(switchStories, options);
     return (
       <CatalogPage title={title} locale={locale}>
         <CatalogSection name="Checkbox">
           <Checkbox />
+        </CatalogSection>
+        <CatalogSection name="Select">
+          <Select />
         </CatalogSection>
         <CatalogSection name="Switch">
           <Switch />
