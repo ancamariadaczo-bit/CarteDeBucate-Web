@@ -11,6 +11,7 @@ export { Heading, type HeadingProps } from './Heading/Heading';
 export { Icon, type IconProps } from './Icon/Icon';
 export { IconButton, type IconButtonProps } from './IconButton/IconButton';
 export { Link, type LinkProps } from './Link/Link';
+export { NumberField, type NumberFieldProps } from './NumberField/NumberField';
 export { PageFrame, type PageFrameProps } from './PageFrame/PageFrame';
 export {
   ProblemMessage,
