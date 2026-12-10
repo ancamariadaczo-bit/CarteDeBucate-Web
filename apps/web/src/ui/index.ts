@@ -23,6 +23,11 @@ export { Switch, type SwitchProps } from './Switch/Switch';
 export { Text, type TextProps } from './Text/Text';
 export { TextField, type TextFieldProps } from './TextField/TextField';
 export {
+  ToggleGroup,
+  type ToggleGroupItem,
+  type ToggleGroupProps,
+} from './ToggleGroup/ToggleGroup';
+export {
   showSavedMessage,
   ToastRegion,
   type SavedMessageProps,
