@@ -1,7 +1,8 @@
 import { composeStories } from '@storybook/react-vite';
 import { render, screen } from '@testing-library/react';
 import { userEvent } from 'storybook/test';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { NumberField } from '..';
 import * as stories from './NumberField.stories';
 
 const { Rest, WithHelp, AtMinimum, AtMaximum } = composeStories(stories);
@@ -45,6 +46,25 @@ describe('NumberField', () => {
       screen.getByRole('button', { name: 'Mai puține Porții' }),
     );
     expect(screen.getByRole('textbox')).toHaveProperty('value', '4');
+  });
+
+  it('steps by its step', async () => {
+    const onChange = vi.fn();
+    render(
+      <NumberField
+        label="Grame"
+        decrementLabel="Mai puțin"
+        incrementLabel="Mai mult"
+        value={100}
+        onChange={onChange}
+        step={50}
+      />,
+    );
+
+    await userEvent.click(
+      screen.getByRole('button', { name: 'Mai mult Grame' }),
+    );
+    expect(onChange).toHaveBeenLastCalledWith(150);
   });
 
   it('steps with the arrow keys', async () => {
