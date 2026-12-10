@@ -3,6 +3,7 @@ import {
   type Meta,
   type StoryObj,
 } from '@storybook/react-vite';
+import * as fileRowStories from '../FileRow/FileRow.stories';
 import * as textFieldStories from '../TextField/TextField.stories';
 import {
   CatalogPage,
@@ -23,6 +24,7 @@ export default meta;
 export const Fields: StoryObj<typeof meta> = {
   render: (_args, { globals }) => {
     const { locale, options } = catalogLocale(globals);
+    const { BoardDesktop: FileRow } = composeStories(fileRowStories, options);
     const { BoardDesktop: TextField } = composeStories(
       textFieldStories,
       options,
@@ -31,6 +33,9 @@ export const Fields: StoryObj<typeof meta> = {
       <CatalogPage title={title} locale={locale}>
         <CatalogSection name="TextField">
           <TextField />
+        </CatalogSection>
+        <CatalogSection name="FileRow">
+          <FileRow />
         </CatalogSection>
       </CatalogPage>
     );

@@ -1,0 +1,86 @@
+import { Label, ProgressBar } from 'react-aria-components';
+import { Icon } from '../Icon/Icon';
+import { IconButton } from '../IconButton/IconButton';
+
+const fileRowClasses = {
+  row: 'flex items-center gap-3.5 h-16 border-b border-line text-ink',
+  icon: 'flex shrink-0',
+  middle: 'flex flex-1 items-center gap-3.5 min-w-0',
+  column: 'flex flex-1 flex-col gap-1.5 min-w-0',
+  name: 'text-message font-medium truncate',
+  bar: 'block h-1 rounded-bar bg-line overflow-hidden',
+  barDone: 'block h-full bg-ink',
+  percentage: 'shrink-0 text-small text-grey tabular-nums',
+  doneText: 'text-small text-grey truncate',
+  remove: 'flex shrink-0',
+};
+
+export type FileRowProps = {
+  /** The file's name, shown on one line and cut with an ellipsis when too long. */
+  name: string;
+  /** How much is sent, from 0 to 100. Leave it out once the file is sent. */
+  progress?: number;
+  /**
+   * The size and the word for sent, already translated, for example
+   * "2,4 MB · trimis". When it is set, the row shows the file as sent, even
+   * if progress is still set.
+   */
+  doneText?: string;
+  /** What a screen reader says for the close button, for example "Oprește trimiterea". */
+  removeLabel: string;
+  /** Stops sending the file, or removes it once sent. */
+  onRemove: () => void;
+};
+
+/**
+ * One file being sent, or already sent, in a list of files. While it is sent
+ * the row is a progress bar named after the file, so a screen reader reads the
+ * name and the percentage together.
+ */
+export function FileRow({
+  name,
+  progress,
+  doneText,
+  removeLabel,
+  onRemove,
+}: FileRowProps) {
+  const isSending = doneText === undefined && progress !== undefined;
+
+  return (
+    <div className={fileRowClasses.row}>
+      <span className={fileRowClasses.icon}>
+        <Icon name="file" size={22} />
+      </span>
+      {isSending ? (
+        <ProgressBar value={progress} className={fileRowClasses.middle}>
+          {({ percentage = 0, valueText }) => (
+            <>
+              <span className={fileRowClasses.column}>
+                <Label elementType="span" className={fileRowClasses.name}>
+                  {name}
+                </Label>
+                <span className={fileRowClasses.bar}>
+                  <span
+                    className={fileRowClasses.barDone}
+                    style={{ width: `${String(percentage)}%` }}
+                  />
+                </span>
+              </span>
+              <span className={fileRowClasses.percentage}>{valueText}</span>
+            </>
+          )}
+        </ProgressBar>
+      ) : (
+        <span className={fileRowClasses.column}>
+          <span className={fileRowClasses.name}>{name}</span>
+          {doneText !== undefined && (
+            <span className={fileRowClasses.doneText}>{doneText}</span>
+          )}
+        </span>
+      )}
+      <span className={fileRowClasses.remove}>
+        <IconButton icon="close" label={removeLabel} onPress={onRemove} />
+      </span>
+    </div>
+  );
+}
