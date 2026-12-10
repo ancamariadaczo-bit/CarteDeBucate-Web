@@ -37,7 +37,7 @@ export interface TextAreaProps {
   isDisabled?: boolean;
   autoComplete?: string;
   placeholder?: string;
-  /** How many lines of text the box is tall before the user types. */
+  /** How many lines tall the box is. Longer text scrolls inside it. */
   rows?: number;
 }
 
