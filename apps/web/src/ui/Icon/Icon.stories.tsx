@@ -29,6 +29,7 @@ function IconBoard() {
 
 const meta = {
   title: 'Blocks/Icon',
+  tags: ['!dev'],
   component: Icon,
   argTypes: {
     name: { control: 'select', options: iconNames },
