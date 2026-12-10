@@ -7,7 +7,9 @@ export type FormProps = {
    * `{ email: 'Adresa este deja folosită.' }`. Each one shows under the field
    * with that name until the person changes that field and leaves it. A
    * message that belongs to no field goes in a ProblemMessage the screen
-   * places above the form.
+   * places above the form. Keep the same object until the next answer from
+   * the API: a new object, even with the same messages, brings back the
+   * messages the person has already cleared.
    */
   validationErrors?: Record<string, string | string[]>;
   /** Called with the values of the named fields when the form is sent. */

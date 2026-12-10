@@ -1,13 +1,6 @@
 import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
-import {
-  Button,
-  Form,
-  type FormProps,
-  ProblemMessage,
-  Stack,
-  TextField,
-} from '..';
+import { Button, Form, ProblemMessage, Stack, TextField } from '..';
 
 /**
  * Sample words for the stories only. The app takes its words from the
@@ -145,7 +138,6 @@ export const RequiredLeftEmpty: Story = {
  * once the person has changed that field and moved on from it.
  */
 export const ApiMistakes: Story = {
-  args: { validationErrors: apiMistakes(samples['ro-RO']) },
   render: (args, context) => (
     <Form {...args} validationErrors={apiMistakes(sampleFor(context))}>
       <SignInFields text={sampleFor(context)} filled />
@@ -205,20 +197,19 @@ const boardClasses = {
 const board: Story = {
   render: (args, context) => {
     const text = sampleFor(context);
-    const formArgs: FormProps = { ...args, validationErrors: undefined };
     return (
       <div className={boardClasses.board}>
-        <Form {...formArgs}>
+        <Form {...args}>
           <SignInFields text={text} />
         </Form>
-        <Form {...formArgs} validationErrors={apiMistakes(text)}>
+        <Form {...args} validationErrors={apiMistakes(text)}>
           <SignInFields text={text} filled />
         </Form>
         <Stack gap={6}>
           <ProblemMessage actionLabel={text.tryAgain} onAction={fn()}>
             {text.problem}
           </ProblemMessage>
-          <Form {...formArgs}>
+          <Form {...args}>
             <SignInFields text={text} filled />
           </Form>
         </Stack>
