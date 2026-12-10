@@ -43,6 +43,7 @@ const redHoverInBrowser = 'rgb(251, 237, 236)';
 
 const meta = {
   title: 'Blocks/ProblemMessage',
+  tags: ['!dev'],
   component: ProblemMessage,
   parameters: { layout: 'padded' },
   args: { children: '' },
