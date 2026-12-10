@@ -10,7 +10,11 @@ const fileRowClasses = {
   name: 'text-message font-medium truncate',
   bar: 'block h-1 rounded-bar bg-line overflow-hidden',
   barDone: 'block h-full bg-ink',
-  percentage: 'shrink-0 text-small text-grey tabular-nums',
+  /**
+   * The percentage keeps one width from 0 % to 100 %, so the bars of a list
+   * of files line up and do not change length while the number grows.
+   */
+  percentage: 'w-11 shrink-0 text-right text-small text-grey tabular-nums',
   doneText: 'text-small text-grey truncate',
   remove: 'flex shrink-0',
 };

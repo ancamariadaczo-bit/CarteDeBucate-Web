@@ -225,6 +225,10 @@ const board: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getAllByRole('progressbar')).toHaveLength(4);
+    const barWidths = [...canvasElement.querySelectorAll('.rounded-bar')].map(
+      (bar) => bar.getBoundingClientRect().width,
+    );
+    await expect(new Set(barWidths).size).toBe(1);
     for (const button of canvas.getAllByRole('button')) {
       await expect(button.getBoundingClientRect().width).toBe(46);
     }
