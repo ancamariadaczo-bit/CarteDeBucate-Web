@@ -99,7 +99,7 @@ function words(sampleNames: Words, locale: unknown) {
 /** The words come from the samples in the chosen language and the rest from args. */
 function areaStory(
   sampleNames: Words,
-  args: Partial<TextAreaProps> = {},
+  args: Pick<TextAreaProps, 'rows' | 'isDisabled'> = {},
 ): Story {
   return {
     args: { ...args, ...words(sampleNames, 'ro-RO') },
