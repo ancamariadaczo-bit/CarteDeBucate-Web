@@ -18,6 +18,7 @@ export {
 export { StatusLabel, type StatusLabelProps } from './StatusLabel/StatusLabel';
 export { Switch, type SwitchProps } from './Switch/Switch';
 export { Text, type TextProps } from './Text/Text';
+export { TextField, type TextFieldProps } from './TextField/TextField';
 export {
   showSavedMessage,
   ToastRegion,
