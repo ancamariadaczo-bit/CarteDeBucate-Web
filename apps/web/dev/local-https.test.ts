@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import type { ResolvedConfig, UserConfig } from 'vite';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { apiTarget, localHttps, readCertificate } from './local-https';
+import { apiTarget, localHttps, readCertificate } from './local-https.ts';
 
 describe('apiTarget', () => {
   it("gives the backend's https profile when the setting is missing or empty", () => {
