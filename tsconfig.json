@@ -1,6 +1,12 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
+    /**
+     * These files are loaded by Node itself, which needs the file extension on every relative import.
+     * Write the real extension, .ts. TypeScript suggests .js, but Node finds no .js file and fails.
+     */
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
     "allowImportingTsExtensions": true,
     "types": ["node"]
   },

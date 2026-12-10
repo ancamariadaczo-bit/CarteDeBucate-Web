@@ -9,6 +9,7 @@ export { Checkbox, type CheckboxProps } from './Checkbox/Checkbox';
 export { Divider, type DividerProps } from './Divider/Divider';
 export { Heading, type HeadingProps } from './Heading/Heading';
 export { Icon, type IconProps } from './Icon/Icon';
+export { IconButton, type IconButtonProps } from './IconButton/IconButton';
 export { Link, type LinkProps } from './Link/Link';
 export { PageFrame, type PageFrameProps } from './PageFrame/PageFrame';
 export {
@@ -17,7 +18,9 @@ export {
 } from './ProblemMessage/ProblemMessage';
 export { Stack, type StackProps } from './Stack/Stack';
 export { StatusLabel, type StatusLabelProps } from './StatusLabel/StatusLabel';
+export { Switch, type SwitchProps } from './Switch/Switch';
 export { Text, type TextProps } from './Text/Text';
+export { TextField, type TextFieldProps } from './TextField/TextField';
 export {
   showSavedMessage,
   ToastRegion,
