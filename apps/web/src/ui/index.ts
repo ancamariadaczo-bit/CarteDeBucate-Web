@@ -16,6 +16,7 @@ export {
   ProblemMessage,
   type ProblemMessageProps,
 } from './ProblemMessage/ProblemMessage';
+export { Row, type RowProps } from './Row/Row';
 export { Stack, type StackProps } from './Stack/Stack';
 export { StatusLabel, type StatusLabelProps } from './StatusLabel/StatusLabel';
 export { Switch, type SwitchProps } from './Switch/Switch';
