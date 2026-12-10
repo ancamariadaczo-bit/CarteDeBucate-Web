@@ -3,6 +3,7 @@ import {
   type Meta,
   type StoryObj,
 } from '@storybook/react-vite';
+import * as reorderableListStories from '../ReorderableList/ReorderableList.stories';
 import * as textFieldStories from '../TextField/TextField.stories';
 import {
   CatalogPage,
@@ -27,10 +28,17 @@ export const Fields: StoryObj<typeof meta> = {
       textFieldStories,
       options,
     );
+    const { BoardDesktop: ReorderableList } = composeStories(
+      reorderableListStories,
+      options,
+    );
     return (
       <CatalogPage title={title} locale={locale}>
         <CatalogSection name="TextField">
           <TextField />
+        </CatalogSection>
+        <CatalogSection name="ReorderableList">
+          <ReorderableList />
         </CatalogSection>
       </CatalogPage>
     );
