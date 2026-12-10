@@ -156,6 +156,51 @@ function TitleAndCount({ text }: { text: Sample }) {
 }
 
 /**
+ * A title beside a small count with no align given: their middles line up,
+ * which only shows when the items differ in height.
+ */
+export const CentredByDefault: Story = {
+  args: { gap: 3 },
+  render: (args, context) => (
+    <div data-gap={args.gap}>
+      <Row {...args}>
+        <TitleAndCount text={sampleFor(context)} />
+      </Row>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    await expectGapsMatch(canvasElement);
+    const [title, count] = rowsIn(canvasElement)[0]?.items ?? [];
+    await expect(
+      Math.abs(centre(count as DOMRect) - centre(title as DOMRect)),
+    ).toBeLessThan(1);
+  },
+};
+
+/**
+ * More chips than a narrow column holds, with no wrap given: they stay on one
+ * line and run past the column's edge.
+ */
+export const OneLineByDefault: Story = {
+  render: (args, context) => (
+    <div data-gap={args.gap} className="max-w-80">
+      <Row {...args}>
+        <Chips words={sampleFor(context).manyChips} />
+      </Row>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    await expectGapsMatch(canvasElement);
+    const wrapper = canvasElement.querySelector('[data-gap]') as HTMLElement;
+    const items = rowsIn(canvasElement)[0]?.items ?? [];
+    await expect(new Set(items.map((item) => item.top)).size).toBe(1);
+    await expect(items.at(-1)?.right).toBeGreaterThan(
+      wrapper.getBoundingClientRect().right,
+    );
+  },
+};
+
+/**
  * A title beside a count in a smaller size: on the baseline their letters sit
  * on one line, where centring would let the small text float.
  */
