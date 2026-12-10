@@ -5,8 +5,9 @@ export type FormProps = {
   /**
    * The API's messages by field name, for example
    * `{ email: 'Adresa este deja folosită.' }`. Each one shows under the field
-   * with that name until the person changes the field. A message that belongs
-   * to no field goes in a ProblemMessage the screen places above the form.
+   * with that name until the person changes that field and leaves it. A
+   * message that belongs to no field goes in a ProblemMessage the screen
+   * places above the form.
    */
   validationErrors?: Record<string, string | string[]>;
   /** Called with the values of the named fields when the form is sent. */
