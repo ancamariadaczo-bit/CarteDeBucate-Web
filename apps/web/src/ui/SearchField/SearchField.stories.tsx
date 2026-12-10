@@ -72,12 +72,15 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-function searchStory(
-  args: Partial<SearchFieldProps> & { startText?: Sample },
-): Story {
-  const { startText, ...fieldArgs } = args;
+function searchStory({
+  startText,
+  isLabelHidden,
+}: {
+  startText?: Sample;
+  isLabelHidden?: boolean;
+}): Story {
   return {
-    args: fieldArgs,
+    args: { isLabelHidden },
     render: (storyArgs, { globals }) => (
       <Searching
         {...storyArgs}
