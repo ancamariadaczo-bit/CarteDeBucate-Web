@@ -72,6 +72,7 @@ const colours = {
   ink: 'rgb(17, 17, 17)',
   paper: 'rgb(255, 255, 255)',
   paperHover: 'rgb(243, 243, 243)',
+  paperPressed: 'rgb(228, 228, 228)',
   transparent: 'rgba(0, 0, 0, 0)',
   line: 'rgb(222, 222, 222)',
   offText: 'rgb(138, 138, 138)',
@@ -167,6 +168,23 @@ export const PointerOver: Story = {
     await waitFor(() =>
       expect(getComputedStyle(first).backgroundColor).toBe(colours.ink),
     );
+  },
+};
+
+/** While held down, the side not chosen turns the pressed grey of the outline button. */
+export const Pressed: Story = {
+  ...textStory('language', {}),
+  play: async ({ canvasElement }) => {
+    const second = within(canvasElement).getByRole('radio', {
+      name: 'English',
+    });
+    await userEvent.pointer({ keys: '[MouseLeft>]', target: second });
+    await waitFor(() =>
+      expect(getComputedStyle(second).backgroundColor).toBe(
+        colours.paperPressed,
+      ),
+    );
+    await userEvent.pointer({ keys: '[/MouseLeft]', target: second });
   },
 };
 
