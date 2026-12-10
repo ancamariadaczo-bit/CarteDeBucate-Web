@@ -45,6 +45,7 @@ const sampleClasses = {
 
 const meta = {
   title: 'Blocks/Link',
+  tags: ['!dev'],
   component: Link,
   parameters: { layout: 'padded' },
   argTypes: {

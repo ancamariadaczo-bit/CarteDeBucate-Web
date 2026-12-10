@@ -1,0 +1,35 @@
+import {
+  composeStories,
+  type Meta,
+  type StoryObj,
+} from '@storybook/react-vite';
+import * as checkboxStories from '../Checkbox/Checkbox.stories';
+import {
+  CatalogPage,
+  CatalogSection,
+  catalogLocale,
+  catalogParameters,
+} from './CatalogPage';
+
+const title = { ro: 'Alegeri', en: 'Choices' };
+
+const meta = {
+  title: 'Catalog/Choices',
+  parameters: catalogParameters,
+} satisfies Meta;
+
+export default meta;
+
+export const Choices: StoryObj<typeof meta> = {
+  render: (_args, { globals }) => {
+    const { locale, options } = catalogLocale(globals);
+    const { BoardDesktop: Checkbox } = composeStories(checkboxStories, options);
+    return (
+      <CatalogPage title={title} locale={locale}>
+        <CatalogSection name="Checkbox">
+          <Checkbox />
+        </CatalogSection>
+      </CatalogPage>
+    );
+  },
+};

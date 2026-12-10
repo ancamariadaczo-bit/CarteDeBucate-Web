@@ -18,6 +18,7 @@ function sample(locale: unknown): string {
 
 const meta = {
   title: 'Blocks/Text',
+  tags: ['!dev'],
   component: Text,
   args: { look: 'body', children: '' },
   render: (args, { globals }) => (
