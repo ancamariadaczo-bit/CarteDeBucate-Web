@@ -31,13 +31,11 @@ describe('Dialog', () => {
 
   it('keeps the focus inside while it is open', async () => {
     render(<Open />);
-    const close = screen.getByRole('button', { name: 'Închide' });
 
     for (const name of ['Închide', 'Renunță', 'Adaugă în listă', 'Închide']) {
       await userEvent.tab();
       expect(document.activeElement).toBe(screen.getByRole('button', { name }));
     }
-    expect(document.activeElement).toBe(close);
   });
 
   it('closes on Escape and gives the focus back to its trigger', async () => {
