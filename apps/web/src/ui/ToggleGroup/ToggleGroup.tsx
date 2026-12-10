@@ -17,7 +17,7 @@ const groupClasses =
 const segmentClasses =
   'inline-flex items-center h-segment px-4.5 rounded-pill whitespace-nowrap text-small font-medium text-ink bg-transparent transition-colors outline-ink outline-offset-2 focus-visible:outline-2 hover:bg-paper-hover pressed:bg-paper-pressed selected:bg-ink selected:text-paper disabled:text-off-text selected:disabled:bg-off-text selected:disabled:text-paper';
 
-export interface ToggleGroupItem {
+interface ToggleGroupItem {
   id: string;
   /** The words on the segment, already translated. */
   text: string;
