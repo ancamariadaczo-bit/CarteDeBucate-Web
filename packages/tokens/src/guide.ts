@@ -114,6 +114,11 @@ export const builtIns = [
     use: 'Row of tabs on a phone, when the names do not fit',
   },
   {
+    classes: 'w-(--trigger-width)',
+    value: 'the width React Aria measures for the field that opened the list',
+    use: 'Suggestion list of a combo box, as wide as its field',
+  },
+  {
     classes: 'border-2 border-ink',
     value: '2 px #111111',
     use: 'Field in use',
