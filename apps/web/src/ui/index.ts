@@ -9,6 +9,7 @@ export { Checkbox, type CheckboxProps } from './Checkbox/Checkbox';
 export { Dialog, type DialogProps } from './Dialog/Dialog';
 export { Divider, type DividerProps } from './Divider/Divider';
 export { FileRow, type FileRowProps } from './FileRow/FileRow';
+export { Form, type FormProps } from './Form/Form';
 export { Heading, type HeadingProps } from './Heading/Heading';
 export { Icon, type IconProps } from './Icon/Icon';
 export { IconButton, type IconButtonProps } from './IconButton/IconButton';
