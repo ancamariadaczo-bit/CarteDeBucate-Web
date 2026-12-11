@@ -90,11 +90,6 @@ const colours = {
 };
 
 /**
- * The stories stay out of the sidebar, where the Choices catalog page shows
- * the block, but they still run as tests on every change. The default trigger
- * is the more button, and the last item is not available.
- */
-/**
  * A story sits 16 px in from the edge, as a button on a page does, because
  * React Aria keeps a popover 12 px away from the edge of the window.
  */
@@ -104,6 +99,11 @@ function Inset({ children }: { children: ReactNode }) {
   return <div className={storyClasses.inset}>{children}</div>;
 }
 
+/**
+ * The stories stay out of the sidebar, where the Choices catalog page shows
+ * the block, but they still run as tests on every change. The default trigger
+ * is the more button, and the last item is not available.
+ */
 const meta = {
   title: 'Blocks/Menu',
   component: Menu,
