@@ -13,6 +13,7 @@ export {
   type FileDropZoneProps,
 } from './FileDropZone/FileDropZone';
 export { FileRow, type FileRowProps } from './FileRow/FileRow';
+export { Form, type FormProps } from './Form/Form';
 export { Heading, type HeadingProps } from './Heading/Heading';
 export { Icon, type IconProps } from './Icon/Icon';
 export { IconButton, type IconButtonProps } from './IconButton/IconButton';
@@ -30,6 +31,7 @@ export {
 } from './ProblemMessage/ProblemMessage';
 export { Row, type RowProps } from './Row/Row';
 export { SearchField, type SearchFieldProps } from './SearchField/SearchField';
+export { Select, type SelectProps } from './Select/Select';
 export { Stack, type StackProps } from './Stack/Stack';
 export { StatusLabel, type StatusLabelProps } from './StatusLabel/StatusLabel';
 export { Switch, type SwitchProps } from './Switch/Switch';
