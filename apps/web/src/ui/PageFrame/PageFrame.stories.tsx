@@ -1,6 +1,7 @@
-import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 import { Divider, Heading, PageFrame, Text } from '..';
+import { sampleFor } from '../storySamples';
 
 /**
  * Sample words for the stories only. The app takes its words from the
@@ -17,10 +18,6 @@ const samples = {
     text: 'Heat the oil in a deep frying pan, add the finely chopped onion and stir until it turns golden and fragrant. Pour in the strained chicken stock, let it simmer gently for a quarter of an hour, then thicken it with the sour cream beaten with the egg yolks and the crushed garlic.',
   },
 };
-
-function sampleFor({ globals }: StoryContext) {
-  return globals.locale === 'en-US' ? samples['en-US'] : samples['ro-RO'];
-}
 
 /** The design's numbers, in pixels: the width where desktop starts, the widest frame and the side padding. */
 const deskFrom = 900;
@@ -54,7 +51,7 @@ const meta = {
   args: { children: null },
   parameters: { layout: 'fullscreen' },
   render: (_args, context) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     return (
       <PageFrame>
         <div className="flex flex-col gap-4 py-6">
