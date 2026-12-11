@@ -6,6 +6,7 @@ export { I18nProvider, RouterProvider } from 'react-aria-components';
 export { AlertDialog, type AlertDialogProps } from './AlertDialog/AlertDialog';
 export { Button, type ButtonProps } from './Button/Button';
 export { Checkbox, type CheckboxProps } from './Checkbox/Checkbox';
+export { Dialog, type DialogProps } from './Dialog/Dialog';
 export { Divider, type DividerProps } from './Divider/Divider';
 export { FileRow, type FileRowProps } from './FileRow/FileRow';
 export { Heading, type HeadingProps } from './Heading/Heading';
@@ -17,16 +18,20 @@ export {
   type LoadingShapesProps,
 } from './LoadingShapes/LoadingShapes';
 export { PageFrame, type PageFrameProps } from './PageFrame/PageFrame';
+export { Photo, type PhotoProps } from './Photo/Photo';
 export {
   ProblemMessage,
   type ProblemMessageProps,
 } from './ProblemMessage/ProblemMessage';
 export { Row, type RowProps } from './Row/Row';
+export { SearchField, type SearchFieldProps } from './SearchField/SearchField';
 export { Stack, type StackProps } from './Stack/Stack';
 export { StatusLabel, type StatusLabelProps } from './StatusLabel/StatusLabel';
 export { Switch, type SwitchProps } from './Switch/Switch';
 export { Text, type TextProps } from './Text/Text';
+export { TextArea, type TextAreaProps } from './TextArea/TextArea';
 export { TextField, type TextFieldProps } from './TextField/TextField';
+export { ToggleGroup, type ToggleGroupProps } from './ToggleGroup/ToggleGroup';
 export {
   showSavedMessage,
   ToastRegion,
