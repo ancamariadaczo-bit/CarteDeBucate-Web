@@ -1,7 +1,8 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
 import type { ReactNode } from 'react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { Tabs, Text, type TabsProps } from '..';
+import { sampleFor } from '../storySamples';
 
 /**
  * Sample sections for Storybook only; the app passes its own translated text.
@@ -10,80 +11,84 @@ import { Tabs, Text, type TabsProps } from '..';
  */
 const sections = {
   account: {
-    ro: { text: 'Cont', content: 'Adresa de e-mail și parola contului tău.' },
-    en: { text: 'Account', content: 'Your account email and password.' },
+    'ro-RO': {
+      text: 'Cont',
+      content: 'Adresa de e-mail și parola contului tău.',
+    },
+    'en-US': { text: 'Account', content: 'Your account email and password.' },
   },
   look: {
-    ro: { text: 'Aspect', content: 'Mărimea literelor și fotografiile.' },
-    en: { text: 'Look', content: 'Text size and photos.' },
+    'ro-RO': { text: 'Aspect', content: 'Mărimea literelor și fotografiile.' },
+    'en-US': { text: 'Look', content: 'Text size and photos.' },
   },
   backup: {
-    ro: {
+    'ro-RO': {
       text: 'Copii de siguranță',
       content: 'Descarcă toate rețetele într-un singur fișier.',
     },
-    en: { text: 'Backups', content: 'Download every recipe in one file.' },
+    'en-US': { text: 'Backups', content: 'Download every recipe in one file.' },
   },
   extension: {
-    ro: {
+    'ro-RO': {
       text: 'Extensia pentru browser',
       content: 'Salvează rețete direct din paginile pe care le citești.',
     },
-    en: {
+    'en-US': {
       text: 'Browser extension',
       content: 'Save recipes straight from the pages you read.',
     },
   },
   language: {
-    ro: { text: 'Limbă', content: 'Alege limba în care vezi aplicația.' },
-    en: { text: 'Language', content: 'Choose the language of the app.' },
+    'ro-RO': { text: 'Limbă', content: 'Alege limba în care vezi aplicația.' },
+    'en-US': { text: 'Language', content: 'Choose the language of the app.' },
   },
   notifications: {
-    ro: {
+    'ro-RO': {
       text: 'Notificări',
       content: 'Mesajele pe care ți le trimitem pe e-mail.',
     },
-    en: { text: 'Notifications', content: 'The emails we send you.' },
+    'en-US': { text: 'Notifications', content: 'The emails we send you.' },
   },
 };
 
 type Section = keyof typeof sections;
 
-const label = { ro: 'Secțiunile setărilor', en: 'Settings sections' };
+const label = {
+  'ro-RO': 'Secțiunile setărilor',
+  'en-US': 'Settings sections',
+};
 
 const fewSections: Section[] = ['account', 'look', 'backup'];
 
 const allSections = Object.keys(sections) as Section[];
 
-function language(locale: unknown) {
-  return locale === 'en-US' ? 'en' : 'ro';
-}
+/** The toolbar's default language, for the args a story shows in its controls. */
+const romanian = { globals: { locale: 'ro-RO' } };
 
-function tabsFor(names: Section[], locale: unknown): TabsProps['tabs'] {
+function tabsFor(
+  names: Section[],
+  context: Pick<StoryContext, 'globals'>,
+): TabsProps['tabs'] {
   return names.map((name) => {
-    const { text, content } = sections[name][language(locale)];
+    const { text, content } = sampleFor(sections[name], context);
     return { id: name, text, content: <Text look="body">{content}</Text> };
   });
 }
 
 /** The names of the board's rows, in both languages. */
 const boardNames = {
-  firstChosen: { ro: 'Prima aleasă', en: 'First chosen' },
-  otherChosen: { ro: 'Alta aleasă', en: 'Another chosen' },
+  firstChosen: { 'ro-RO': 'Prima aleasă', 'en-US': 'First chosen' },
+  otherChosen: { 'ro-RO': 'Alta aleasă', 'en-US': 'Another chosen' },
   many: {
-    ro: 'Multe secțiuni (pe telefon rândul se derulează în lateral)',
-    en: 'Many sections (on a phone the row scrolls sideways)',
+    'ro-RO': 'Multe secțiuni (pe telefon rândul se derulează în lateral)',
+    'en-US': 'Many sections (on a phone the row scrolls sideways)',
   },
-  tryIt: { ro: 'Încearcă', en: 'Try it' },
+  tryIt: { 'ro-RO': 'Încearcă', 'en-US': 'Try it' },
   tryItHint: {
-    ro: 'Treci cu mouse-ul peste un nume, apasă Tab, apoi săgețile.',
-    en: 'Point at a name, press Tab, then the arrow keys.',
+    'ro-RO': 'Treci cu mouse-ul peste un nume, apasă Tab, apoi săgețile.',
+    'en-US': 'Point at a name, press Tab, then the arrow keys.',
   },
 };
-
-function boardName(name: keyof typeof boardNames, locale: unknown) {
-  return boardNames[name][language(locale)];
-}
 
 /** Colours as the browser reports them, for the look checks below. */
 const colours = {
@@ -96,8 +101,8 @@ const meta = {
   title: 'Blocks/Tabs',
   component: Tabs,
   args: {
-    label: label.ro,
-    tabs: tabsFor(fewSections, 'ro-RO'),
+    label: label['ro-RO'],
+    tabs: tabsFor(fewSections, romanian),
     onSelectionChange: fn(),
   },
   tags: ['!dev'],
@@ -112,12 +117,12 @@ function sectionsStory(
   args: Pick<TabsProps, 'selectedKey'> = {},
 ): Story {
   return {
-    args: { ...args, tabs: tabsFor(names, 'ro-RO') },
-    render: (storyArgs, { globals }) => (
+    args: { ...args, tabs: tabsFor(names, romanian) },
+    render: (storyArgs, context) => (
       <Tabs
         {...storyArgs}
-        label={label[language(globals.locale)]}
-        tabs={tabsFor(names, globals.locale)}
+        label={sampleFor(label, context)}
+        tabs={tabsFor(names, context)}
       />
     ),
   };
@@ -132,7 +137,7 @@ export const FirstChosen: Story = {
     if (!chosen || !other) throw new Error('The row has too few tabs.');
     await expect(chosen).toHaveAttribute('aria-selected', 'true');
     await expect(canvas.getByRole('tabpanel')).toHaveTextContent(
-      sections.account.ro.content,
+      sections.account['ro-RO'].content,
     );
     await expect(chosen.getBoundingClientRect().height).toBe(52);
     await waitFor(() =>
@@ -163,14 +168,14 @@ export const OtherChosen: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
     await expect(canvas.getByRole('tab', { selected: true })).toHaveTextContent(
-      sections.look.ro.text,
+      sections.look['ro-RO'].text,
     );
     await userEvent.click(
-      canvas.getByRole('tab', { name: sections.backup.ro.text }),
+      canvas.getByRole('tab', { name: sections.backup['ro-RO'].text }),
     );
     await expect(args.onSelectionChange).toHaveBeenCalledWith('backup');
     await expect(canvas.getByRole('tab', { selected: true })).toHaveTextContent(
-      sections.look.ro.text,
+      sections.look['ro-RO'].text,
     );
   },
 };
@@ -208,11 +213,11 @@ export const Focused: Story = {
     await expect(getComputedStyle(chosen).borderBottomLeftRadius).toBe('0px');
     await userEvent.keyboard('{ArrowRight}');
     await expect(canvas.getByRole('tab', { selected: true })).toHaveTextContent(
-      sections.look.ro.text,
+      sections.look['ro-RO'].text,
     );
     await expect(args.onSelectionChange).toHaveBeenLastCalledWith('look');
     await expect(canvas.getByRole('tabpanel')).toHaveTextContent(
-      sections.look.ro.content,
+      sections.look['ro-RO'].content,
     );
   },
 };
@@ -253,27 +258,27 @@ function BoardRow({ name, children }: { name: string; children: ReactNode }) {
  */
 const board: Story = {
   parameters: { controls: { disable: true } },
-  render: (_args, { globals }) => {
+  render: (_args, context) => {
     const name = (key: keyof typeof boardNames) =>
-      boardName(key, globals.locale);
-    const spoken = label[language(globals.locale)];
+      sampleFor(boardNames[key], context);
+    const spoken = sampleFor(label, context);
     return (
       <div className={boardClasses.page}>
         <BoardRow name={name('firstChosen')}>
-          <Tabs label={spoken} tabs={tabsFor(fewSections, globals.locale)} />
+          <Tabs label={spoken} tabs={tabsFor(fewSections, context)} />
         </BoardRow>
         <BoardRow name={name('otherChosen')}>
           <Tabs
             label={spoken}
-            tabs={tabsFor(fewSections, globals.locale)}
+            tabs={tabsFor(fewSections, context)}
             selectedKey="backup"
           />
         </BoardRow>
         <BoardRow name={name('many')}>
-          <Tabs label={spoken} tabs={tabsFor(allSections, globals.locale)} />
+          <Tabs label={spoken} tabs={tabsFor(allSections, context)} />
         </BoardRow>
         <BoardRow name={`${name('tryIt')}: ${name('tryItHint')}`}>
-          <Tabs label={spoken} tabs={tabsFor(allSections, globals.locale)} />
+          <Tabs label={spoken} tabs={tabsFor(allSections, context)} />
         </BoardRow>
       </div>
     );
