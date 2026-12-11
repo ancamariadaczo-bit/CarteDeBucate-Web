@@ -6,6 +6,7 @@ export { I18nProvider, RouterProvider } from 'react-aria-components';
 export { AlertDialog, type AlertDialogProps } from './AlertDialog/AlertDialog';
 export { Button, type ButtonProps } from './Button/Button';
 export { Checkbox, type CheckboxProps } from './Checkbox/Checkbox';
+export { ComboBox, type ComboBoxProps } from './ComboBox/ComboBox';
 export { Dialog, type DialogProps } from './Dialog/Dialog';
 export { Divider, type DividerProps } from './Divider/Divider';
 export { FileRow, type FileRowProps } from './FileRow/FileRow';

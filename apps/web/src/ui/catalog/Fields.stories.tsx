@@ -3,6 +3,7 @@ import {
   type Meta,
   type StoryObj,
 } from '@storybook/react-vite';
+import * as comboBoxStories from '../ComboBox/ComboBox.stories';
 import * as fileRowStories from '../FileRow/FileRow.stories';
 import * as formStories from '../Form/Form.stories';
 import * as numberFieldStories from '../NumberField/NumberField.stories';
@@ -38,6 +39,7 @@ export const Fields: StoryObj<typeof meta> = {
       searchFieldStories,
       options,
     );
+    const { BoardDesktop: ComboBox } = composeStories(comboBoxStories, options);
     const { BoardDesktop: NumberField } = composeStories(
       numberFieldStories,
       options,
@@ -53,6 +55,9 @@ export const Fields: StoryObj<typeof meta> = {
         </CatalogSection>
         <CatalogSection name="SearchField">
           <SearchField />
+        </CatalogSection>
+        <CatalogSection name="ComboBox">
+          <ComboBox />
         </CatalogSection>
         <CatalogSection name="NumberField">
           <NumberField />
