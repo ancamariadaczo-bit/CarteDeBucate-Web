@@ -1,63 +1,68 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState, type ReactNode } from 'react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+import { sampleFor } from '../storySamples';
 import { ToggleGroup, type ToggleGroupProps } from './ToggleGroup';
 
 /**
  * Sample text for Storybook only; the app passes its own translated text.
  * Romanian comes first and uses ă â î ș ț and long words, so we can see the
- * letters and how wide a segment grows.
+ * letters and how wide a segment grows. The board's row and column names sit
+ * here too.
  */
 const samples = {
-  language: {
-    ro: { label: 'Limba aplicației', first: 'Română', second: 'English' },
-    en: { label: 'App language', first: 'Română', second: 'English' },
-  },
-  units: {
-    ro: { label: 'Unități de măsură', first: 'Grame', second: 'Căni' },
-    en: { label: 'Units of measure', first: 'Grams', second: 'Cups' },
-  },
-  long: {
-    ro: {
-      label: 'Cum se măsoară ingredientele',
-      first: 'Grame și mililitri',
-      second: 'Căni și linguri',
+  'ro-RO': {
+    choices: {
+      language: {
+        label: 'Limba aplicației',
+        first: 'Română',
+        second: 'English',
+      },
+      units: { label: 'Unități de măsură', first: 'Grame', second: 'Căni' },
+      long: {
+        label: 'Cum se măsoară ingredientele',
+        first: 'Grame și mililitri',
+        second: 'Căni și linguri',
+      },
     },
-    en: {
-      label: 'How ingredients are measured',
-      first: 'Grams and millilitres',
-      second: 'Cups and spoons',
+    board: {
+      rest: 'În repaus',
+      notAvailable: 'Indisponibil',
+      longWords: 'Cuvinte lungi',
+      tryIt: 'Încearcă',
+      firstChosen: 'Prima aleasă',
+      secondChosen: 'A doua aleasă',
+      tryItHint:
+        'Treci cu mouse-ul peste ea, apasă Tab, apoi săgețile și Spațiu.',
+    },
+  },
+  'en-US': {
+    choices: {
+      language: { label: 'App language', first: 'Română', second: 'English' },
+      units: { label: 'Units of measure', first: 'Grams', second: 'Cups' },
+      long: {
+        label: 'How ingredients are measured',
+        first: 'Grams and millilitres',
+        second: 'Cups and spoons',
+      },
+    },
+    board: {
+      rest: 'At rest',
+      notAvailable: 'Not available',
+      longWords: 'Long words',
+      tryIt: 'Try it',
+      firstChosen: 'First chosen',
+      secondChosen: 'Second chosen',
+      tryItHint: 'Point at it, press Tab, then the arrow keys and Space.',
     },
   },
 };
 
-/** The names of the board's rows and columns, in both languages. */
-const boardNames = {
-  rest: { ro: 'În repaus', en: 'At rest' },
-  notAvailable: { ro: 'Indisponibil', en: 'Not available' },
-  longWords: { ro: 'Cuvinte lungi', en: 'Long words' },
-  tryIt: { ro: 'Încearcă', en: 'Try it' },
-  firstChosen: { ro: 'Prima aleasă', en: 'First chosen' },
-  secondChosen: { ro: 'A doua aleasă', en: 'Second chosen' },
-  tryItHint: {
-    ro: 'Treci cu mouse-ul peste ea, apasă Tab, apoi săgețile și Spațiu.',
-    en: 'Point at it, press Tab, then the arrow keys and Space.',
-  },
-};
+type Choice = keyof (typeof samples)['ro-RO']['choices'];
 
-type Sample = keyof typeof samples;
-
-function language(locale: unknown) {
-  return locale === 'en-US' ? 'en' : 'ro';
-}
-
-function boardName(name: keyof typeof boardNames, locale: unknown) {
-  return boardNames[name][language(locale)];
-}
-
-/** The label and the two items of a sample, in the story's language. */
-function sampleProps(name: Sample, locale: unknown) {
-  const { label, first, second } = samples[name][language(locale)];
+/** The label and the two items of a sample choice, in the story's language. */
+function sampleProps(name: Choice, context: Parameters<typeof sampleFor>[1]) {
+  const { label, first, second } = sampleFor(samples, context).choices[name];
   return {
     label,
     items: [
@@ -97,7 +102,7 @@ const meta = {
   title: 'Blocks/ToggleGroup',
   component: ToggleGroup,
   args: {
-    ...sampleProps('language', 'ro-RO'),
+    ...sampleProps('language', { globals: {} }),
     selectedKey: 'first',
     onSelectionChange: fn(),
   },
@@ -109,13 +114,13 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 function textStory(
-  text: Sample,
+  text: Choice,
   args: Partial<Pick<ToggleGroupProps, 'selectedKey' | 'isDisabled'>>,
 ): Story {
   return {
     args,
     render: (storyArgs, { globals }) => (
-      <ToggleGroup {...storyArgs} {...sampleProps(text, globals.locale)} />
+      <ToggleGroup {...storyArgs} {...sampleProps(text, { globals })} />
     ),
   };
 }
@@ -264,10 +269,10 @@ const ignoreChoice = () => undefined;
 const board: Story = {
   parameters: { controls: { disable: true } },
   render: (_args, { globals }) => {
-    const name = (key: keyof typeof boardNames) =>
-      boardName(key, globals.locale);
-    const props = (text: Sample) => ({
-      ...sampleProps(text, globals.locale),
+    const names = sampleFor(samples, { globals }).board;
+    const name = (key: keyof typeof names) => names[key];
+    const props = (text: Choice) => ({
+      ...sampleProps(text, { globals }),
       onSelectionChange: ignoreChoice,
     });
     return (
