@@ -9,4 +9,12 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
   }
+
+  /**
+   * Chrome and Safari draw their own clear cross inside a search box. The
+   * SearchField block draws the designed one, so the browser's is hidden.
+   */
+  input[type='search']::-webkit-search-cancel-button {
+    appearance: none;
+  }
 }
