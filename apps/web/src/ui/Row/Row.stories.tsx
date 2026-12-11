@@ -1,6 +1,7 @@
-import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 import { Heading, Row, type RowProps, Text } from '..';
+import { sampleFor } from '../storySamples';
 
 /**
  * Sample words for the stories only. The app takes its words from the
@@ -53,10 +54,6 @@ const samples = {
 };
 
 type Sample = (typeof samples)['ro-RO'];
-
-function sampleFor({ globals }: StoryContext) {
-  return globals.locale === 'en-US' ? samples['en-US'] : samples['ro-RO'];
-}
 
 const everyGap: RowProps['gap'][] = [1, 2, 3, 4, 6, 8, 11, 14];
 
@@ -122,7 +119,7 @@ const meta = {
   render: (args, context) => (
     <div data-gap={args.gap}>
       <Row {...args}>
-        <Chips words={sampleFor(context).chips} />
+        <Chips words={sampleFor(samples, context).chips} />
       </Row>
     </div>
   ),
@@ -164,7 +161,7 @@ export const CentredByDefault: Story = {
   render: (args, context) => (
     <div data-gap={args.gap}>
       <Row {...args}>
-        <TitleAndCount text={sampleFor(context)} />
+        <TitleAndCount text={sampleFor(samples, context)} />
       </Row>
     </div>
   ),
@@ -185,7 +182,7 @@ export const OneLineByDefault: Story = {
   render: (args, context) => (
     <div data-gap={args.gap} className="max-w-80">
       <Row {...args}>
-        <Chips words={sampleFor(context).manyChips} />
+        <Chips words={sampleFor(samples, context).manyChips} />
       </Row>
     </div>
   ),
@@ -209,7 +206,7 @@ export const AlignBaseline: Story = {
   render: (args, context) => (
     <div data-gap={args.gap}>
       <Row {...args}>
-        <TitleAndCount text={sampleFor(context)} />
+        <TitleAndCount text={sampleFor(samples, context)} />
       </Row>
     </div>
   ),
@@ -228,7 +225,7 @@ export const Wrap: Story = {
   render: (args, context) => (
     <div data-gap={args.gap} className="max-w-80">
       <Row {...args}>
-        <Chips words={sampleFor(context).manyChips} />
+        <Chips words={sampleFor(samples, context).manyChips} />
       </Row>
     </div>
   ),
@@ -300,7 +297,7 @@ function Board({ title, text }: { title: string; text: Sample }) {
 export const AllStates: Story = {
   parameters: { layout: 'fullscreen' },
   render: (_args, context) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     return (
       <div className="flex items-start gap-11 p-6">
         <div className="w-97.5">
