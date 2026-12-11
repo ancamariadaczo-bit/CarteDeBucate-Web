@@ -243,6 +243,14 @@ export const Choosing: Story = {
   },
 };
 
+/**
+ * Waits longer than the fast colour fade, so a fill that should not come has
+ * had time to show before a check reads the colour.
+ */
+function waitPastColourFade() {
+  return new Promise((resolve) => setTimeout(resolve, 250));
+}
+
 /** An item that is not available is grey, gets no fill and does nothing. */
 export const ItemNotAvailable: Story = {
   play: async ({ canvasElement, args }) => {
@@ -253,6 +261,7 @@ export const ItemNotAvailable: Story = {
     await expect(item).toHaveAttribute('aria-disabled', 'true');
     await expect(getComputedStyle(item).color).toBe(colours.offText);
     await userEvent.hover(item);
+    await waitPastColourFade();
     await expect(getComputedStyle(item).backgroundColor).toBe(
       colours.transparent,
     );
