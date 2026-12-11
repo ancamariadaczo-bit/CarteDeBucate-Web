@@ -84,6 +84,24 @@ describe('ComboBox', () => {
     expect(screen.queryByRole('listbox')).toBeNull();
   });
 
+  it('reports null when the box is emptied after a choice', async () => {
+    const onChange = vi.fn();
+    render(
+      <ComboBox
+        label="Ingredient"
+        items={items}
+        emptyText="Nimic"
+        value="garlic"
+        onChange={onChange}
+      />,
+    );
+
+    await userEvent.clear(screen.getByRole('combobox'));
+    await userEvent.tab();
+
+    expect(onChange).toHaveBeenLastCalledWith(null);
+  });
+
   it('opens the whole list with the chevron, unmarked', async () => {
     render(
       <ComboBox
