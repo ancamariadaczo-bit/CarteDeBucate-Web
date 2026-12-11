@@ -104,6 +104,16 @@ export const builtIns = [
     use: 'Divider: a line drawn on its top edge, with border-ink or border-line',
   },
   {
+    classes: 'border-b-3 -mb-px',
+    value: '3 px line on the bottom edge, pulled 1 px down',
+    use: 'Chosen tab: its line covers the 1 px row line below it',
+  },
+  {
+    classes: 'overflow-x-auto overflow-y-hidden',
+    value: 'scrolls sideways only',
+    use: 'Row of tabs on a phone, when the names do not fit',
+  },
+  {
     classes: 'border-2 border-ink',
     value: '2 px #111111',
     use: 'Field in use',

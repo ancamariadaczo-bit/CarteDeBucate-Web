@@ -155,6 +155,7 @@ export const FirstChosen: Story = {
       other.getBoundingClientRect().left - chosen.getBoundingClientRect().right,
     ).toBe(28);
     const row = canvas.getByRole('tablist');
+    await expect(getComputedStyle(row).overflowY).toBe('hidden');
     await expect(getComputedStyle(row).borderBottomColor).toBe(colours.ink);
     await expect(chosen.getBoundingClientRect().bottom).toBe(
       row.getBoundingClientRect().bottom,
@@ -230,6 +231,10 @@ export const ManyOnPhone: Story = {
     const canvas = within(canvasElement);
     const row = canvas.getByRole('tablist');
     await expect(row.scrollWidth).toBeGreaterThan(row.clientWidth);
+    await userEvent.tab();
+    await userEvent.keyboard('{End}');
+    await waitFor(() => expect(row.scrollLeft).toBeGreaterThan(0));
+    await expect(row.scrollTop).toBe(0);
     for (const tab of canvas.getAllByRole('tab')) {
       await expect(tab.getBoundingClientRect().height).toBe(52);
     }
