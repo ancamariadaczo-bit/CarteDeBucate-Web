@@ -25,6 +25,11 @@ export {
   ProblemMessage,
   type ProblemMessageProps,
 } from './ProblemMessage/ProblemMessage';
+export {
+  ReorderableList,
+  type ReorderableItem,
+  type ReorderableListProps,
+} from './ReorderableList/ReorderableList';
 export { Row, type RowProps } from './Row/Row';
 export { SearchField, type SearchFieldProps } from './SearchField/SearchField';
 export { Select, type SelectProps } from './Select/Select';
