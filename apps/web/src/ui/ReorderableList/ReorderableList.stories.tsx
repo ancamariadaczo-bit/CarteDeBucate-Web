@@ -141,7 +141,7 @@ function grips(canvasElement: HTMLElement) {
 /** The grey block that keeps the carried row's old place. */
 function oldPlace(canvasElement: HTMLElement) {
   return canvasElement.querySelector(
-    '[data-dragging] [role="gridcell"] > span',
+    '[data-dragging] span[aria-hidden="true"]',
   );
 }
 
@@ -239,6 +239,10 @@ export const RowCarried: Story = {
     if (!(place instanceof HTMLElement)) throw new Error('No old place.');
     await expect(getComputedStyle(place).backgroundColor).toBe(colours.tint);
     await expect(place.getBoundingClientRect().height).toBe(48);
+    const content = within(canvasElement).getByText('6 pulpe de pui');
+    await expect(
+      getComputedStyle(content.parentElement?.parentElement ?? content).opacity,
+    ).toBe('0');
     const [first] = grips(canvasElement);
     if (!first) throw new Error('No grip.');
     await expect(getComputedStyle(first).color).toBe(colours.offText);
@@ -261,7 +265,12 @@ export const CarriedUnderThePointer: Story = {
   play: async ({ canvasElement }) => {
     const [first] = grips(canvasElement);
     if (!first) throw new Error('No grip.');
-    const picture: { text?: string; edge?: string; grip?: string } = {};
+    const picture: {
+      text?: string;
+      edge?: string;
+      grip?: string;
+      width?: number;
+    } = {};
     const dataTransfer = new DataTransfer();
     dataTransfer.setDragImage = (node) => {
       const [grip, field] = node.firstElementChild?.children ?? [];
@@ -269,7 +278,10 @@ export const CarriedUnderThePointer: Story = {
       picture.text = field.textContent;
       picture.edge = getComputedStyle(field).borderTopWidth;
       picture.grip = getComputedStyle(grip).backgroundColor;
+      picture.width = node.firstElementChild?.getBoundingClientRect().width;
     };
+    const row = first.closest('[role="row"]');
+    if (!row) throw new Error('No row.');
     first.dispatchEvent(
       new DragEvent('dragstart', { bubbles: true, dataTransfer }),
     );
@@ -280,6 +292,7 @@ export const CarriedUnderThePointer: Story = {
       text: '6 pulpe de pui',
       edge: '2px',
       grip: colours.paperPressed,
+      width: row.getBoundingClientRect().width,
     });
   },
 };
