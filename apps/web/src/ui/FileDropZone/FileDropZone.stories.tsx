@@ -1,6 +1,7 @@
-import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { FileDropZone, type FileDropZoneProps } from '..';
+import { sampleFor } from '../storySamples';
 
 type Sample = Pick<
   FileDropZoneProps,
@@ -28,10 +29,6 @@ const samples: Record<'ro-RO' | 'en-US', Sample> = {
     mistake: 'This file is too large. Choose a photo of 10 MB or less.',
   },
 };
-
-function sampleFor({ globals }: Pick<StoryContext, 'globals'>) {
-  return globals.locale === 'en-US' ? samples['en-US'] : samples['ro-RO'];
-}
 
 const photoTypes = ['image/jpeg', 'image/png', 'image/webp'];
 
@@ -104,7 +101,7 @@ const meta = {
     onSelect: fn(),
   },
   render: (args, context) => {
-    const { label, hint, buttonLabel, dropLabel } = sampleFor(context);
+    const { label, hint, buttonLabel, dropLabel } = sampleFor(samples, context);
     return (
       <FileDropZone
         {...args}
@@ -123,7 +120,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Waiting: Story = {
   play: async ({ canvasElement, context }) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     const canvas = within(canvasElement);
     const zone = zoneOf(canvasElement, text.label);
     const style = getComputedStyle(zone);
@@ -147,7 +144,7 @@ export const Waiting: Story = {
 
 export const FileHeldOver: Story = {
   play: async ({ canvasElement, context }) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     const canvas = within(canvasElement);
     const zone = zoneOf(canvasElement, text.label);
     dragOnto(zone, [photo()], 'hold');
@@ -166,7 +163,7 @@ export const FileHeldOver: Story = {
 
 export const FileDropped: Story = {
   play: async ({ args, canvasElement, context }) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     const dropped = photo();
     dragOnto(zoneOf(canvasElement, text.label), [dropped], 'drop');
     await waitFor(() => expect(args.onSelect).toHaveBeenCalledWith([dropped]));
@@ -179,7 +176,7 @@ export const SeveralDroppedKeepsOne: Story = {
   play: async ({ args, canvasElement, context }) => {
     const first = photo('sarmale.jpg');
     dragOnto(
-      zoneOf(canvasElement, sampleFor(context).label),
+      zoneOf(canvasElement, sampleFor(samples, context).label),
       [first, photo('ciorba.png', 'image/png')],
       'drop',
     );
@@ -191,7 +188,11 @@ export const SeveralDropped: Story = {
   args: { allowsMultiple: true },
   play: async ({ args, canvasElement, context }) => {
     const both = [photo('sarmale.jpg'), photo('ciorba.png', 'image/png')];
-    dragOnto(zoneOf(canvasElement, sampleFor(context).label), both, 'drop');
+    dragOnto(
+      zoneOf(canvasElement, sampleFor(samples, context).label),
+      both,
+      'drop',
+    );
     await waitFor(() => expect(args.onSelect).toHaveBeenCalledWith(both));
   },
 };
@@ -199,7 +200,7 @@ export const SeveralDropped: Story = {
 /** A file of another type does not light the zone up and is not passed on. */
 export const OtherTypeRefused: Story = {
   play: async ({ args, canvasElement, context }) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     const zone = zoneOf(canvasElement, text.label);
     dragOnto(zone, [photo('reteta.pdf', 'application/pdf')], 'hold');
     await expect(within(canvasElement).getByText(text.label)).toBeVisible();
@@ -226,7 +227,7 @@ export const FileChosen: Story = {
 
 export const Focused: Story = {
   play: async ({ canvasElement, context }) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     const zone = zoneOf(canvasElement, text.label);
     await userEvent.tab();
     await expect(
@@ -243,11 +244,11 @@ export const Focused: Story = {
 
 export const Mistake: Story = {
   render: (args, context) => {
-    const { mistake, ...words } = sampleFor(context);
+    const { mistake, ...words } = sampleFor(samples, context);
     return <FileDropZone {...args} {...words} errorMessage={mistake} />;
   },
   play: async ({ canvasElement, context }) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     const canvas = within(canvasElement);
     const zone = zoneOf(canvasElement, text.label);
     const style = getComputedStyle(zone);
@@ -267,7 +268,7 @@ export const Mistake: Story = {
 export const Disabled: Story = {
   args: { isDisabled: true },
   play: async ({ args, canvasElement, context }) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     const zone = zoneOf(canvasElement, text.label);
     const style = getComputedStyle(zone);
     await expect(style.backgroundColor).toBe(looks.paper);
@@ -293,7 +294,7 @@ const boardClasses = {
 const board: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   render: (_args, context) => {
-    const { mistake, ...words } = sampleFor(context);
+    const { mistake, ...words } = sampleFor(samples, context);
     return (
       <div className={boardClasses.board}>
         <FileDropZone
@@ -322,7 +323,7 @@ const board: Story = {
     );
   },
   play: async ({ canvasElement, context }) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     const second = within(canvasElement).getAllByText(text.label)[1];
     if (second?.parentElement) {
       dragOnto(second.parentElement, [photo()], 'hold');

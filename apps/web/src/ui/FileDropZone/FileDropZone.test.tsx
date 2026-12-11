@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { FileDropZone } from '..';
 import * as stories from './FileDropZone.stories';
 
-const { Waiting, Mistake, Disabled } = composeStories(stories);
+const { Waiting } = composeStories(stories);
 const { BoardDesktop } = composeStories(stories, {
   initialGlobals: { locale: 'en-US' },
 });
@@ -55,25 +55,6 @@ describe('FileDropZone', () => {
     render(<Waiting allowsMultiple />);
 
     expect(fileInput().multiple).toBe(true);
-  });
-
-  it('shows the mistake in place of the hint', () => {
-    render(<Mistake />);
-
-    expect(screen.getByRole('alert').textContent).toBe(
-      'Fișierul este prea mare. Alege o fotografie de cel mult 10 MB.',
-    );
-    expect(screen.queryByText('JPG, PNG sau WebP, cel mult 10 MB')).toBeNull();
-  });
-
-  it('does not open the picker when not available', () => {
-    render(<Disabled />);
-
-    expect(
-      screen.getByRole<HTMLButtonElement>('button', {
-        name: 'Alege o fotografie',
-      }).disabled,
-    ).toBe(true);
   });
 
   it('shows every state in English when the language is English', () => {
