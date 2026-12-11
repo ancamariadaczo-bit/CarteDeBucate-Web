@@ -33,14 +33,15 @@ jobs:
           cache: npm
       - run: npm ci
       # The story tests need Chromium, so a pull request that touches no
-      # interface file skips them. On main they always run.
+      # interface file skips them. A change to this workflow runs them, so it
+      # proves the browser still starts. On main they always run.
       - name: Check which files changed
         id: changes
         if: github.event_name == 'pull_request'
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
-          if git diff --quiet "$BASE_SHA" HEAD -- apps/web packages/tokens packages/drawings package-lock.json vitest.config.ts; then
+          if git diff --quiet "$BASE_SHA" HEAD -- apps/web packages/tokens packages/drawings package-lock.json vitest.config.ts .github/workflows/checks.yml; then
             echo "skip-stories=true" >> "$GITHUB_OUTPUT"
           fi
       - name: Read the Playwright version
@@ -52,9 +53,12 @@ jobs:
         with:
           path: ~/.cache/ms-playwright
           key: chromium-${{ runner.os }}-${{ steps.playwright.outputs.version }}
+      # Without --with-deps: the runner image already has the system libraries
+      # Chromium needs, and installing them with apt took up to eight minutes
+      # when the package mirror was slow.
       - name: Install Chromium
         if: steps.changes.outputs.skip-stories != 'true'
-        run: npx playwright install --with-deps --only-shell chromium
+        run: npx playwright install --only-shell chromium
       - run: npm run check
         env:
           SKIP_STORY_TESTS: ${{ steps.changes.outputs.skip-stories == 'true' }}
