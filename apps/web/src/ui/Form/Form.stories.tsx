@@ -1,6 +1,7 @@
-import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { Button, Form, ProblemMessage, Stack, TextField } from '..';
+import { sampleFor } from '../storySamples';
 
 /**
  * Sample words for the stories only. The app takes its words from the
@@ -39,10 +40,6 @@ const samples = {
 };
 
 type Sample = (typeof samples)['ro-RO'];
-
-function sampleFor({ globals }: Pick<StoryContext, 'globals'>) {
-  return globals.locale === 'en-US' ? samples['en-US'] : samples['ro-RO'];
-}
 
 /** The messages the API would send for a sign-up with a taken address. */
 function apiMistakes(text: Sample) {
@@ -87,7 +84,7 @@ const meta = {
   tags: ['!dev'],
   render: (args, context) => (
     <Form {...args}>
-      <SignInFields text={sampleFor(context)} />
+      <SignInFields text={sampleFor(samples, context)} />
     </Form>
   ),
 } satisfies Meta<typeof Form>;
@@ -139,8 +136,8 @@ export const RequiredLeftEmpty: Story = {
  */
 export const ApiMistakes: Story = {
   render: (args, context) => (
-    <Form {...args} validationErrors={apiMistakes(sampleFor(context))}>
-      <SignInFields text={sampleFor(context)} filled />
+    <Form {...args} validationErrors={apiMistakes(sampleFor(samples, context))}>
+      <SignInFields text={sampleFor(samples, context)} filled />
     </Form>
   ),
   play: async ({ canvasElement }) => {
@@ -168,7 +165,7 @@ export const ApiMistakes: Story = {
  */
 export const ProblemAbove: Story = {
   render: (args, context) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     return (
       <Stack gap={6}>
         <ProblemMessage actionLabel={text.tryAgain} onAction={fn()}>
@@ -196,7 +193,7 @@ const boardClasses = {
 /** Every state side by side, for the picture check. */
 const board: Story = {
   render: (args, context) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     return (
       <div className={boardClasses.board}>
         <Form {...args}>
