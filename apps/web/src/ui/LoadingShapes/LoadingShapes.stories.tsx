@@ -1,6 +1,7 @@
-import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor } from 'storybook/test';
 import { LoadingShapes } from '..';
+import { sampleFor } from '../storySamples';
 
 type Sample = {
   label: string;
@@ -22,10 +23,6 @@ const samples: Record<'ro-RO' | 'en-US', Sample> = {
   },
 };
 
-function sampleFor({ globals }: StoryContext) {
-  return globals.locale === 'en-US' ? samples['en-US'] : samples['ro-RO'];
-}
-
 /** The tint #EDEDED of the shapes and the line #DEDEDE under each row, written the way the browser gives them back. */
 const tintInBrowser = 'rgb(237, 237, 237)';
 const lineInBrowser = 'rgb(222, 222, 222)';
@@ -45,7 +42,7 @@ const meta = {
   parameters: { layout: 'padded' },
   args: { label: '' },
   render: (args, context) => (
-    <LoadingShapes {...args} label={sampleFor(context).label} />
+    <LoadingShapes {...args} label={sampleFor(samples, context).label} />
   ),
 } satisfies Meta<typeof LoadingShapes>;
 
@@ -60,7 +57,7 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   play: async ({ canvasElement, context }) => {
     const wrapper = canvasElement.querySelector('[aria-busy="true"]');
-    await expect(wrapper?.textContent).toBe(sampleFor(context).label);
+    await expect(wrapper?.textContent).toBe(sampleFor(samples, context).label);
     await expect(rowsIn(canvasElement)).toHaveLength(0);
 
     await waitFor(() => expect(rowsIn(canvasElement)).toHaveLength(6));
@@ -119,7 +116,7 @@ const boardClasses = {
 const board: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   render: (_args, context) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     return (
       <div className={boardClasses.page}>
         <section className={boardClasses.section}>
