@@ -29,7 +29,9 @@ export { Stack, type StackProps } from './Stack/Stack';
 export { StatusLabel, type StatusLabelProps } from './StatusLabel/StatusLabel';
 export { Switch, type SwitchProps } from './Switch/Switch';
 export { Text, type TextProps } from './Text/Text';
+export { TextArea, type TextAreaProps } from './TextArea/TextArea';
 export { TextField, type TextFieldProps } from './TextField/TextField';
+export { ToggleGroup, type ToggleGroupProps } from './ToggleGroup/ToggleGroup';
 export {
   showSavedMessage,
   ToastRegion,
