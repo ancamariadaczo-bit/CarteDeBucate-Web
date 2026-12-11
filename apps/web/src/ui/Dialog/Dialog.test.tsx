@@ -31,10 +31,14 @@ describe('Dialog', () => {
 
   it('keeps the focus inside while it is open', async () => {
     render(<Open />);
+    const close = screen.getByRole('button', { name: 'Închide' });
+    const body = screen.getByRole('dialog').children[1];
+    const cancel = screen.getByRole('button', { name: 'Renunță' });
+    const main = screen.getByRole('button', { name: 'Adaugă în listă' });
 
-    for (const name of ['Închide', 'Renunță', 'Adaugă în listă', 'Închide']) {
+    for (const next of [close, body, cancel, main, close]) {
       await userEvent.tab();
-      expect(document.activeElement).toBe(screen.getByRole('button', { name }));
+      expect(document.activeElement).toBe(next);
     }
   });
 

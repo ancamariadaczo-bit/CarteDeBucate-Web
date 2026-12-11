@@ -45,13 +45,21 @@ const colours = {
 type DemoProps = Pick<DialogProps, 'onConfirm' | 'onOpenChange'> & {
   text: Sample;
   startsOpen: boolean;
+  /** The body repeats its sample this many times, to make it taller than the screen. */
+  bodyRepeats: number;
 };
 
 /**
  * A screen in small: a button that opens the dialog. The dialog stays open
  * after a confirmation, as it does in the app until the work is done.
  */
-function Demo({ text, startsOpen, onOpenChange, onConfirm }: DemoProps) {
+function Demo({
+  text,
+  startsOpen,
+  bodyRepeats,
+  onOpenChange,
+  onConfirm,
+}: DemoProps) {
   const [isOpen, setIsOpen] = useState(startsOpen);
 
   return (
@@ -76,7 +84,9 @@ function Demo({ text, startsOpen, onOpenChange, onConfirm }: DemoProps) {
         confirmLabel={text.confirm}
         onConfirm={onConfirm}
       >
-        {text.body}
+        {Array.from({ length: bodyRepeats }, (_, index) => (
+          <p key={index}>{text.body}</p>
+        ))}
       </Dialog>
     </>
   );
@@ -103,7 +113,7 @@ export default meta;
 
 type Story = StoryObj<typeof meta>;
 
-function demoStory(startsOpen = true): Story {
+function demoStory(startsOpen = true, bodyRepeats = 1): Story {
   return {
     render: (args, context) => (
       <Demo
@@ -111,6 +121,7 @@ function demoStory(startsOpen = true): Story {
         onOpenChange={args.onOpenChange}
         text={sampleFor(samples, context)}
         startsOpen={startsOpen}
+        bodyRepeats={bodyRepeats}
       />
     ),
   };
@@ -151,7 +162,10 @@ export const ConfirmKeepsItOpen: Story = {
   },
 };
 
-/** Tab goes round the three buttons and never leaves the dialog. */
+/**
+ * Tab goes round the close button, the body, which can take the focus so the
+ * keyboard can scroll it, and the two buttons, and never leaves the dialog.
+ */
 export const KeepsFocusInside: Story = {
   name: 'Test: focus stays inside',
   ...demoStory(),
@@ -163,6 +177,10 @@ export const KeepsFocusInside: Story = {
     await userEvent.tab();
     await expect(close).toHaveFocus();
     await expect(getComputedStyle(close).outlineWidth).toBe('2px');
+    await userEvent.tab();
+    const body = dialog.children[1] as HTMLElement;
+    await expect(body).toHaveFocus();
+    await expect(getComputedStyle(body).outlineWidth).toBe('2px');
     await userEvent.tab();
     await expect(
       within(dialog).getByRole('button', { name: text.cancel }),
@@ -317,5 +335,58 @@ export const BoardDesktop: Story = {
     bottomRadius: '20px',
     mainHeight: 46,
   }),
+  globals: { viewport: { value: 'desktop' } },
+};
+
+/**
+ * A body taller than the screen scrolls on its own, between the title and the
+ * buttons, and the dialog keeps 24 px of the veil above it.
+ */
+function longBodyStory(): Story {
+  return {
+    ...demoStory(true, 30),
+    parameters: { layout: 'fullscreen', controls: { disable: true } },
+    play: async ({ context }) => {
+      const text = sampleFor(samples, context);
+      const dialog = await screen.findByRole('dialog', { name: text.title });
+      const box = dialog.parentElement as HTMLElement;
+      const veil = box.parentElement as HTMLElement;
+      const body = dialog.children[1] as HTMLElement;
+      const main = within(dialog).getByRole('button', { name: text.confirm });
+      const title = within(dialog).getByRole('heading', { name: text.title });
+
+      await waitFor(
+        () =>
+          expect(
+            box.getBoundingClientRect().top - veil.getBoundingClientRect().top,
+          ).toBeGreaterThanOrEqual(24),
+        { timeout: 2000 },
+      );
+      await expect(body.scrollHeight).toBeGreaterThan(body.clientHeight);
+
+      const boxRect = box.getBoundingClientRect();
+      await expect(title.getBoundingClientRect().top).toBeGreaterThan(
+        boxRect.top,
+      );
+      await expect(main.getBoundingClientRect().bottom).toBeLessThan(
+        boxRect.bottom,
+      );
+
+      body.scrollTop = body.scrollHeight;
+      await expect(body.scrollTop).toBeGreaterThan(0);
+      await expect(title.getBoundingClientRect().top).toBeGreaterThan(
+        boxRect.top,
+      );
+    },
+  };
+}
+
+export const LongBodyPhone: Story = {
+  ...longBodyStory(),
+  globals: { viewport: { value: 'phone' } },
+};
+
+export const LongBodyDesktop: Story = {
+  ...longBodyStory(),
   globals: { viewport: { value: 'desktop' } },
 };

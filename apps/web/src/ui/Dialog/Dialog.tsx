@@ -13,6 +13,11 @@ import { IconButton } from '../IconButton/IconButton';
  * the bottom and fills the width, and desk: turns it into a box 560 wide in
  * the middle of the page.
  *
+ * The dialog is never as tall as the screen: the veil keeps 24 px free above
+ * it. When the body is taller than the room left, only the body scrolls, and
+ * the title and the buttons stay in place. The body takes the keyboard focus,
+ * so a person without a mouse can scroll it with the arrow keys.
+ *
  * The veil fades and the box fades while it rises 16 px, both at the slow
  * duration, and they leave together one step faster.
  *
@@ -26,12 +31,12 @@ import { IconButton } from '../IconButton/IconButton';
  */
 const dialogClasses = {
   overlay:
-    'fixed inset-0 flex items-end justify-center bg-paper/80 desk:items-center desk:p-6 transition-opacity duration-slow ease-enter entering:opacity-0 exiting:opacity-0 exiting:duration-base exiting:ease-leave',
-  box: 'w-full pt-5 px-4 pb-4 rounded-t-dialog border-t border-ink bg-paper desk:max-w-140 desk:p-7 desk:rounded-dialog desk:border transition duration-slow ease-enter entering:opacity-0 motion-safe:entering:translate-y-4 exiting:opacity-0 exiting:duration-base exiting:ease-leave',
-  dialog: 'flex flex-col gap-4 outline-none',
+    'fixed inset-0 flex items-end justify-center pt-6 bg-paper/80 desk:items-center desk:p-6 transition-opacity duration-slow ease-enter entering:opacity-0 exiting:opacity-0 exiting:duration-base exiting:ease-leave',
+  box: 'flex flex-col w-full max-h-full pt-5 px-4 pb-4 rounded-t-dialog border-t border-ink bg-paper desk:max-w-140 desk:p-7 desk:rounded-dialog desk:border transition duration-slow ease-enter entering:opacity-0 motion-safe:entering:translate-y-4 exiting:opacity-0 exiting:duration-base exiting:ease-leave',
+  dialog: 'flex min-h-0 flex-col gap-4 outline-none',
   header: 'flex items-start justify-between gap-4',
   close: 'shrink-0',
-  body: 'text-field text-grey',
+  body: 'min-h-0 overflow-y-auto rounded-focus text-field text-grey outline-ink outline-offset-2 focus-visible:outline-2',
   actions: 'flex flex-col-reverse gap-2.5 desk:flex-row desk:justify-end',
 };
 
@@ -95,7 +100,9 @@ export function Dialog({
               <IconButton icon="close" label={closeLabel} onPress={close} />
             </div>
           </div>
-          <div className={dialogClasses.body}>{children}</div>
+          <div tabIndex={0} className={dialogClasses.body}>
+            {children}
+          </div>
           <div className={dialogClasses.actions}>
             <Button variant="plain" onPress={close}>
               {cancelLabel}
