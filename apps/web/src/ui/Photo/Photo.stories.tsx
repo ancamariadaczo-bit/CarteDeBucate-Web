@@ -1,6 +1,7 @@
-import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, waitFor } from 'storybook/test';
 import { Photo } from '..';
+import { sampleFor } from '../storySamples';
 import samplePhoto from './sample-photo.jpg';
 
 /**
@@ -33,10 +34,6 @@ const samples = {
 
 type Sample = (typeof samples)['ro-RO'];
 
-function sampleFor({ globals }: StoryContext) {
-  return globals.locale === 'en-US' ? samples['en-US'] : samples['ro-RO'];
-}
-
 /**
  * An image address that can never load, so the browser reports an error
  * without going to the network.
@@ -65,8 +62,8 @@ const meta = {
   render: (args, context) => (
     <Photo
       {...args}
-      alt={sampleFor(context).alt}
-      fallback={<DrawingStandIn text={sampleFor(context)} />}
+      alt={sampleFor(samples, context).alt}
+      fallback={<DrawingStandIn text={sampleFor(samples, context)} />}
     />
   ),
 } satisfies Meta<typeof Photo>;
@@ -154,7 +151,7 @@ const board: Story = {
   args: WithPhoto.args,
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   render: (_args, context) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     return (
       <div className="flex flex-col items-start gap-11 p-6 desk:flex-row">
         <div className="w-97.5">
