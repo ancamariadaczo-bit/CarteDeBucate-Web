@@ -38,15 +38,32 @@ export interface FileDropZoneProps {
   /** Takes the place of the hint and turns the edge red while set. */
   errorMessage?: string;
   /**
-   * Exact types such as image/jpeg. A dropped file of another type is
-   * refused, and the picker offers only these. The screen still checks what
-   * it receives, and so does the backend.
+   * The types the screen takes, either exact, such as image/jpeg, or a whole
+   * family, such as image/*. A dropped file of another type is refused, and
+   * the picker offers only these. The screen still checks what it receives,
+   * and so does the backend.
    */
   acceptedFileTypes: readonly string[];
   allowsMultiple?: boolean;
   /** Called with the dropped or chosen files; at most one without allowsMultiple. */
   onSelect: (files: File[]) => void;
   isDisabled?: boolean;
+}
+
+function isFamily(accepted: string) {
+  return accepted.endsWith('/*');
+}
+
+/**
+ * While a file is held over the zone, the browser lets React Aria ask only
+ * whether one exact type is there, never list them. So a zone that takes a
+ * family such as image/* lights up for any file, and the type is checked
+ * when the file is dropped.
+ */
+function matchesType(accepted: string, type: string) {
+  return isFamily(accepted)
+    ? type.startsWith(accepted.slice(0, -1))
+    : type === accepted;
 }
 
 /**
@@ -67,7 +84,10 @@ export function FileDropZone({
   const hasMistake = errorMessage !== undefined;
 
   function isAccepted(item: DropItem): item is FileDropItem {
-    return isFileDropItem(item) && acceptedFileTypes.includes(item.type);
+    return (
+      isFileDropItem(item) &&
+      acceptedFileTypes.some((accepted) => matchesType(accepted, item.type))
+    );
   }
 
   function receiveDrop(items: DropItem[]) {
@@ -83,7 +103,11 @@ export function FileDropZone({
     <DropZone
       isDisabled={isDisabled}
       getDropOperation={(types) =>
-        acceptedFileTypes.some((type) => types.has(type)) ? 'copy' : 'cancel'
+        acceptedFileTypes.some(
+          (accepted) => isFamily(accepted) || types.has(accepted),
+        )
+          ? 'copy'
+          : 'cancel'
       }
       aria-label={label}
       onDrop={(event) => {

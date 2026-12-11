@@ -211,6 +211,17 @@ export const OtherTypeRefused: Story = {
   },
 };
 
+/** A family such as image/* takes any photo type and still refuses the rest. */
+export const FamilyOfTypes: Story = {
+  args: { acceptedFileTypes: ['image/*'], allowsMultiple: true },
+  play: async ({ args, canvasElement, context }) => {
+    const zone = zoneOf(canvasElement, sampleFor(samples, context).label);
+    const gif = photo('clatite.gif', 'image/gif');
+    dragOnto(zone, [gif, photo('reteta.pdf', 'application/pdf')], 'drop');
+    await waitFor(() => expect(args.onSelect).toHaveBeenCalledWith([gif]));
+  },
+};
+
 /** The picker cannot be opened from a test, so the photo is put into its input. */
 export const FileChosen: Story = {
   play: async ({ args, canvasElement }) => {
