@@ -133,6 +133,8 @@ These are not theme values, so they survive the wipe.
 | `border border-ink` | 1 px #111111 | Structure line: top bar, section tops, control edges |
 | `border-b border-line` | 1 px #DEDEDE | Row line |
 | `border-0 border-t` | 1 px on top only | Divider: a line drawn on its top edge, with border-ink or border-line |
+| `border-b-3 -mb-px` | 3 px line on the bottom edge, pulled 1 px down | Chosen tab: its line covers the 1 px row line below it |
+| `overflow-x-auto overflow-y-hidden` | scrolls sideways only | Row of tabs on a phone, when the names do not fit |
 | `border-2 border-ink` | 2 px #111111 | Field in use |
 | `border-2 border-red` | 2 px #B3261E | Field with a mistake |
 | `focus-visible:outline-2 outline-offset-2 outline-ink` | 2 px #111111, 2 px gap of paper | Focus ring |
