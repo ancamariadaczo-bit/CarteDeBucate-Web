@@ -136,6 +136,7 @@ Work items are in Plane, project CDB. Frontend items carry the label `FE`. They 
 - When the pull request is ready for review, move the work item to In Review. When it is merged, move it to Done.
 - When the pull request is ready for review, link it on the work item in two places: in the Links section, with the title `PR #N CDB-n Short name`, and as a line at the top of the description, `Pull request: <link>`. Plane on the free plan has no GitHub integration, so nothing links it for you.
 - An agent merges a pull request only when a person tells it to merge that pull request. Never enable auto-merge.
+- A pull request can merge once its required check is green and it has no conflict with `main`. It does not need to be up to date with `main`: merge `origin/main` into it only to resolve a conflict. After the merge, watch the Checks run on `main`, and when it fails, fix `main` at once with a small pull request. A green pull request can still break `main` together with another change. So the web app, once it is hosted, deploys only from a `main` whose checks passed, never from a host's own build of every push.
 - Do not change code outside the scope of the work item. Report what you noticed instead.
 
 ## Pushing and shipping
