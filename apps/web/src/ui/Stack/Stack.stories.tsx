@@ -1,6 +1,7 @@
-import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 import { Stack, type StackProps } from '..';
+import { sampleFor } from '../storySamples';
 
 /**
  * Sample words for the stories only. The app takes its words from the
@@ -29,10 +30,6 @@ const samples = {
 };
 
 type Sample = (typeof samples)['ro-RO'];
-
-function sampleFor({ globals }: StoryContext) {
-  return globals.locale === 'en-US' ? samples['en-US'] : samples['ro-RO'];
-}
 
 const everyGap: StackProps['gap'][] = [1, 2, 3, 4, 6, 8, 11, 14];
 
@@ -89,7 +86,7 @@ const meta = {
   parameters: { layout: 'padded' },
   render: (args, context) => (
     <div data-gap={args.gap} className="max-w-97.5">
-      <Lines gap={args.gap} text={sampleFor(context)} />
+      <Lines gap={args.gap} text={sampleFor(samples, context)} />
     </div>
   ),
   play: ({ canvasElement }) => expectGapsMatch(canvasElement),
@@ -128,7 +125,7 @@ function Board({ title, text }: { title: string; text: Sample }) {
 export const AllGaps: Story = {
   parameters: { layout: 'fullscreen' },
   render: (_args, context) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     return (
       <div className="flex items-start gap-11 p-6">
         <div className="w-97.5">
