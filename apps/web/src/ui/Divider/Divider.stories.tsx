@@ -1,6 +1,7 @@
-import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 import { Divider, type DividerProps } from '..';
+import { sampleFor } from '../storySamples';
 
 const meta = {
   title: 'Blocks/Divider',
@@ -44,10 +45,6 @@ const samples: Record<'ro-RO' | 'en-US', Sample> = {
   },
 };
 
-function sampleFor({ globals }: StoryContext) {
-  return globals.locale === 'en-US' ? samples['en-US'] : samples['ro-RO'];
-}
-
 /**
  * The browser reports a line's colour as rgb numbers, so these are the ink
  * colour #111111 and the line colour #DEDEDE from the design tokens, written
@@ -84,8 +81,8 @@ export const Structure: Story = {
   render: (args, context) => (
     <Lines
       kind={args.kind}
-      above={sampleFor(context).section}
-      below={sampleFor(context).rows[0]}
+      above={sampleFor(samples, context).section}
+      below={sampleFor(samples, context).rows[0]}
     />
   ),
   play: ({ canvasElement }) => expectOneLine(canvasElement, inkInBrowser),
@@ -96,8 +93,8 @@ export const Row: Story = {
   render: (args, context) => (
     <Lines
       kind={args.kind}
-      above={sampleFor(context).rows[0]}
-      below={sampleFor(context).rows[1]}
+      above={sampleFor(samples, context).rows[0]}
+      below={sampleFor(samples, context).rows[1]}
     />
   ),
   play: ({ canvasElement }) => expectOneLine(canvasElement, lineInBrowser),
@@ -125,7 +122,7 @@ export const AllKinds: Story = {
   args: { kind: 'structure' },
   parameters: { layout: 'fullscreen' },
   render: (_args, context) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     return (
       <div className="flex items-start gap-11 p-6">
         <div className="w-97.5">

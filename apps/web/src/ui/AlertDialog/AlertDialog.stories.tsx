@@ -1,7 +1,8 @@
-import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
 import { AlertDialog, Button, type AlertDialogProps } from '..';
+import { sampleFor } from '../storySamples';
 
 type Sample = {
   trigger: string;
@@ -61,10 +62,6 @@ const samples: Record<Question, Record<'ro-RO' | 'en-US', Sample>> = {
     },
   },
 };
-
-function sampleFor(question: Question, { globals }: StoryContext) {
-  return samples[question][globals.locale === 'en-US' ? 'en-US' : 'ro-RO'];
-}
 
 /**
  * Colours as the browser reports them, for the look checks below. The veil is
@@ -145,7 +142,7 @@ function demoStory(question: Question, startsOpen = true): Story {
         onOpenChange={args.onOpenChange}
         isConfirmPending={args.isConfirmPending}
         isDanger={args.isDanger}
-        text={sampleFor(question, context)}
+        text={sampleFor(samples[question], context)}
         startsOpen={startsOpen}
       />
     ),
@@ -156,7 +153,7 @@ export const DangerousConfirm: Story = {
   ...demoStory('delete'),
   args: { isDanger: true },
   play: async ({ context }) => {
-    const text = sampleFor('delete', context);
+    const text = sampleFor(samples.delete, context);
     const dialog = await screen.findByRole('alertdialog', { name: text.title });
     await expect(dialog).toHaveAccessibleDescription(text.sentence);
     await expect(
@@ -179,7 +176,7 @@ export const DangerousConfirm: Story = {
 export const MainConfirm: Story = {
   ...demoStory('fetchAgain'),
   play: async ({ context }) => {
-    const text = sampleFor('fetchAgain', context);
+    const text = sampleFor(samples.fetchAgain, context);
     const dialog = await screen.findByRole('alertdialog');
     const confirm = within(dialog).getByRole('button', { name: text.confirm });
     await expect(getComputedStyle(confirm).backgroundColor).toBe(colours.ink);
@@ -191,7 +188,7 @@ export const ConfirmKeepsItOpen: Story = {
   name: 'Test: confirm keeps it open',
   ...demoStory('fetchAgain'),
   play: async ({ args, context }) => {
-    const text = sampleFor('fetchAgain', context);
+    const text = sampleFor(samples.fetchAgain, context);
     const dialog = await screen.findByRole('alertdialog');
 
     await userEvent.click(
@@ -206,7 +203,7 @@ export const WaitingAfterConfirm: Story = {
   ...demoStory('delete'),
   args: { isDanger: true, isConfirmPending: true },
   play: async ({ context }) => {
-    const text = sampleFor('delete', context);
+    const text = sampleFor(samples.delete, context);
     const dialog = await screen.findByRole('alertdialog');
     const confirm = within(dialog).getByRole('button', { name: text.confirm });
     await expect(
@@ -229,7 +226,7 @@ export const NoPressesWhileWaiting: Story = {
   ...demoStory('delete'),
   args: { isDanger: true, isConfirmPending: true },
   play: async ({ args, context }) => {
-    const text = sampleFor('delete', context);
+    const text = sampleFor(samples.delete, context);
     const dialog = await screen.findByRole('alertdialog');
 
     const confirm = within(dialog).getByRole('button', { name: text.confirm });
@@ -251,7 +248,7 @@ export const OpensAndCancels: Story = {
   ...demoStory('delete', false),
   args: { isDanger: true },
   play: async ({ args, context }) => {
-    const text = sampleFor('delete', context);
+    const text = sampleFor(samples.delete, context);
     const trigger = screen.getByRole('button', { name: text.trigger });
 
     await userEvent.click(trigger);
@@ -277,7 +274,7 @@ export const OpensAndCancels: Story = {
 export const OpensMainQuestion: Story = {
   ...demoStory('fetchAgain', false),
   play: async ({ context }) => {
-    const text = sampleFor('fetchAgain', context);
+    const text = sampleFor(samples.fetchAgain, context);
     const trigger = screen.getByRole('button', { name: text.trigger });
     await expect(getComputedStyle(trigger).backgroundColor).toBe(colours.ink);
   },
@@ -293,7 +290,7 @@ function boardStory(boxWidth: number): Story {
     args: { isDanger: true },
     parameters: { layout: 'fullscreen', controls: { disable: true } },
     play: async ({ context }) => {
-      const text = sampleFor('delete', context);
+      const text = sampleFor(samples.delete, context);
       const dialog = await screen.findByRole('alertdialog', {
         name: text.title,
       });
