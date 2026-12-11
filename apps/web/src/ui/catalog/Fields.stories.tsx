@@ -4,6 +4,8 @@ import {
   type StoryObj,
 } from '@storybook/react-vite';
 import * as fileDropZoneStories from '../FileDropZone/FileDropZone.stories';
+import * as fileRowStories from '../FileRow/FileRow.stories';
+import * as searchFieldStories from '../SearchField/SearchField.stories';
 import * as textAreaStories from '../TextArea/TextArea.stories';
 import * as textFieldStories from '../TextField/TextField.stories';
 import {
@@ -25,11 +27,16 @@ export default meta;
 export const Fields: StoryObj<typeof meta> = {
   render: (_args, { globals }) => {
     const { locale, options } = catalogLocale(globals);
+    const { BoardDesktop: FileRow } = composeStories(fileRowStories, options);
     const { BoardDesktop: TextField } = composeStories(
       textFieldStories,
       options,
     );
     const { BoardDesktop: TextArea } = composeStories(textAreaStories, options);
+    const { BoardDesktop: SearchField } = composeStories(
+      searchFieldStories,
+      options,
+    );
     const { BoardDesktop: FileDropZone } = composeStories(
       fileDropZoneStories,
       options,
@@ -42,8 +49,14 @@ export const Fields: StoryObj<typeof meta> = {
         <CatalogSection name="TextArea">
           <TextArea />
         </CatalogSection>
+        <CatalogSection name="SearchField">
+          <SearchField />
+        </CatalogSection>
         <CatalogSection name="FileDropZone">
           <FileDropZone />
+        </CatalogSection>
+        <CatalogSection name="FileRow">
+          <FileRow />
         </CatalogSection>
       </CatalogPage>
     );
