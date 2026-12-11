@@ -3,6 +3,7 @@ import {
   type Meta,
   type StoryObj,
 } from '@storybook/react-vite';
+import * as searchFieldStories from '../SearchField/SearchField.stories';
 import * as textAreaStories from '../TextArea/TextArea.stories';
 import * as textFieldStories from '../TextField/TextField.stories';
 import {
@@ -29,6 +30,10 @@ export const Fields: StoryObj<typeof meta> = {
       options,
     );
     const { BoardDesktop: TextArea } = composeStories(textAreaStories, options);
+    const { BoardDesktop: SearchField } = composeStories(
+      searchFieldStories,
+      options,
+    );
     return (
       <CatalogPage title={title} locale={locale}>
         <CatalogSection name="TextField">
@@ -36,6 +41,9 @@ export const Fields: StoryObj<typeof meta> = {
         </CatalogSection>
         <CatalogSection name="TextArea">
           <TextArea />
+        </CatalogSection>
+        <CatalogSection name="SearchField">
+          <SearchField />
         </CatalogSection>
       </CatalogPage>
     );
