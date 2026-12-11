@@ -4,6 +4,7 @@ import {
   type StoryObj,
 } from '@storybook/react-vite';
 import * as fileRowStories from '../FileRow/FileRow.stories';
+import * as numberFieldStories from '../NumberField/NumberField.stories';
 import * as searchFieldStories from '../SearchField/SearchField.stories';
 import * as textAreaStories from '../TextArea/TextArea.stories';
 import * as textFieldStories from '../TextField/TextField.stories';
@@ -36,6 +37,10 @@ export const Fields: StoryObj<typeof meta> = {
       searchFieldStories,
       options,
     );
+    const { BoardDesktop: NumberField } = composeStories(
+      numberFieldStories,
+      options,
+    );
     return (
       <CatalogPage title={title} locale={locale}>
         <CatalogSection name="TextField">
@@ -46,6 +51,9 @@ export const Fields: StoryObj<typeof meta> = {
         </CatalogSection>
         <CatalogSection name="SearchField">
           <SearchField />
+        </CatalogSection>
+        <CatalogSection name="NumberField">
+          <NumberField />
         </CatalogSection>
         <CatalogSection name="FileRow">
           <FileRow />

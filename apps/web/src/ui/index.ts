@@ -17,6 +17,7 @@ export {
   LoadingShapes,
   type LoadingShapesProps,
 } from './LoadingShapes/LoadingShapes';
+export { NumberField, type NumberFieldProps } from './NumberField/NumberField';
 export { PageFrame, type PageFrameProps } from './PageFrame/PageFrame';
 export { Photo, type PhotoProps } from './Photo/Photo';
 export {
