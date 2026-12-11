@@ -6,6 +6,7 @@ import {
 import * as checkboxStories from '../Checkbox/Checkbox.stories';
 import * as switchStories from '../Switch/Switch.stories';
 import * as tabsStories from '../Tabs/Tabs.stories';
+import * as toggleGroupStories from '../ToggleGroup/ToggleGroup.stories';
 import {
   CatalogPage,
   CatalogSection,
@@ -28,6 +29,10 @@ export const Choices: StoryObj<typeof meta> = {
     const { BoardDesktop: Checkbox } = composeStories(checkboxStories, options);
     const { BoardDesktop: Switch } = composeStories(switchStories, options);
     const { BoardDesktop: Tabs } = composeStories(tabsStories, options);
+    const { BoardDesktop: ToggleGroup } = composeStories(
+      toggleGroupStories,
+      options,
+    );
     return (
       <CatalogPage title={title} locale={locale}>
         <CatalogSection name="Checkbox">
@@ -38,6 +43,9 @@ export const Choices: StoryObj<typeof meta> = {
         </CatalogSection>
         <CatalogSection name="Tabs">
           <Tabs />
+        </CatalogSection>
+        <CatalogSection name="ToggleGroup">
+          <ToggleGroup />
         </CatalogSection>
       </CatalogPage>
     );
