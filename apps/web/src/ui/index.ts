@@ -9,6 +9,10 @@ export { Checkbox, type CheckboxProps } from './Checkbox/Checkbox';
 export { ComboBox, type ComboBoxProps } from './ComboBox/ComboBox';
 export { Dialog, type DialogProps } from './Dialog/Dialog';
 export { Divider, type DividerProps } from './Divider/Divider';
+export {
+  FileDropZone,
+  type FileDropZoneProps,
+} from './FileDropZone/FileDropZone';
 export { FileRow, type FileRowProps } from './FileRow/FileRow';
 export { Form, type FormProps } from './Form/Form';
 export { Heading, type HeadingProps } from './Heading/Heading';
@@ -26,6 +30,11 @@ export {
   ProblemMessage,
   type ProblemMessageProps,
 } from './ProblemMessage/ProblemMessage';
+export {
+  ReorderableList,
+  type ReorderableItem,
+  type ReorderableListProps,
+} from './ReorderableList/ReorderableList';
 export { Row, type RowProps } from './Row/Row';
 export { SearchField, type SearchFieldProps } from './SearchField/SearchField';
 export { Select, type SelectProps } from './Select/Select';

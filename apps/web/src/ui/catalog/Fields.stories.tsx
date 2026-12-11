@@ -4,9 +4,11 @@ import {
   type StoryObj,
 } from '@storybook/react-vite';
 import * as comboBoxStories from '../ComboBox/ComboBox.stories';
+import * as fileDropZoneStories from '../FileDropZone/FileDropZone.stories';
 import * as fileRowStories from '../FileRow/FileRow.stories';
 import * as formStories from '../Form/Form.stories';
 import * as numberFieldStories from '../NumberField/NumberField.stories';
+import * as reorderableListStories from '../ReorderableList/ReorderableList.stories';
 import * as searchFieldStories from '../SearchField/SearchField.stories';
 import * as textAreaStories from '../TextArea/TextArea.stories';
 import * as textFieldStories from '../TextField/TextField.stories';
@@ -40,8 +42,16 @@ export const Fields: StoryObj<typeof meta> = {
       options,
     );
     const { BoardDesktop: ComboBox } = composeStories(comboBoxStories, options);
+    const { BoardDesktop: ReorderableList } = composeStories(
+      reorderableListStories,
+      options,
+    );
     const { BoardDesktop: NumberField } = composeStories(
       numberFieldStories,
+      options,
+    );
+    const { BoardDesktop: FileDropZone } = composeStories(
+      fileDropZoneStories,
       options,
     );
     const { BoardDesktop: Form } = composeStories(formStories, options);
@@ -62,8 +72,14 @@ export const Fields: StoryObj<typeof meta> = {
         <CatalogSection name="NumberField">
           <NumberField />
         </CatalogSection>
+        <CatalogSection name="FileDropZone">
+          <FileDropZone />
+        </CatalogSection>
         <CatalogSection name="FileRow">
           <FileRow />
+        </CatalogSection>
+        <CatalogSection name="ReorderableList">
+          <ReorderableList />
         </CatalogSection>
         <CatalogSection name="Form">
           <Form />
