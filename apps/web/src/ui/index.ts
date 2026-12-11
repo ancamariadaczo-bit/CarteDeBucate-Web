@@ -27,6 +27,7 @@ export {
 } from './ProblemMessage/ProblemMessage';
 export { Row, type RowProps } from './Row/Row';
 export { SearchField, type SearchFieldProps } from './SearchField/SearchField';
+export { Select, type SelectProps } from './Select/Select';
 export { Stack, type StackProps } from './Stack/Stack';
 export { StatusLabel, type StatusLabelProps } from './StatusLabel/StatusLabel';
 export { Switch, type SwitchProps } from './Switch/Switch';
