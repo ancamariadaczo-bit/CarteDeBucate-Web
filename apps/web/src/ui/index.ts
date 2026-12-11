@@ -17,6 +17,7 @@ export {
   type LoadingShapesProps,
 } from './LoadingShapes/LoadingShapes';
 export { PageFrame, type PageFrameProps } from './PageFrame/PageFrame';
+export { Photo, type PhotoProps } from './Photo/Photo';
 export {
   ProblemMessage,
   type ProblemMessageProps,
