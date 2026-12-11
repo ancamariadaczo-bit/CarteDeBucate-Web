@@ -1,34 +1,37 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+import { sampleFor } from '../storySamples';
 import { NumberField, type NumberFieldProps } from './NumberField';
+
+type Words = {
+  servings: string;
+  fewer: string;
+  more: string;
+  help: string;
+};
 
 /**
  * Sample text for Storybook only; the app passes its own translated text.
  * Romanian comes first and uses ă â î ș ț, so we can see the letters and how
  * the help line wraps.
  */
-const samples = {
-  servings: { ro: 'Porții', en: 'Servings' },
-  fewer: { ro: 'Mai puține', en: 'Fewer' },
-  more: { ro: 'Mai multe', en: 'More' },
-  help: {
-    ro: 'Cantitățile ingredientelor se schimbă odată cu numărul de porții.',
-    en: 'The ingredient amounts change with the number of servings.',
+const samples: Record<'ro-RO' | 'en-US', Words> = {
+  'ro-RO': {
+    servings: 'Porții',
+    fewer: 'Mai puține',
+    more: 'Mai multe',
+    help: 'Cantitățile ingredientelor se schimbă odată cu numărul de porții.',
+  },
+  'en-US': {
+    servings: 'Servings',
+    fewer: 'Fewer',
+    more: 'More',
+    help: 'The ingredient amounts change with the number of servings.',
   },
 };
 
-type Sample = keyof typeof samples;
-
-type Locale = 'ro' | 'en';
-
-function localeOf(globalLocale: unknown): Locale {
-  return globalLocale === 'en-US' ? 'en' : 'ro';
-}
-
-function sample(name: Sample, locale: Locale) {
-  return samples[name][locale];
-}
+const romanian = samples['ro-RO'];
 
 /** Colours and sizes as the browser reports them, for the look checks below. */
 const looks = {
@@ -40,27 +43,21 @@ const looks = {
 type StepperProps = Omit<
   NumberFieldProps,
   'label' | 'decrementLabel' | 'incrementLabel' | 'description'
-> & { locale: Locale; withHelp?: boolean };
+> & { words: Words; withHelp?: boolean };
 
 /**
  * The block only shows the value it is given, as a screen would, so the
  * stories keep it in state to let the buttons and typing change it.
  */
-function Stepper({
-  locale,
-  withHelp,
-  value,
-  onChange,
-  ...props
-}: StepperProps) {
+function Stepper({ words, withHelp, value, onChange, ...props }: StepperProps) {
   const [current, setCurrent] = useState(value);
   return (
     <NumberField
       {...props}
-      label={sample('servings', locale)}
-      decrementLabel={sample('fewer', locale)}
-      incrementLabel={sample('more', locale)}
-      description={withHelp ? sample('help', locale) : undefined}
+      label={words.servings}
+      decrementLabel={words.fewer}
+      incrementLabel={words.more}
+      description={withHelp ? words.help : undefined}
       value={current}
       onChange={(next) => {
         setCurrent(next);
@@ -75,9 +72,9 @@ const meta = {
   title: 'Blocks/NumberField',
   component: NumberField,
   args: {
-    label: samples.servings.ro,
-    decrementLabel: samples.fewer.ro,
-    incrementLabel: samples.more.ro,
+    label: romanian.servings,
+    decrementLabel: romanian.fewer,
+    incrementLabel: romanian.more,
     value: 4,
     minValue: 1,
     maxValue: 20,
@@ -85,7 +82,7 @@ const meta = {
   },
   render: (
     { value, minValue, maxValue, step, onChange, description },
-    { globals },
+    context,
   ) => (
     <Stepper
       value={value}
@@ -94,7 +91,7 @@ const meta = {
       step={step}
       onChange={onChange}
       withHelp={description !== undefined}
-      locale={localeOf(globals.locale)}
+      words={sampleFor(samples, context)}
     />
   ),
   tags: ['!dev'],
@@ -109,10 +106,10 @@ function parts(canvasElement: HTMLElement) {
   return {
     value: canvas.getByRole('textbox'),
     minus: canvas.getByRole('button', {
-      name: `${samples.fewer.ro} ${samples.servings.ro}`,
+      name: `${romanian.fewer} ${romanian.servings}`,
     }),
     plus: canvas.getByRole('button', {
-      name: `${samples.more.ro} ${samples.servings.ro}`,
+      name: `${romanian.more} ${romanian.servings}`,
     }),
   };
 }
@@ -136,7 +133,7 @@ export const Rest: Story = {
 };
 
 export const WithHelp: Story = {
-  args: { description: samples.help.ro },
+  args: { description: romanian.help },
 };
 
 /** At the smallest value the minus button turns off. */
@@ -200,11 +197,11 @@ const boardClasses = {
 
 /** Every state side by side, for the picture check. */
 const board: Story = {
-  render: (_args, { globals }) => {
+  render: (_args, context) => {
     const limits = {
       minValue: 1,
       maxValue: 20,
-      locale: localeOf(globals.locale),
+      words: sampleFor(samples, context),
     };
     return (
       <div className={boardClasses.board}>
