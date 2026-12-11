@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+import { sampleFor } from '../storySamples';
 import { SearchField, type SearchFieldProps } from './SearchField';
 
 /**
@@ -9,21 +10,33 @@ import { SearchField, type SearchFieldProps } from './SearchField';
  * letters and how a long search fits the box.
  */
 const samples = {
-  label: { ro: 'Caută rețete', en: 'Search recipes' },
-  placeholder: { ro: 'Caută o rețetă', en: 'Search for a recipe' },
-  clear: { ro: 'Șterge căutarea', en: 'Clear the search' },
-  text: { ro: 'ciorbă de perișoare', en: 'meatball soup' },
-  longText: {
-    ro: 'sarmale în foi de varză acră cu mămăligă și smântână',
-    en: 'stuffed sour cabbage rolls with polenta and sour cream',
+  'ro-RO': {
+    label: 'Caută rețete',
+    placeholder: 'Caută o rețetă',
+    clear: 'Șterge căutarea',
+    text: 'ciorbă de perișoare',
+    longText: 'sarmale în foi de varză acră cu mămăligă și smântână',
+    empty: 'Gol',
+    withText: 'Cu text',
+    longTextName: 'Text lung',
+    topBar: 'În bara de sus, fără etichetă',
+    tryIt: 'Încearcă: scrie, apasă Tab, Escape sau butonul de ștergere.',
+  },
+  'en-US': {
+    label: 'Search recipes',
+    placeholder: 'Search for a recipe',
+    clear: 'Clear the search',
+    text: 'meatball soup',
+    longText: 'stuffed sour cabbage rolls with polenta and sour cream',
+    empty: 'Empty',
+    withText: 'With text',
+    longTextName: 'Long text',
+    topBar: 'In the top bar, no label',
+    tryIt: 'Try it: type, press Tab, Escape or the clear button.',
   },
 };
 
-type Sample = keyof typeof samples;
-
-function sample(name: Sample, locale: unknown) {
-  return samples[name][locale === 'en-US' ? 'en' : 'ro'];
-}
+const ro = samples['ro-RO'];
 
 /** Colours and sizes as the browser reports them, for the look checks below. */
 const looks = {
@@ -59,9 +72,9 @@ const meta = {
   title: 'Blocks/SearchField',
   component: SearchField,
   args: {
-    label: samples.label.ro,
-    clearLabel: samples.clear.ro,
-    placeholder: samples.placeholder.ro,
+    label: ro.label,
+    clearLabel: ro.clear,
+    placeholder: ro.placeholder,
     onChange: fn(),
     onSubmit: fn(),
   },
@@ -76,26 +89,29 @@ function searchStory({
   startText,
   isLabelHidden,
 }: {
-  startText?: Sample;
+  startText?: 'text' | 'longText';
   isLabelHidden?: boolean;
 }): Story {
   return {
     args: { isLabelHidden },
-    render: (storyArgs, { globals }) => (
-      <Searching
-        {...storyArgs}
-        label={sample('label', globals.locale)}
-        clearLabel={sample('clear', globals.locale)}
-        placeholder={sample('placeholder', globals.locale)}
-        startText={startText && sample(startText, globals.locale)}
-      />
-    ),
+    render: (storyArgs, context) => {
+      const words = sampleFor(samples, context);
+      return (
+        <Searching
+          {...storyArgs}
+          label={words.label}
+          clearLabel={words.clear}
+          placeholder={words.placeholder}
+          startText={startText && words[startText]}
+        />
+      );
+    },
   };
 }
 
 function clearButtonOf(canvasElement: HTMLElement) {
   return within(canvasElement).queryByRole('button', {
-    name: samples.clear.ro,
+    name: ro.clear,
   });
 }
 
@@ -109,7 +125,7 @@ export const Empty: Story = {
   ...searchStory({}),
   play: async ({ canvasElement, args }) => {
     const input = within(canvasElement).getByRole('searchbox', {
-      name: samples.label.ro,
+      name: ro.label,
     });
     const box = boxOf(input);
     await expect(box.getBoundingClientRect().height).toBe(46);
@@ -160,9 +176,9 @@ export const LabelHidden: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
     await expect(
-      canvas.getByRole('searchbox', { name: samples.label.ro }),
+      canvas.getByRole('searchbox', { name: ro.label }),
     ).toBeInTheDocument();
-    await expect(canvas.queryByText(samples.label.ro)).toBeNull();
+    await expect(canvas.queryByText(ro.label)).toBeNull();
   },
 };
 
@@ -212,28 +228,9 @@ export const EnterSubmits: Story = {
     const input = within(canvasElement).getByRole('searchbox');
     await userEvent.click(input);
     await userEvent.keyboard('{Enter}');
-    await expect(args.onSubmit).toHaveBeenCalledWith(samples.text.ro);
+    await expect(args.onSubmit).toHaveBeenCalledWith(ro.text);
   },
 };
-
-/** The names of the board's rows, in both languages. */
-const boardNames = {
-  empty: { ro: 'Gol', en: 'Empty' },
-  withText: { ro: 'Cu text', en: 'With text' },
-  longText: { ro: 'Text lung', en: 'Long text' },
-  topBar: {
-    ro: 'În bara de sus, fără etichetă',
-    en: 'In the top bar, no label',
-  },
-  tryIt: {
-    ro: 'Încearcă: scrie, apasă Tab, Escape sau butonul de ștergere.',
-    en: 'Try it: type, press Tab, Escape or the clear button.',
-  },
-};
-
-function boardName(name: keyof typeof boardNames, locale: unknown) {
-  return boardNames[name][locale === 'en-US' ? 'en' : 'ro'];
-}
 
 const boardClasses = {
   board: 'grid gap-8 p-4 desk:grid-cols-2 desk:p-8',
@@ -243,27 +240,29 @@ const boardClasses = {
 
 /** Every state side by side, for the picture check. */
 const board: Story = {
-  render: (_args, { globals }) => {
-    const say = (name: Sample) => sample(name, globals.locale);
+  render: (_args, context) => {
+    const words = sampleFor(samples, context);
     const field = {
-      label: say('label'),
-      clearLabel: say('clear'),
-      placeholder: say('placeholder'),
+      label: words.label,
+      clearLabel: words.clear,
+      placeholder: words.placeholder,
     };
     const cells = [
-      { name: 'empty', startText: undefined, isLabelHidden: false },
-      { name: 'withText', startText: say('text'), isLabelHidden: false },
-      { name: 'longText', startText: say('longText'), isLabelHidden: false },
-      { name: 'topBar', startText: say('text'), isLabelHidden: true },
-      { name: 'tryIt', startText: undefined, isLabelHidden: false },
-    ] as const;
+      { name: words.empty, startText: undefined, isLabelHidden: false },
+      { name: words.withText, startText: words.text, isLabelHidden: false },
+      {
+        name: words.longTextName,
+        startText: words.longText,
+        isLabelHidden: false,
+      },
+      { name: words.topBar, startText: words.text, isLabelHidden: true },
+      { name: words.tryIt, startText: undefined, isLabelHidden: false },
+    ];
     return (
       <div className={boardClasses.board}>
         {cells.map((cell) => (
           <div key={cell.name} className={boardClasses.cell}>
-            <span className={boardClasses.name}>
-              {boardName(cell.name, globals.locale)}
-            </span>
+            <span className={boardClasses.name}>{cell.name}</span>
             <Searching
               {...field}
               startText={cell.startText}
