@@ -1,6 +1,7 @@
-import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { ProblemMessage } from '..';
+import { sampleFor } from '../storySamples';
 
 type Sample = {
   problem: string;
@@ -28,10 +29,6 @@ const samples: Record<'ro-RO' | 'en-US', Sample> = {
   },
 };
 
-function sampleFor({ globals }: StoryContext) {
-  return globals.locale === 'en-US' ? samples['en-US'] : samples['ro-RO'];
-}
-
 /**
  * The browser reports colours as rgb numbers, so this is the red #B3261E from
  * the design tokens, written the way the browser gives it back.
@@ -56,8 +53,8 @@ type Story = StoryObj<typeof meta>;
 export const WithAction: Story = {
   args: { onAction: fn() },
   render: (args, context) => (
-    <ProblemMessage {...args} actionLabel={sampleFor(context).action}>
-      {sampleFor(context).problem}
+    <ProblemMessage {...args} actionLabel={sampleFor(samples, context).action}>
+      {sampleFor(samples, context).problem}
     </ProblemMessage>
   ),
   play: async ({ args, canvasElement, context }) => {
@@ -68,7 +65,7 @@ export const WithAction: Story = {
     await expect(style.borderTopLeftRadius).toBe('14px');
 
     const action = within(message).getByRole('button', {
-      name: sampleFor(context).action,
+      name: sampleFor(samples, context).action,
     });
     await userEvent.click(action);
     await expect(args.onAction).toHaveBeenCalledOnce();
@@ -119,7 +116,9 @@ export const Focused: Story = {
 
 export const MessageOnly: Story = {
   render: (args, context) => (
-    <ProblemMessage {...args}>{sampleFor(context).problem}</ProblemMessage>
+    <ProblemMessage {...args}>
+      {sampleFor(samples, context).problem}
+    </ProblemMessage>
   ),
   play: async ({ canvasElement }) => {
     const message = within(canvasElement).getByRole('alert');
@@ -131,8 +130,8 @@ export const MessageOnly: Story = {
 export const LongText: Story = {
   args: { onAction: fn() },
   render: (args, context) => (
-    <ProblemMessage {...args} actionLabel={sampleFor(context).action}>
-      {sampleFor(context).longProblem}
+    <ProblemMessage {...args} actionLabel={sampleFor(samples, context).action}>
+      {sampleFor(samples, context).longProblem}
     </ProblemMessage>
   ),
 };
@@ -158,7 +157,7 @@ function Board({ text }: { text: Sample }) {
 const board: Story = {
   parameters: { layout: 'fullscreen', controls: { disable: true } },
   render: (_args, context) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     return (
       <div className="p-4">
         <Board text={text} />
