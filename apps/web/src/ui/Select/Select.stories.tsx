@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState, type ReactNode } from 'react';
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
+import { sampleFor } from '../storySamples';
 import { Select, type SelectItem, type SelectProps } from './Select';
 
 /**
@@ -57,10 +58,6 @@ const boardNames = {
   },
 };
 
-function inLocale<T>(values: Record<'ro-RO' | 'en-US', T>, locale: unknown) {
-  return locale === 'en-US' ? values['en-US'] : values['ro-RO'];
-}
-
 /** Colours as the browser reports them, for the look checks below. */
 const colours = {
   ink: 'rgb(17, 17, 17)',
@@ -101,8 +98,8 @@ const meta = {
     onChange: fn(),
   },
   tags: ['!dev'],
-  render: (args, { globals }) => {
-    const sample = inLocale(samples, globals.locale);
+  render: (args, context) => {
+    const sample = sampleFor(samples, context);
     return (
       <LiveSelect {...args} label={sample.label} items={sample.statuses} />
     );
@@ -273,9 +270,9 @@ function BoardCell({ name, children }: { name: string; children: ReactNode }) {
  */
 const board: Story = {
   parameters: { controls: { disable: true } },
-  render: (_args, { globals }) => {
-    const sample = inLocale(samples, globals.locale);
-    const name = inLocale(boardNames, globals.locale);
+  render: (_args, context) => {
+    const sample = sampleFor(samples, context);
+    const name = sampleFor(boardNames, context);
     const common = { label: sample.label, items: sample.statuses };
     return (
       <div className={boardClasses.page}>
