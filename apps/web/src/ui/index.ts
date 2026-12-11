@@ -8,6 +8,10 @@ export { Button, type ButtonProps } from './Button/Button';
 export { Checkbox, type CheckboxProps } from './Checkbox/Checkbox';
 export { Dialog, type DialogProps } from './Dialog/Dialog';
 export { Divider, type DividerProps } from './Divider/Divider';
+export {
+  FileDropZone,
+  type FileDropZoneProps,
+} from './FileDropZone/FileDropZone';
 export { FileRow, type FileRowProps } from './FileRow/FileRow';
 export { Form, type FormProps } from './Form/Form';
 export { Heading, type HeadingProps } from './Heading/Heading';

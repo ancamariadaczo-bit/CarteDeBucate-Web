@@ -3,6 +3,7 @@ import {
   type Meta,
   type StoryObj,
 } from '@storybook/react-vite';
+import * as fileDropZoneStories from '../FileDropZone/FileDropZone.stories';
 import * as fileRowStories from '../FileRow/FileRow.stories';
 import * as formStories from '../Form/Form.stories';
 import * as numberFieldStories from '../NumberField/NumberField.stories';
@@ -47,6 +48,10 @@ export const Fields: StoryObj<typeof meta> = {
       numberFieldStories,
       options,
     );
+    const { BoardDesktop: FileDropZone } = composeStories(
+      fileDropZoneStories,
+      options,
+    );
     const { BoardDesktop: Form } = composeStories(formStories, options);
     return (
       <CatalogPage title={title} locale={locale}>
@@ -61,6 +66,9 @@ export const Fields: StoryObj<typeof meta> = {
         </CatalogSection>
         <CatalogSection name="NumberField">
           <NumberField />
+        </CatalogSection>
+        <CatalogSection name="FileDropZone">
+          <FileDropZone />
         </CatalogSection>
         <CatalogSection name="FileRow">
           <FileRow />
