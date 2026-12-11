@@ -5,6 +5,7 @@ import {
 } from '@storybook/react-vite';
 import * as fileDropZoneStories from '../FileDropZone/FileDropZone.stories';
 import * as fileRowStories from '../FileRow/FileRow.stories';
+import * as numberFieldStories from '../NumberField/NumberField.stories';
 import * as searchFieldStories from '../SearchField/SearchField.stories';
 import * as textAreaStories from '../TextArea/TextArea.stories';
 import * as textFieldStories from '../TextField/TextField.stories';
@@ -37,6 +38,10 @@ export const Fields: StoryObj<typeof meta> = {
       searchFieldStories,
       options,
     );
+    const { BoardDesktop: NumberField } = composeStories(
+      numberFieldStories,
+      options,
+    );
     const { BoardDesktop: FileDropZone } = composeStories(
       fileDropZoneStories,
       options,
@@ -51,6 +56,9 @@ export const Fields: StoryObj<typeof meta> = {
         </CatalogSection>
         <CatalogSection name="SearchField">
           <SearchField />
+        </CatalogSection>
+        <CatalogSection name="NumberField">
+          <NumberField />
         </CatalogSection>
         <CatalogSection name="FileDropZone">
           <FileDropZone />
