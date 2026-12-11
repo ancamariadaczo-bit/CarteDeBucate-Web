@@ -8,15 +8,17 @@ import {
 import { IconButton } from '../IconButton/IconButton';
 
 /**
- * The value has no edge at rest. Its box keeps a fixed size, so the 2 px edge
- * that shows while someone types draws inside it and nothing moves.
+ * The value has no edge at rest. Under the pointer it gets the light fill of
+ * a button, so people see they can click it and type. Its box keeps a fixed
+ * size, so the 2 px edge that shows while someone types draws inside it and
+ * nothing moves.
  */
 const numberFieldClasses = {
   field: 'flex flex-col gap-1.5',
   label: 'text-small font-medium text-ink',
   stepper: 'flex items-center gap-2.5',
   value:
-    'w-11 h-control rounded-field bg-paper text-center text-reading text-ink tabular-nums outline-none transition-colors focus:border-2 focus:border-ink',
+    'w-11 h-control rounded-field bg-paper text-center text-reading text-ink tabular-nums outline-none transition-colors hover:bg-paper-hover focus:border-2 focus:border-ink',
   description: 'text-small text-grey',
 };
 

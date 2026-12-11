@@ -37,6 +37,7 @@ const romanian = samples['ro-RO'];
 const looks = {
   ink: 'rgb(17, 17, 17)',
   line: 'rgb(222, 222, 222)',
+  paperHover: 'rgb(243, 243, 243)',
   offText: 'rgb(138, 138, 138)',
 };
 
@@ -157,6 +158,17 @@ export const AtMaximum: Story = {
     const { minus, plus } = parts(canvasElement);
     await expect(plus).toBeDisabled();
     await expect(minus).toBeEnabled();
+  },
+};
+
+/** Under the pointer the value gets a light fill, so it reads as clickable. */
+export const ValuePointerOver: Story = {
+  play: async ({ canvasElement }) => {
+    const { value } = parts(canvasElement);
+    await userEvent.hover(value);
+    await waitFor(() =>
+      expect(getComputedStyle(value).backgroundColor).toBe(looks.paperHover),
+    );
   },
 };
 
