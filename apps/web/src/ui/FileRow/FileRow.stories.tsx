@@ -1,40 +1,44 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import type { ReactNode } from 'react';
 import { expect, fn, userEvent, within } from 'storybook/test';
+import { sampleFor } from '../storySamples';
 import { FileRow } from './FileRow';
+
+type Sample = {
+  name: string;
+  longName: string;
+  doneText: string;
+  stop: string;
+  remove: string;
+  /** The names of the board's rows. */
+  board: { sending: string; sent: string; longName: string };
+};
 
 /**
  * Sample text for Storybook only; the app passes its own translated text.
  * Romanian comes first and uses ă â î ș ț and long words, so we can see the
  * letters and where a long name is cut.
  */
-const samples = {
-  name: { ro: 'ciorbă-de-perișoare.jpg', en: 'meatball-soup.jpg' },
-  longName: {
-    ro: 'fotografie-ciorbă-de-perișoare-cu-smântână-și-leuștean-de-la-bunica-din-țară.jpg',
-    en: 'photo-of-grandmothers-meatball-soup-with-sour-cream-and-lovage-from-the-countryside.jpg',
+const samples: Record<'ro-RO' | 'en-US', Sample> = {
+  'ro-RO': {
+    name: 'ciorbă-de-perișoare.jpg',
+    longName:
+      'fotografie-ciorbă-de-perișoare-cu-smântână-și-leuștean-de-la-bunica-din-țară.jpg',
+    doneText: '2,4 MB · trimis',
+    stop: 'Oprește trimiterea',
+    remove: 'Elimină fișierul',
+    board: { sending: 'Se trimite', sent: 'Trimis', longName: 'Nume lung' },
   },
-  doneText: { ro: '2,4 MB · trimis', en: '2.4 MB · sent' },
-  stop: { ro: 'Oprește trimiterea', en: 'Stop sending' },
-  remove: { ro: 'Elimină fișierul', en: 'Remove the file' },
+  'en-US': {
+    name: 'meatball-soup.jpg',
+    longName:
+      'photo-of-grandmothers-meatball-soup-with-sour-cream-and-lovage-from-the-countryside.jpg',
+    doneText: '2.4 MB · sent',
+    stop: 'Stop sending',
+    remove: 'Remove the file',
+    board: { sending: 'Sending', sent: 'Sent', longName: 'Long name' },
+  },
 };
-
-/** The names of the board's rows, in both languages. */
-const boardNames = {
-  sending: { ro: 'Se trimite', en: 'Sending' },
-  sent: { ro: 'Trimis', en: 'Sent' },
-  longName: { ro: 'Nume lung', en: 'Long name' },
-};
-
-type Sample = keyof typeof samples;
-
-function sample(name: Sample, locale: unknown) {
-  return samples[name][locale === 'en-US' ? 'en' : 'ro'];
-}
-
-function boardName(name: keyof typeof boardNames, locale: unknown) {
-  return boardNames[name][locale === 'en-US' ? 'en' : 'ro'];
-}
 
 /** Colours as the browser reports them, for the look checks below. */
 const colours = {
@@ -55,10 +59,10 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 /** The name and spoken close label a story row shows, in the chosen language. */
-function sampleArgs(locale: unknown, { isSent = false, isLong = false } = {}) {
+function sampleArgs(text: Sample, { isSent = false, isLong = false } = {}) {
   return {
-    name: sample(isLong ? 'longName' : 'name', locale),
-    removeLabel: sample(isSent ? 'remove' : 'stop', locale),
+    name: isLong ? text.longName : text.name,
+    removeLabel: isSent ? text.remove : text.stop,
   };
 }
 
@@ -79,7 +83,7 @@ export const Sending: Story = {
   args: { progress: 45 },
   render: (args, { globals }) => (
     <ListWidth>
-      <FileRow {...args} {...sampleArgs(globals.locale)} />
+      <FileRow {...args} {...sampleArgs(sampleFor(samples, { globals }))} />
     </ListWidth>
   ),
   play: async ({ canvasElement, args, globals }) => {
@@ -89,7 +93,7 @@ export const Sending: Story = {
     await expect(getComputedStyle(row).borderBottomColor).toBe(colours.line);
 
     const progressBar = canvas.getByRole('progressbar', {
-      name: sample('name', globals.locale),
+      name: sampleFor(samples, { globals }).name,
     });
     await expect(progressBar).toHaveAttribute('aria-valuenow', '45');
 
@@ -110,7 +114,7 @@ export const Sending: Story = {
     );
 
     const stop = canvas.getByRole('button', {
-      name: sample('stop', globals.locale),
+      name: sampleFor(samples, { globals }).stop,
     });
     await expect(stop.getBoundingClientRect().width).toBe(46);
     await userEvent.click(stop);
@@ -119,12 +123,12 @@ export const Sending: Story = {
 };
 
 export const Sent: Story = {
-  args: { doneText: samples.doneText.ro },
+  args: { doneText: samples['ro-RO'].doneText },
   render: (args, { globals }) => (
     <ListWidth>
       <FileRow
-        {...sampleArgs(globals.locale, { isSent: true })}
-        doneText={sample('doneText', globals.locale)}
+        {...sampleArgs(sampleFor(samples, { globals }), { isSent: true })}
+        doneText={sampleFor(samples, { globals }).doneText}
         onRemove={args.onRemove}
       />
     </ListWidth>
@@ -132,13 +136,13 @@ export const Sent: Story = {
   play: async ({ canvasElement, args, globals }) => {
     const canvas = within(canvasElement);
     await expect(canvas.queryByRole('progressbar')).toBeNull();
-    const doneText = canvas.getByText(sample('doneText', globals.locale));
+    const doneText = canvas.getByText(sampleFor(samples, { globals }).doneText);
     await expect(getComputedStyle(doneText).color).toBe(colours.grey);
     await expect(getComputedStyle(doneText).fontSize).toBe('14px');
 
     await userEvent.tab();
     const remove = canvas.getByRole('button', {
-      name: sample('remove', globals.locale),
+      name: sampleFor(samples, { globals }).remove,
     });
     await expect(remove).toHaveFocus();
     await userEvent.keyboard('{Enter}');
@@ -151,12 +155,15 @@ export const LongName: Story = {
   args: { progress: 80 },
   render: (args, { globals }) => (
     <ListWidth>
-      <FileRow {...args} {...sampleArgs(globals.locale, { isLong: true })} />
+      <FileRow
+        {...args}
+        {...sampleArgs(sampleFor(samples, { globals }), { isLong: true })}
+      />
     </ListWidth>
   ),
   play: async ({ canvasElement, globals }) => {
     const name = within(canvasElement).getByText(
-      sample('longName', globals.locale),
+      sampleFor(samples, { globals }).longName,
     );
     await expect(getComputedStyle(name).textOverflow).toBe('ellipsis');
     await expect(name.scrollWidth).toBeGreaterThan(name.clientWidth);
@@ -193,32 +200,31 @@ const board: Story = {
   args: { progress: 0 },
   parameters: { controls: { disable: true } },
   render: (_args, { globals }) => {
-    const { locale } = globals;
-    const name = (key: keyof typeof boardNames) => boardName(key, locale);
+    const text = sampleFor(samples, { globals });
     const onRemove = () => {};
     return (
       <div className={boardClasses.page}>
-        <BoardRow name={name('sending')}>
-          <FileRow {...sampleArgs(locale)} progress={0} onRemove={onRemove} />
-          <FileRow {...sampleArgs(locale)} progress={45} onRemove={onRemove} />
-          <FileRow {...sampleArgs(locale)} progress={95} onRemove={onRemove} />
+        <BoardRow name={text.board.sending}>
+          <FileRow {...sampleArgs(text)} progress={0} onRemove={onRemove} />
+          <FileRow {...sampleArgs(text)} progress={45} onRemove={onRemove} />
+          <FileRow {...sampleArgs(text)} progress={95} onRemove={onRemove} />
         </BoardRow>
-        <BoardRow name={name('sent')}>
+        <BoardRow name={text.board.sent}>
           <FileRow
-            {...sampleArgs(locale, { isSent: true })}
-            doneText={sample('doneText', locale)}
+            {...sampleArgs(text, { isSent: true })}
+            doneText={text.doneText}
             onRemove={onRemove}
           />
         </BoardRow>
-        <BoardRow name={name('longName')}>
+        <BoardRow name={text.board.longName}>
           <FileRow
-            {...sampleArgs(locale, { isLong: true })}
+            {...sampleArgs(text, { isLong: true })}
             progress={60}
             onRemove={onRemove}
           />
           <FileRow
-            {...sampleArgs(locale, { isLong: true, isSent: true })}
-            doneText={sample('doneText', locale)}
+            {...sampleArgs(text, { isLong: true, isSent: true })}
+            doneText={text.doneText}
             onRemove={onRemove}
           />
         </BoardRow>
