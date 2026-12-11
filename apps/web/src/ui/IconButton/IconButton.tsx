@@ -36,6 +36,11 @@ export type IconButtonProps = IconButtonContent & {
   size?: IconButtonSize;
   onPress?: () => void;
   isDisabled?: boolean;
+  /**
+   * Which button of a React Aria block this is, such as "decrement" in a
+   * NumberField. That block then presses it and disables it at its limits.
+   */
+  slot?: string;
 };
 
 /**
@@ -50,6 +55,7 @@ export function IconButton({
   size = 'default',
   onPress,
   isDisabled,
+  slot,
 }: IconButtonProps) {
   const className = [
     iconButtonClasses,
@@ -62,6 +68,7 @@ export function IconButton({
       aria-label={label}
       onPress={onPress}
       isDisabled={isDisabled}
+      slot={slot}
       className={className}
     >
       {icon === undefined ? (

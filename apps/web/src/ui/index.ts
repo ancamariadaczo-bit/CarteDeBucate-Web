@@ -9,6 +9,7 @@ export { Checkbox, type CheckboxProps } from './Checkbox/Checkbox';
 export { Dialog, type DialogProps } from './Dialog/Dialog';
 export { Divider, type DividerProps } from './Divider/Divider';
 export { FileRow, type FileRowProps } from './FileRow/FileRow';
+export { Form, type FormProps } from './Form/Form';
 export { Heading, type HeadingProps } from './Heading/Heading';
 export { Icon, type IconProps } from './Icon/Icon';
 export { IconButton, type IconButtonProps } from './IconButton/IconButton';
@@ -17,6 +18,7 @@ export {
   LoadingShapes,
   type LoadingShapesProps,
 } from './LoadingShapes/LoadingShapes';
+export { NumberField, type NumberFieldProps } from './NumberField/NumberField';
 export { PageFrame, type PageFrameProps } from './PageFrame/PageFrame';
 export { Photo, type PhotoProps } from './Photo/Photo';
 export {
@@ -30,6 +32,7 @@ export {
 } from './ReorderableList/ReorderableList';
 export { Row, type RowProps } from './Row/Row';
 export { SearchField, type SearchFieldProps } from './SearchField/SearchField';
+export { Select, type SelectProps } from './Select/Select';
 export { Stack, type StackProps } from './Stack/Stack';
 export { StatusLabel, type StatusLabelProps } from './StatusLabel/StatusLabel';
 export { Switch, type SwitchProps } from './Switch/Switch';
