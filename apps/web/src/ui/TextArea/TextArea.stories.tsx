@@ -1,5 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+import { sampleFor } from '../storySamples';
 import { TextArea, type TextAreaProps } from './TextArea';
 
 type Sample = {
@@ -52,10 +53,6 @@ const samples: Record<'ro-RO' | 'en-US', Sample> = {
 
 type SampleName = keyof Sample;
 
-function sample(name: SampleName, locale: unknown) {
-  return samples[locale === 'en-US' ? 'en-US' : 'ro-RO'][name];
-}
-
 /** Colours and sizes as the browser reports them, for the look checks below. */
 const looks = {
   red: 'rgb(179, 38, 30)',
@@ -87,12 +84,10 @@ type Words = Partial<
   >
 >;
 
-function words(sampleNames: Words, locale: unknown) {
+function words(sampleNames: Words, context: Pick<StoryContext, 'globals'>) {
+  const sample = sampleFor(samples, context);
   return Object.fromEntries(
-    Object.entries(sampleNames).map(([prop, name]) => [
-      prop,
-      sample(name, locale),
-    ]),
+    Object.entries(sampleNames).map(([prop, name]) => [prop, sample[name]]),
   );
 }
 
@@ -102,9 +97,9 @@ function areaStory(
   args: Pick<TextAreaProps, 'rows' | 'isDisabled'> = {},
 ): Story {
   return {
-    args: { ...args, ...words(sampleNames, 'ro-RO') },
-    render: (storyArgs, { globals }) => (
-      <TextArea {...storyArgs} {...words(sampleNames, globals.locale)} />
+    args: { ...args, ...words(sampleNames, { globals: {} }) },
+    render: (storyArgs, context) => (
+      <TextArea {...storyArgs} {...words(sampleNames, context)} />
     ),
   };
 }
@@ -199,7 +194,7 @@ const boardClasses = {
 /** Every state side by side, for the picture check. */
 const board: Story = {
   render: (_args, { globals }) => {
-    const say = (name: SampleName) => sample(name, globals.locale);
+    const say = (name: SampleName) => sampleFor(samples, { globals })[name];
     return (
       <div className={boardClasses.board}>
         <TextArea
