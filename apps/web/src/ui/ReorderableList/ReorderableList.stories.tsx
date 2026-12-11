@@ -1,6 +1,7 @@
-import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState, type ReactNode } from 'react';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
+import { sampleFor } from '../storySamples';
 import {
   ReorderableList,
   type ReorderableItem,
@@ -48,12 +49,6 @@ const samples = {
     },
   },
 };
-
-type Sample = (typeof samples)['ro-RO'];
-
-function sampleFor({ globals }: Pick<StoryContext, 'globals'>): Sample {
-  return globals.locale === 'en-US' ? samples['en-US'] : samples['ro-RO'];
-}
 
 function itemsOf(rows: string[]): ReorderableItem[] {
   return rows.map((text, index) => ({ id: `row-${String(index)}`, text }));
@@ -119,7 +114,7 @@ const meta = {
     onReorder: fn(),
   },
   render: (args, context) => {
-    const sample = sampleFor(context);
+    const sample = sampleFor(samples, context);
     return (
       <div className={storyFrameClasses}>
         <ListWithOrder
@@ -390,7 +385,7 @@ function BoardRow({
 const board: Story = {
   parameters: { controls: { disable: true } },
   render: (args, context) => {
-    const sample = sampleFor(context);
+    const sample = sampleFor(samples, context);
     return (
       <div className={boardClasses.page}>
         <BoardRow name={sample.board.rest}>
