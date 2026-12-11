@@ -1,6 +1,7 @@
-import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, waitFor, within } from 'storybook/test';
 import { showSavedMessage, ToastRegion, type SavedMessageProps } from '..';
+import { sampleFor } from '../storySamples';
 import { SavedMessage } from './Toast';
 
 /** Sample words for the stories only. The app takes its words from the translations, never from here. */
@@ -20,10 +21,6 @@ const samples = {
     withAction: 'Message with an action',
   },
 };
-
-function sampleFor({ globals }: Pick<StoryContext, 'globals'>) {
-  return globals.locale === 'en-US' ? samples['en-US'] : samples['ro-RO'];
-}
 
 const onAction = fn();
 
@@ -45,12 +42,12 @@ type Story = StoryObj<typeof meta>;
 
 export const Saved: Story = {
   beforeEach: (context) => {
-    showSavedMessage({ text: sampleFor(context).text });
+    showSavedMessage({ text: sampleFor(samples, context).text });
   },
   play: async ({ canvasElement, globals }) => {
     const page = within(canvasElement.ownerDocument.body);
     const message = await page.findByRole('alertdialog', {
-      name: sampleFor({ globals }).text,
+      name: sampleFor(samples, { globals }).text,
     });
     await expect(within(message).getAllByRole('button')).toHaveLength(1);
   },
@@ -59,11 +56,11 @@ export const Saved: Story = {
 export const WithAction: Story = {
   beforeEach: (context) => {
     onAction.mockClear();
-    const { text, actionLabel } = sampleFor(context);
+    const { text, actionLabel } = sampleFor(samples, context);
     showSavedMessage({ text, actionLabel, onAction });
   },
   play: async ({ canvasElement, globals }) => {
-    const { text, actionLabel } = sampleFor({ globals });
+    const { text, actionLabel } = sampleFor(samples, { globals });
     const page = within(canvasElement.ownerDocument.body);
     await page.findByRole('alertdialog', { name: text });
 
@@ -116,7 +113,7 @@ const board: Story = {
   parameters: { controls: { disable: true } },
   render: (_args, context) => (
     <>
-      <Board text={sampleFor(context)} />
+      <Board text={sampleFor(samples, context)} />
       <ToastRegion />
     </>
   ),
@@ -124,7 +121,9 @@ const board: Story = {
     const page = within(canvasElement.ownerDocument.body);
     await waitFor(() =>
       expect(
-        page.getAllByRole('alertdialog', { name: sampleFor({ globals }).text }),
+        page.getAllByRole('alertdialog', {
+          name: sampleFor(samples, { globals }).text,
+        }),
       ).toHaveLength(3),
     );
   },
