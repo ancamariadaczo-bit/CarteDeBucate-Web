@@ -1,7 +1,8 @@
-import type { Meta, StoryContext, StoryObj } from '@storybook/react-vite';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { expect, fn, screen, userEvent, waitFor, within } from 'storybook/test';
 import { Button, Dialog, type DialogProps } from '..';
+import { sampleFor } from '../storySamples';
 
 type Sample = {
   trigger: string;
@@ -35,10 +36,6 @@ const samples: Record<'ro-RO' | 'en-US', Sample> = {
     confirm: 'Add to the list',
   },
 };
-
-function sampleFor({ globals }: StoryContext) {
-  return samples[globals.locale === 'en-US' ? 'en-US' : 'ro-RO'];
-}
 
 /** Colours as the browser reports them, for the look checks below. */
 const colours = {
@@ -112,7 +109,7 @@ function demoStory(startsOpen = true): Story {
       <Demo
         onConfirm={args.onConfirm}
         onOpenChange={args.onOpenChange}
-        text={sampleFor(context)}
+        text={sampleFor(samples, context)}
         startsOpen={startsOpen}
       />
     ),
@@ -123,7 +120,7 @@ function demoStory(startsOpen = true): Story {
 export const Open: Story = {
   ...demoStory(),
   play: async ({ context }) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     const dialog = await screen.findByRole('dialog', { name: text.title });
     await expect(dialog).toHaveFocus();
     await expect(getComputedStyle(dialog).outlineStyle).toBe('none');
@@ -143,7 +140,7 @@ export const ConfirmKeepsItOpen: Story = {
   name: 'Test: confirm keeps it open',
   ...demoStory(),
   play: async ({ args, context }) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     const dialog = await screen.findByRole('dialog');
 
     await userEvent.click(
@@ -159,7 +156,7 @@ export const KeepsFocusInside: Story = {
   name: 'Test: focus stays inside',
   ...demoStory(),
   play: async ({ context }) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     const dialog = await screen.findByRole('dialog');
     const close = within(dialog).getByRole('button', { name: text.close });
 
@@ -187,7 +184,7 @@ export const OpensAndCloses: Story = {
   name: 'Test: opens, closes four ways, focus returns',
   ...demoStory(false),
   play: async ({ args, context }) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     const trigger = screen.getByRole('button', { name: text.trigger });
 
     const closeWith = async (
@@ -223,7 +220,7 @@ export const OpensAndCloses: Story = {
 export const OpensDialog: Story = {
   ...demoStory(false),
   play: async ({ context }) => {
-    const text = sampleFor(context);
+    const text = sampleFor(samples, context);
     await expect(
       screen.getByRole('button', { name: text.trigger }),
     ).toBeInTheDocument();
@@ -248,7 +245,7 @@ function boardStory(look: BoardLook): Story {
     ...demoStory(),
     parameters: { layout: 'fullscreen', controls: { disable: true } },
     play: async ({ context }) => {
-      const text = sampleFor(context);
+      const text = sampleFor(samples, context);
       const dialog = await screen.findByRole('dialog', { name: text.title });
       const box = dialog.parentElement as HTMLElement;
       const veil = box.parentElement as HTMLElement;
