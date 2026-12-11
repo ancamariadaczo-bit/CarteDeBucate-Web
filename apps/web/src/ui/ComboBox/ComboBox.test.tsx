@@ -102,6 +102,35 @@ describe('ComboBox', () => {
     expect(onChange).toHaveBeenLastCalledWith(null);
   });
 
+  it('filters on text a screen controls and reports each change', async () => {
+    const onInputChange = vi.fn();
+    const { rerender } = render(
+      <ComboBox
+        label="Ingredient"
+        items={items}
+        emptyText="Nimic"
+        inputValue=""
+        onInputChange={onInputChange}
+      />,
+    );
+
+    await userEvent.type(screen.getByRole('combobox'), 'c');
+    expect(onInputChange).toHaveBeenLastCalledWith('c');
+
+    rerender(
+      <ComboBox
+        label="Ingredient"
+        items={items}
+        emptyText="Nimic"
+        inputValue="ust"
+        onInputChange={onInputChange}
+      />,
+    );
+
+    expect(screen.getByRole('combobox')).toHaveProperty('value', 'ust');
+    expect(optionNames()).toEqual(['Usturoi']);
+  });
+
   it('opens the whole list with the chevron, unmarked', async () => {
     render(
       <ComboBox
