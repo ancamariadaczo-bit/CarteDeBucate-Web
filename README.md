@@ -96,7 +96,7 @@ the type check (`npm run typecheck`), the tests with coverage
 (`npm test`, which also runs every story as a test in Chromium with the
 accessibility check), the build, then the Storybook build. The story tests need
 Chromium once per machine: `npx playwright install chromium`. CI installs it
-only when a pull request touches an interface file. The skill
+only when a pull request touches an interface file or the Checks workflow. The skill
 `run-checks` runs it before every push, and skips it when a change touches only
 Markdown files. CI still runs it on the pull request.
 
